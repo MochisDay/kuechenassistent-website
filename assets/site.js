@@ -38,6 +38,32 @@
   }
   document.querySelectorAll('[data-chat]').forEach((b) => b.addEventListener('click', () => openChat(b)));
 
+  // Live-Chat im Hero: Nachrichten erscheinen nacheinander, mit Tipp-Punkten
+  const live = document.getElementById('live');
+  if (live && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const fig = live.closest('.live');
+    const msgs = [...live.children].map((li) => li.cloneNode(true));
+    const typing = document.createElement('li'); typing.className = 'msg msg--out msg--typing'; typing.setAttribute('aria-hidden', 'true'); typing.innerHTML = '<i></i><i></i><i></i>';
+    let timer = 0, visible = true, step = 0;
+    const wait = (ms) => new Promise((r) => { timer = setTimeout(r, ms); });
+    async function play() {
+      fig.classList.add('is-playing');
+      while (true) {
+        live.replaceChildren(); step = 0;
+        await wait(900);
+        for (const m of msgs) {
+          while (!visible) await wait(400);
+          if (m.classList.contains('msg--out')) { live.append(typing); await wait(1300); typing.remove(); }
+          live.append(m.cloneNode(true)); step++;
+          await wait(m.classList.contains('msg--out') ? 2200 : 1100);
+        }
+        await wait(5000);
+      }
+    }
+    new IntersectionObserver((e) => { visible = e[0].isIntersecting; }).observe(live);
+    play();
+  }
+
   // eine Einblendung pro Abschnitt
   const els = document.querySelectorAll('.sec .container > *');
   if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
