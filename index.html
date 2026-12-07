@@ -32,10 +32,11 @@
 
   <section class="story" aria-labelledby="hero-h">
     <div class="stage">
-      <canvas id="scene" data-screen="assets/studio/studio.jpg" aria-hidden="true"></canvas>
+      <canvas id="scene" data-screen="assets/studio/studio.jpg" data-base="assets/3d/" aria-hidden="true"></canvas>
 
       <div class="screen-overlay" aria-hidden="true" data-step="0">
-        <img src="assets/studio/studio.jpg" alt="">
+       <div class="screen-frame">
+        <picture><source media="(max-width: 52rem)" srcset="assets/studio/studio_m.jpg"><img src="assets/studio/studio.jpg" alt=""></picture>
         <div class="wchat">
           <div class="wchat__panel">
             <div class="wchat__head"><span>Küchenstudio Muster</span><small>antwortet sofort</small></div>
@@ -47,6 +48,7 @@
           </div>
           <span class="wchat__btn"></span>
         </div>
+       </div>
       </div>
 
       <div class="container captions">
@@ -181,7 +183,7 @@
       <li><a href="datenschutz.html">Datenschutz</a></li>
       <li><a href="https://www.instagram.com/kuechenassistent.de_/" rel="noopener">Instagram</a></li>
     </ul>
-    <p class="muted">© 2026 Gianluca Colapietro, KI-Assistenten</p>
+    <p class="muted">© 2026 Gianluca Colapietro, KI-Assistenten. 3D-Modelle und Texturen: <a href="https://polyhaven.com" rel="noopener">Poly Haven</a> (CC0)</p>
   </div>
 </footer>
 

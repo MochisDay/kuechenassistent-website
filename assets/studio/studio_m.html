@@ -1,0 +1,24 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><style>
+@font-face{font-family:N;src:url(../fonts/newsreader-latin-opsz-normal.woff2) format("woff2-variations");font-weight:200 800}
+@font-face{font-family:G;src:url(../fonts/geologica-latin-full-normal.woff2) format("woff2-variations");font-weight:100 900}
+:root{--paper:#f4f1ec;--ink:#2a2622;--muted:#7a7068;--white:#fbfaf7;--line:#ddd6cc}
+*{box-sizing:border-box}html,body{margin:0;width:390px;height:600px;overflow:hidden;background:var(--paper);color:var(--ink);font-family:G,sans-serif;font-weight:300}
+nav{display:flex;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line);font-size:14px}
+.logo{font-family:N;font-size:21px;font-weight:400;margin-right:auto}
+.burger{width:22px;height:12px;border-top:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);position:relative}.burger:after{content:"";position:absolute;left:0;right:0;top:4.5px;border-top:1.5px solid var(--ink)}
+main{padding:26px 20px}
+h1{font-family:N;font-weight:300;font-size:40px;line-height:1;letter-spacing:-.02em;margin:0 0 14px}
+p{font-size:15px;line-height:1.5;color:#4b443e;margin:0 0 18px}
+.btns{display:flex;gap:8px;margin-bottom:22px}.b{padding:11px 18px;border-radius:999px;font-size:14px}.b1{background:var(--ink);color:var(--white)}.b2{border:1px solid var(--ink)}
+.tiles{display:grid;grid-template-columns:1.3fr 1fr;gap:10px;height:190px}
+.t{border-radius:5px;position:relative;overflow:hidden}
+.t span{position:absolute;left:10px;bottom:10px;font-size:12px;background:rgba(251,250,247,.85);padding:4px 9px;border-radius:999px}
+.t1{background:repeating-linear-gradient(92deg,#c09a6d 0 5px,#b48a5c 5px 8px,#c7a376 8px 14px,#b9905f 14px 18px)}
+.col{display:grid;gap:10px}.t2{background:linear-gradient(180deg,#eeebe6,#e4dfd8)}.t3{background:#9aa58f}
+.note{position:absolute;left:20px;bottom:12px;font-size:11px;color:var(--muted)}
+</style></head><body>
+<nav><span class="logo">Küchenstudio Muster</span><span class="burger"></span></nav>
+<main><h1>Küchen, die zu Ihrem Leben passen.</h1><p>Persönlich geplant, von unserem eigenen Team montiert. Seit 1998 in Musterstadt.</p><div class="btns"><span class="b b1">Termin anfragen</span><span class="b b2">Küchen ansehen</span></div>
+<div class="tiles"><div class="t t1"><span>Eiche natur</span></div><div class="col"><div class="t t2"><span>Weiß matt</span></div><div class="t t3"><span>Salbei</span></div></div></div></main>
+<div class="note">Beispiel-Website eines erfundenen Küchenstudios</div>
+</body></html>
