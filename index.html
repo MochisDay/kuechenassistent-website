@@ -6,6 +6,7 @@
 <title>Küchenassistent · KI-Assistent für Küchenstudios</title>
 <meta name="description" content="Ein KI-Assistent für die Website Ihres Küchenstudios: beantwortet Fragen rund um die Uhr und nimmt Terminwünsche auf. Von Gianluca Colapietro, Bad Lippspringe.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/studio/studio.jpg" as="image">
 <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
@@ -28,27 +29,49 @@
 
 <main id="inhalt">
 
-  <section class="hero" aria-labelledby="hero-h">
-    <div class="hero__cloud" aria-hidden="true">
-      <canvas id="cloud"></canvas>
-      <div class="callout" id="callout-a" hidden><span class="callout__t">Sonntag, 20:14</span><span class="callout__v">Frage beantwortet</span></div>
-      <div class="callout callout--found" id="callout-b" hidden><span class="callout__t">Samstag, 18:40</span><span class="callout__v">Termin&shy;wunsch notiert</span></div>
-    </div>
-    <div class="container hero__in">
-      <div class="hero__copy">
-        <h1 id="hero-h">Ihr Küchenstudio antwortet. Auch sonntags.</h1>
-        <p class="lead">Ein KI-Assistent auf Ihrer Website beantwortet Fragen und nimmt Terminwünsche auf.</p>
-        <div class="actions">
-          <button class="btn" type="button" data-chat>Assistent jetzt testen</button>
-          <a class="btn btn--line" href="#ablauf">So läuft es ab</a>
+  <section class="story" aria-labelledby="hero-h">
+    <div class="stage">
+      <canvas id="scene" data-screen="assets/studio/studio.jpg" aria-hidden="true"></canvas>
+
+      <div class="screen-overlay" aria-hidden="true" data-step="0">
+        <img src="assets/studio/studio.jpg" alt="">
+        <div class="wchat">
+          <div class="wchat__panel">
+            <div class="wchat__head"><span>Küchenstudio Muster</span><small>antwortet sofort</small></div>
+            <ol class="wchat__log">
+              <li class="wmsg wmsg--in">Haben Sie samstags geöffnet? Wir würden gern vorbeikommen.</li>
+              <li class="wmsg wmsg--typing"><i></i><i></i><i></i></li>
+              <li class="wmsg wmsg--out">Samstags sind wir von 10 bis 14 Uhr für Sie da. Soll ich Ihnen gleich einen Beratungstermin vormerken?</li>
+            </ol>
+          </div>
+          <span class="wchat__btn"></span>
         </div>
-        <p class="hint">Der Chat lädt erst nach Ihrem Klick den Dienst Tidio.</p>
       </div>
-      <dl class="strip ticks">
-        <div><dt>Erreichbar</dt><dd class="num">24<span class="u">/7</span></dd></div>
-        <div><dt>Einrichtung</dt><dd class="num">0<span class="u">&thinsp;€</span></dd></div>
-        <div><dt>Kündbar</dt><dd class="num">monatlich</dd></div>
-      </dl>
+
+      <div class="container captions">
+        <div class="cap cap--first is-on" data-from="0" data-to="0.24">
+          <p class="cap__time num">21:47</p>
+          <h1 id="hero-h">Ihr Studio hat geschlossen. Ihre Website nicht.</h1>
+          <p class="lead">Ein KI-Assistent beantwortet Fragen Ihrer Kunden, auch abends und am Wochenende.</p>
+          <div class="actions">
+            <button class="btn" type="button" data-chat>Assistent testen</button>
+            <a class="btn btn--line" href="#ablauf">So läuft es ab</a>
+          </div>
+        </div>
+        <div class="cap" data-from="0.24" data-to="0.52">
+          <h2>Ein Paar plant gerade seine Küche. Auf Ihrer Website.</h2>
+          <p>Viele vergleichen Studios abends auf dem Sofa, wenn niemand ans Telefon geht.</p>
+        </div>
+        <div class="cap" data-from="0.52" data-to="0.76">
+          <h2>Es hat eine Frage.</h2>
+          <p>Ohne Antwort geht die Anfrage an das nächste Studio.</p>
+        </div>
+        <div class="cap cap--end" data-from="0.82" data-to="1.01">
+          <h2>Und bekommt sofort eine Antwort.</h2>
+          <p>In Ihrem Namen, in der Sie-Form, mit Ihren Öffnungszeiten.</p>
+        </div>
+      </div>
+      <p class="scroll-hint" aria-hidden="true">Scrollen</p>
     </div>
   </section>
 
@@ -58,7 +81,7 @@
         <h2 id="luecke-h">Die Stunden, in denen niemand antwortet.</h2>
         <p>Viele Paare planen ihre Küche abends und am Wochenende. Genau dann ist das Studio zu, und die Anfrage geht an den Nächsten.</p>
       </div>
-      <figure class="measure ticks">
+      <figure class="measure">
         <p class="measure__n num">44<span class="u">&thinsp;Std.</span></p>
         <figcaption>von Samstag 13 Uhr bis Montag 9 Uhr, bei üblichen Öffnungszeiten</figcaption>
       </figure>
@@ -79,13 +102,13 @@
       <div class="talk__head">
         <h2 id="gespraech-h">Er antwortet wie Ihr Studio.</h2>
         <ul class="ledger">
-          <li><span>Beantwortet Fragen zu Ablauf, Marken, Montage und Öffnungszeiten</span></li>
-          <li><span>Erfindet keine Preise, sondern bietet eine Beratung an</span></li>
-          <li><span>Schickt Ihnen jeden Terminwunsch per E-Mail</span></li>
-          <li><span>Spricht in der Sie-Form, mit Ihrem Namen und Ihren Farben</span></li>
+          <li>Beantwortet Fragen zu Ablauf, Marken, Montage und Öffnungszeiten</li>
+          <li>Erfindet keine Preise, sondern bietet eine Beratung an</li>
+          <li>Schickt Ihnen jeden Terminwunsch per E&#8209;Mail</li>
+          <li>Spricht in der Sie-Form, mit Ihrem Namen und Ihren Farben</li>
         </ul>
       </div>
-      <figure class="chat ticks" aria-label="Beispielgespräch">
+      <figure class="chat" aria-label="Beispielgespräch">
         <p class="chat__meta">Beispielgespräch, Sonntag 20:14</p>
         <ol class="chat__log">
           <li class="msg msg--in">Was kostet bei Ihnen ungefähr eine Küche?</li>
@@ -101,23 +124,32 @@
     <div class="container">
       <h2 id="ablauf-h">In drei Schritten auf Ihrer Website.</h2>
       <ol class="steps">
-        <li class="step ticks"><span class="step__n num">1</span><h3>Ihre Demo</h3><p>Ich baue Ihre Website mit Assistent nach, damit Sie ihn vorher selbst ausprobieren.</p></li>
-        <li class="step ticks"><span class="step__n num">2</span><h3>Fünf Minuten Formular</h3><p>Öffnungszeiten, häufige Fragen, die E-Mail für Terminwünsche. Den Rest übernehme ich.</p></li>
-        <li class="step ticks"><span class="step__n num">3</span><h3>Live</h3><p>Eine Zeile Code auf Ihrer Seite, oft noch am selben Tag.</p></li>
+        <li class="step"><span class="step__n num">1</span><h3>Ihre Demo</h3><p>Ich baue Ihre Website mit Assistent nach, damit Sie ihn vorher selbst ausprobieren.</p></li>
+        <li class="step"><span class="step__n num">2</span><h3>Fünf Minuten Formular</h3><p>Öffnungszeiten, häufige Fragen, die E-Mail für Terminwünsche. Den Rest übernehme ich.</p></li>
+        <li class="step"><span class="step__n num">3</span><h3>Live</h3><p>Eine Zeile Code auf Ihrer Seite, oft noch am selben Tag.</p></li>
       </ol>
     </div>
   </section>
 
   <section class="sec" id="preis" aria-labelledby="preis-h">
     <div class="container price">
-      <div>
-        <h2 id="preis-h">Ein klarer Monatspreis.</h2>
-        <p>Einrichtung und Anpassung sind inklusive. Kein Vertrag über Jahre, Sie kündigen monatlich.</p>
+      <div class="price__head">
+        <h2 id="preis-h">Preis auf Anfrage.</h2>
+        <p>Jedes Studio ist anders. Den Preis nenne ich Ihnen gern persönlich, nachdem Sie Ihre Demo gesehen haben.</p>
+        <div class="actions">
+          <a class="btn" href="mailto:gianluca@kuechenassistent.de?subject=Preis%20f%C3%BCr%20den%20K%C3%BCchenassistenten">Preis anfragen</a>
+        </div>
       </div>
-      <figure class="measure ticks">
-        <p class="measure__n num">690<span class="u">&thinsp;€</span></p>
-        <figcaption>im Monat in den ersten drei Monaten, danach 1.290&nbsp;€ im Monat, jeweils zzgl. 19&nbsp;% USt.</figcaption>
-      </figure>
+      <div class="price__inc">
+        <h3>Immer dabei</h3>
+        <ul class="ledger">
+          <li>Ihre persönliche Demo vorab</li>
+          <li>Einrichtung und Training mit Ihren Antworten</li>
+          <li>Chatfenster in Ihren Farben und mit Ihrem Namen</li>
+          <li>Terminwünsche direkt in Ihr Postfach</li>
+          <li>Änderungen an den Antworten, wann immer Sie möchten</li>
+        </ul>
+      </div>
     </div>
   </section>
 
@@ -126,8 +158,12 @@
       <div class="about__text">
         <h2 id="kontakt-h">Hinter dem Assistenten steht ein Mensch.</h2>
         <p>Ich bin Gianluca Colapietro aus Bad Lippspringe. Ich richte jeden Assistenten selbst ein und bin Ihr fester Ansprechpartner. Ich baue auch Websites, zum Beispiel <a href="https://feffyslinienwerk.de" rel="noopener">feffyslinienwerk.de</a>.</p>
+      </div>
+      <div class="about__contact">
+        <a class="about__mail" href="mailto:gianluca@kuechenassistent.de">gianluca@<wbr>kuechenassistent.de</a>
+        <p class="muted">Schreiben Sie mir, oder testen Sie den Assistenten gleich hier.</p>
         <div class="actions">
-          <a class="btn" href="mailto:gianluca@kuechenassistent.de">E-Mail schreiben</a>
+          <button class="btn" type="button" data-chat>Assistent testen</button>
           <a class="btn btn--line" href="https://www.instagram.com/kuechenassistent.de_/" rel="noopener">Instagram</a>
         </div>
       </div>
@@ -148,7 +184,7 @@
   </div>
 </footer>
 
-<script src="assets/cloud.js" defer></script>
+<script type="module" src="assets/scene.js"></script>
 <script src="assets/site.js" defer></script>
 </body>
 </html>
