@@ -74,8 +74,8 @@
     if (msg && pk && !msg.value) msg.value = pk.dataset.mode === 'once' ? 'Zahlweise: einmalig' : 'Zahlweise: monatlich';
   }));
 
-  const GFORM = 'https://docs.google.com/forms/d/e/1FAIpQLSf83OKRmsZmGSLpZP1vm_ZwDfrNvgHIAPWkcp1P-pCmt0Aepg/formResponse';
-  const FIELDS = { art: 'entry.1900915883', name: 'entry.1615769956', studio: 'entry.12793378', website: 'entry.1752055690', email: 'entry.521588964', telefon: 'entry.1444289335', interesse: 'entry.1207667405', ergebnis: 'entry.1444918047' };
+  const GFORM = 'https://docs.google.com/forms/d/e/1FAIpQLSfJbhGEd8XYLhfJD8KE7yh_JxsbWrfYzb1-xi28c9PlAv90Aw/formResponse';
+  const FIELDS = { name: 'entry.1440399484', studio: 'entry.1197617573', website: 'entry.273753743', email: 'entry.257526334', telefon: 'entry.431179725', interesse: 'entry.1225658369', ergebnis: 'entry.1786814762' };
   const form = $('#studio-form');
   if (!form) return;
   form.addEventListener('submit', async (e) => {
@@ -85,7 +85,6 @@
     $$('input[required]', form).forEach((i) => { const ok = i.type === 'checkbox' ? i.checked : i.checkValidity() && i.value.trim(); i.setAttribute('aria-invalid', ok ? 'false' : 'true'); if (!ok && !bad) bad = i; });
     if (bad) { msg.className = 'formmsg is-err'; msg.textContent = 'Bitte füllen Sie die markierten Felder aus.'; bad.focus(); return; }
     const data = Object.fromEntries(new FormData(form));
-    data.art = 'Studio-Anfrage';
     const body = new URLSearchParams();
     Object.entries(FIELDS).forEach(([k, id]) => { if (data[k]) body.append(id, String(data[k]).slice(0, 2000)); });
     const btn = $('button[type="submit"]', form);
