@@ -487,3 +487,7 @@ details p { padding: 0 40px 24px 0; color: var(--muted); max-width: 62ch; }
 .wordmark { min-width: 0; }
 .wordmark span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 @media (max-width: 380px) { .wordmark span { display: none; } }
+.launcher__row { display: flex; align-items: center; gap: 10px; }
+.launcher__tip { display: none; min-height: 40px; padding: 0 16px; border: 1px solid var(--line-2); border-radius: var(--r-pill); background: var(--surface); color: var(--ink); font: 500 14px var(--font); white-space: nowrap; cursor: pointer; box-shadow: 0 12px 30px -14px var(--c13); }
+.launcher.is-tip .launcher__tip { display: inline-flex; align-items: center; animation: greetIn .5s var(--ease) both; }
+@media (max-width: 420px) { .nav .btn { padding: 0 14px; } .wordmark { gap: 8px; } }

@@ -282,7 +282,7 @@
     if (!closed) {
       let ready = false, shown = false;
       const after = () => { const z = $('#szene'); return z ? z.offsetTop + z.offsetHeight * 0.7 : innerHeight * 0.6; };
-      const show = () => { if (shown || !ready || scrollY < after() || $('#launcher').classList.contains('is-gone')) return; shown = true; greet.hidden = false; removeEventListener('scroll', show); };
+      const show = () => { if (shown || !ready || scrollY < after() || $('#launcher').classList.contains('is-gone')) return; shown = true; if (matchMedia('(max-width: 700px)').matches) $('#launcher').classList.add('is-tip'); else greet.hidden = false; removeEventListener('scroll', show); };
       setTimeout(() => { ready = true; show(); }, 2500);
       addEventListener('scroll', show, { passive: true });
     }
