@@ -117,11 +117,12 @@
       stage.style.setProperty('--n', night.toFixed(3));
       stage.style.setProperty('--g', (Math.max(glow, 0.45) * night).toFixed(3));
       range.value = Math.round(p * 1000);
-      range.style.setProperty('--p', p.toFixed(4));
+      tl.style.setProperty('--p', p.toFixed(4));
+      marks.forEach((m) => m.classList.toggle('is-on', p >= parseFloat(m.style.getPropertyValue('--at'))));
     };
     // Spielt von selbst ab, sobald die Szene im Bild ist. Regler zum Vor- und Zurückspulen.
-    const range = $('#sc-range'), playBtn = $('#sc-play');
-    const DUR = 16000;
+    const range = $('#sc-range'), playBtn = $('#sc-play'), tl = $('.tl', scene), marks = $$('.tl__track b', scene);
+    const DUR = 30000;
     let pos = 0, playing = false, last = 0, raf = 0, seen = false;
     const setBtn = () => { playBtn.dataset.state = playing ? 'pause' : (pos >= 1 ? 'again' : 'play'); playBtn.setAttribute('aria-label', playing ? 'Pause' : (pos >= 1 ? 'Nochmal abspielen' : 'Abspielen')); };
     const tick = (now) => {
