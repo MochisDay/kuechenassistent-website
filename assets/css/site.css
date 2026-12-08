@@ -404,18 +404,27 @@ details p { padding: 0 40px 24px 0; color: var(--muted); max-width: 62ch; }
 .ig--about:hover { color: var(--ink); }
 
 /* Chat-Knopf unten rechts: sofort sichtbar, Tidio lädt erst beim Klick */
-.launcher { position: fixed; right: 20px; bottom: 20px; z-index: 70; display: flex; align-items: flex-end; gap: 12px; }
-.launcher__teaser { max-width: 230px; padding: 12px 14px; border: 1px solid var(--line-2); border-radius: 16px 16px 4px 16px; background: var(--surface); color: var(--ink-2); font-size: 14px; line-height: 1.4; box-shadow: 0 20px 40px -20px var(--c13); opacity: 0; transform: translateY(10px); transition: opacity .5s var(--ease), transform .5s var(--ease); pointer-events: none; }
-.launcher__teaser b { color: var(--ink); font-weight: 600; }
-.launcher__teaser small { display: block; margin-top: 6px; color: var(--faint); font-size: 12px; }
-.launcher.is-teasing .launcher__teaser { opacity: 1; transform: none; }
+.launcher { position: fixed; right: 20px; bottom: 20px; z-index: 70; display: flex; flex-direction: column; align-items: flex-end; gap: 12px; }
+.greet { position: relative; width: min(320px, calc(100vw - 100px)); padding: 16px 16px 14px; border: 1px solid var(--line-2); border-radius: 18px 18px 4px 18px; background: var(--surface); box-shadow: 0 30px 60px -24px var(--c13); animation: greetIn .6s var(--ease) both; }
+.greet[hidden] { display: none; }
+@keyframes greetIn { from { opacity: 0; transform: translateY(14px) scale(.97); } to { opacity: 1; transform: none; } }
+.greet__x { position: absolute; top: 8px; right: 8px; width: 28px; height: 28px; border: 0; border-radius: 50%; background: transparent; color: var(--muted); font: 400 20px/1 var(--font); cursor: pointer; transition: background-color .2s var(--ease), color .2s var(--ease); }
+.greet__x:hover { background: var(--surface-2); color: var(--ink); }
+.greet__who { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: var(--ink); }
+.greet__who small { font-weight: 500; font-size: 11px; color: var(--brass-2); padding: 2px 7px; border-radius: var(--r-pill); background: var(--c-seg); }
+.greet__ava { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--brass); color: var(--brass-ink); font-size: 12px; font-weight: 700; }
+.greet__msg { margin-top: 10px; font-size: 14.5px; line-height: 1.45; color: var(--ink-2); }
+.greet__chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.greet__chip { min-height: 34px; padding: 0 12px; border: 1px solid var(--brass); border-radius: var(--r-pill); background: transparent; color: var(--brass-2); font: 500 13px var(--font); cursor: pointer; transition: background-color .25s var(--ease), color .25s var(--ease); }
+.greet__chip:hover { background: var(--brass); color: var(--brass-ink); }
+.greet__note { margin-top: 10px; font-size: 11.5px; color: var(--faint); }
 .launcher__btn { position: relative; display: grid; place-items: center; width: 60px; height: 60px; border: 0; border-radius: 50%; background: var(--brass); cursor: pointer; box-shadow: 0 14px 34px -12px var(--c-glow); transition: transform .4s var(--ease), background-color .3s var(--ease); }
 .launcher__btn::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--brass); animation: dotRing 2.6s var(--ease) infinite; }
 .launcher__btn:hover { transform: scale(1.07); background: var(--brass-2); }
 .launcher__btn svg { width: 26px; height: 26px; fill: none; stroke: var(--brass-ink); stroke-width: 1.9; stroke-linejoin: round; }
 .launcher__btn[aria-busy="true"] svg { animation: blink 1s infinite; }
 .launcher.is-gone { display: none; }
-@media (max-width: 520px) { .launcher__teaser { display: none; } .launcher { right: 16px; bottom: 16px; } }
+@media (max-width: 520px) { .launcher { right: 16px; bottom: 16px; } .greet__msg { font-size: 14px; } }
 
 /* Footer */
 .foot { padding: 56px 0 40px; border-top: 1px solid var(--line); font-size: 14px; }

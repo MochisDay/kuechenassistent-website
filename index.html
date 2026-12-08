@@ -10,8 +10,8 @@
 <meta name="theme-color" content="#0d0c0b">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/tokens.css?v=11">
-<link rel="stylesheet" href="assets/css/site.css?v=11">
+<link rel="stylesheet" href="assets/css/tokens.css?v=12">
+<link rel="stylesheet" href="assets/css/site.css?v=12">
 </head>
 <body>
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -311,7 +311,7 @@
       </details>
       <details>
         <summary>Ist das datenschutzkonform?</summary>
-        <p>Der Chat lädt erst, wenn ein Besucher ihn anklickt. Wir liefern Ihnen die passenden Textbausteine für Ihre Datenschutzerklärung mit.</p>
+        <p>Wir richten den Chat datenschutzfreundlich ein und stimmen ihn auf Ihre Datenschutzerklärung und Ihr Cookie-Banner ab.</p>
       </details>
       <details>
         <summary>Wie lange bin ich gebunden?</summary>
@@ -378,9 +378,19 @@
 </footer>
 
 <div class="launcher" id="launcher">
-  <p class="launcher__teaser" id="launcher-teaser">Fragen zum Küchenassistenten? <b>Unser KI-Assistent antwortet sofort.</b><small>Der Chat von Tidio lädt erst beim Klick.</small></p>
+  <div class="greet" id="greet" role="dialog" aria-label="Begrüßung des KI-Assistenten" hidden>
+    <button class="greet__x" type="button" aria-label="Begrüßung schließen">×</button>
+    <p class="greet__who"><span class="greet__ava" aria-hidden="true">K</span>Küchenassistent <small>KI-Assistent</small></p>
+    <p class="greet__msg">Guten Tag! Ich beantworte Ihre Fragen zum Assistenten für Ihr Küchenstudio. Wobei kann ich helfen?</p>
+    <div class="greet__chips">
+      <button type="button" class="greet__chip" data-ask="Wie läuft die kostenlose Demo ab?">Wie läuft die Demo ab?</button>
+      <button type="button" class="greet__chip" data-ask="Was kostet das?">Was kostet das?</button>
+      <button type="button" class="greet__chip" data-ask="Können Sie auch meine Website neu machen?">Neue Website möglich?</button>
+    </div>
+    <p class="greet__note">Beim Klick wird der Chat von Tidio geladen.</p>
+  </div>
   <button class="launcher__btn" type="button" data-chat aria-label="Chat mit dem KI-Assistenten öffnen. Dabei wird der Chat-Dienst Tidio geladen." title="Chat öffnen (lädt Tidio)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4h0A2.5 2.5 0 0 1 3 13.5"/></svg></button>
 </div>
-<script src="assets/js/site.js?v=11" defer></script>
+<script src="assets/js/site.js?v=12" defer></script>
 </body>
 </html>

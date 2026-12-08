@@ -278,7 +278,7 @@
   let loading = false;
   $$('[data-chat]').forEach((b) => b.addEventListener('click', () => {
     if (!KEY) { location.href = `mailto:${MAIL}?subject=${encodeURIComponent('Frage an den Küchenassistenten')}`; return; }
-    if (window.tidioChatApi) { const l = $('#launcher'); if (l) l.classList.add('is-gone'); tidioChatApi.show(); tidioChatApi.open(); return; }
+    if (window.tidioChatApi) { const l = $('#launcher'); if (l) l.classList.add('is-gone'); tidioChatApi.show(); tidioChatApi.open(); if (window.__kaAsk) { tidioChatApi.messageFromVisitor(window.__kaAsk); window.__kaAsk = null; } return; }
     if (loading) return; loading = true; b.setAttribute('aria-busy', 'true');
     document.addEventListener('tidioChat-ready', () => {
       b.removeAttribute('aria-busy');
@@ -287,15 +287,22 @@
       tidioChatApi.on('close', () => { tidioChatApi.hide(); if (l) l.classList.remove('is-gone'); });
       if (l) l.classList.add('is-gone');
       tidioChatApi.show(); tidioChatApi.open();
+      if (window.__kaAsk) { const q = window.__kaAsk; window.__kaAsk = null; setTimeout(() => tidioChatApi.messageFromVisitor(q), 600); }
     }, { once: true });
     const s = document.createElement('script'); s.src = `https://code.tidio.co/${KEY}.js`; s.async = true; document.body.append(s);
   }));
 
-  /* Hinweis neben dem Chat-Knopf: kurz nach dem Laden einblenden, nach 9 Sekunden wieder weg */
-  const launcher = $('#launcher');
-  if (launcher) {
-    setTimeout(() => launcher.classList.add('is-teasing'), 2500);
-    setTimeout(() => launcher.classList.remove('is-teasing'), 11500);
+  /* Begrüßung wie ein Chat: erscheint nach ein paar Sekunden, Tidio lädt erst bei einem Klick */
+  const greet = $('#greet');
+  if (greet) {
+    let closed = false;
+    try { closed = sessionStorage.getItem('ka-greet') === 'x'; } catch {}
+    if (!closed) setTimeout(() => { if (!$('#launcher').classList.contains('is-gone')) greet.hidden = false; }, 3500);
+    $('.greet__x', greet).addEventListener('click', () => { greet.hidden = true; try { sessionStorage.setItem('ka-greet', 'x'); } catch {} });
+    $$('[data-ask]', greet).forEach((b) => b.addEventListener('click', () => {
+      window.__kaAsk = b.dataset.ask; greet.hidden = true;
+      $('.launcher__btn').click();
+    }));
   }
 
   /* Chatfenster im Look der Seite (Tidio liegt in einem Shadow-DOM) */
