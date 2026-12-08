@@ -14,6 +14,37 @@
     rv.forEach((el) => io.observe(el));
   } else rv.forEach((el) => el.classList.add('is-in'));
 
+
+  // Collage: einfliegen, Parallax beim Scrollen, Klick vergrößert
+  const cols = $$('[data-collage]');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if ('IntersectionObserver' in window && !still) {
+    const io2 = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io2.unobserve(e.target); } }), { threshold: 0.18 });
+    cols.forEach((c) => io2.observe(c));
+  } else cols.forEach((c) => c.classList.add('is-in'));
+  if (!still) {
+    let tick = false;
+    const par = () => {
+      tick = false;
+      if (matchMedia('(max-width: 760px)').matches) { $$('.cl').forEach((el) => el.style.removeProperty('--py')); return; }
+      cols.forEach((c) => {
+        const r = c.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > innerHeight) return;
+        const p = (r.top + r.height / 2 - innerHeight / 2) / innerHeight;
+        $$('.cl', c).forEach((el) => el.style.setProperty('--py', `${(-p * 90 * parseFloat(getComputedStyle(el).getPropertyValue('--d') || 1)).toFixed(1)}px`));
+      });
+    };
+    addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(par); } }, { passive: true });
+    addEventListener('resize', par); par();
+  }
+  const lb = $('#lb');
+  if (lb && lb.showModal) {
+    const img = $('img', lb), cap = $('figcaption', lb);
+    $$('.cl').forEach((b) => b.addEventListener('click', () => { const i = $('img', b); img.src = i.currentSrc || i.src; img.alt = i.alt; cap.textContent = b.dataset.cap; lb.showModal(); }));
+    $('.lb__x', lb).addEventListener('click', () => lb.close());
+    lb.addEventListener('click', (e) => { if (e.target === lb) lb.close(); });
+  }
+
   // Paket-Knopf wählt die passende Option im Formular vor
   $$('[data-pick]').forEach((a) => a.addEventListener('click', () => {
     const r = $(`#studio-form input[name="interesse"][value="${a.dataset.pick}"]`);

@@ -104,3 +104,44 @@
 .sec__head--sub h2 { font-size: clamp(30px, 3.6vw, 52px); }
 @media (max-width: 980px) { .refs--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 640px) { .refs--3, .refs--2 { grid-template-columns: minmax(0, 1fr); } }
+
+/* Collage: Referenzen verspielt */
+.collage { position: relative; aspect-ratio: 16 / 10; margin-top: 8px; }
+.collage--ka { aspect-ratio: 16 / 9.4; }
+.cl { position: absolute; left: var(--x); top: var(--y); width: var(--w); z-index: var(--z); padding: 0; border: 0; background: none; cursor: zoom-in; transform: translate3d(0, var(--py, 0px), 0) rotate(var(--r)); will-change: transform; }
+.cl:hover, .cl:focus-visible { z-index: 20; }
+.cl__in { display: block; transition: opacity .9s var(--ease), transform 1.1s var(--ease); transition-delay: calc(var(--i) * 110ms); }
+.js .collage:not(.is-in) .cl__in { opacity: 0; transform: translateY(80px) scale(.88) rotate(calc(var(--r) * 2)); }
+.cl__fl { position: relative; display: block; border-radius: var(--r-m); overflow: hidden; border: 1px solid var(--line-2); box-shadow: 0 40px 80px -30px var(--c36), 0 0 0 1px var(--c14); background: var(--surface); animation: clFloat 7s ease-in-out infinite alternate; animation-delay: calc(var(--i) * -1.3s); transition: box-shadow .5s var(--ease), border-color .5s var(--ease), scale .5s var(--ease); }
+.cl:hover .cl__fl, .cl:focus-visible .cl__fl { scale: 1.06; border-color: var(--brass); box-shadow: 0 60px 120px -30px var(--c36), 0 0 0 1px var(--c20); }
+.cl img { display: block; width: 100%; height: auto; }
+.cl__tag { position: absolute; left: 12px; bottom: 12px; padding: 6px 12px; border-radius: var(--r-pill); background: var(--c22); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); color: var(--ink); font-size: 13px; font-weight: 600; border: 1px solid var(--line-2); }
+.cl:focus-visible { outline: none; }
+.cl:focus-visible .cl__fl { outline: 2px solid var(--brass-2); outline-offset: 3px; }
+@keyframes clFloat { from { translate: 0 -6px; } to { translate: 0 8px; } }
+
+.feat { display: flex; flex-wrap: wrap; gap: 10px; margin-top: clamp(28px, 4vw, 48px); }
+.feat li { padding: 10px 16px; border: 1px solid var(--line-2); border-radius: var(--r-pill); background: var(--surface); color: var(--ink-2); font-size: 15px; }
+
+.lb { width: min(1200px, 94vw); max-height: 92vh; padding: 0; border: 1px solid var(--line-2); border-radius: var(--r-l); background: var(--bg-2); color: var(--ink); overflow: hidden; }
+.lb::backdrop { background: var(--c15); backdrop-filter: blur(6px); }
+.lb figure { margin: 0; }
+.lb img { display: block; width: 100%; max-height: calc(92vh - 60px); object-fit: contain; background: var(--bg); }
+.lb figcaption { padding: 16px 20px; font-weight: 600; }
+.lb__x { position: absolute; top: 10px; right: 10px; z-index: 2; width: 44px; height: 44px; border: 1px solid var(--line-2); border-radius: 50%; background: var(--c22); color: var(--ink); font: 400 24px/1 var(--font); cursor: pointer; }
+.lb__x:focus-visible { outline: 2px solid var(--brass-2); outline-offset: 2px; }
+.lb[open] { animation: lbIn .4s var(--ease); }
+@keyframes lbIn { from { opacity: 0; transform: scale(.96); } }
+
+@media (max-width: 760px) {
+  .collage, .collage--ka { aspect-ratio: auto; display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 24px 4px 36px; margin-inline: calc(var(--gut) * -1); padding-inline: var(--gut); scrollbar-width: none; }
+  .collage::-webkit-scrollbar { display: none; }
+  .cl { position: relative; left: auto; top: auto; flex: 0 0 80%; scroll-snap-align: center; transform: rotate(calc(var(--r) * .5)); }
+  .cl:nth-child(odd) { margin-top: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cl__fl { animation: none; }
+  .cl { transform: rotate(var(--r)); }
+  .cl__in { transition: none; }
+  .js .collage:not(.is-in) .cl__in { opacity: 1; transform: none; }
+}
