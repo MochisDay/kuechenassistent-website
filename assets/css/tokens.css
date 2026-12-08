@@ -1,0 +1,111 @@
+/* Küchenassistent · Tokens */
+@font-face {
+  font-family: "Geist";
+  src: url("../fonts/geist-latin-wght-normal.woff2") format("woff2-variations");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Geist";
+  src: url("../fonts/geist-latin-ext-wght-normal.woff2") format("woff2-variations");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+:root {
+  --font: "Geist", ui-sans-serif, system-ui, sans-serif;
+
+  --bg: #0d0c0b;
+  --bg-2: #13110f;
+  --surface: #1b1916;
+  --surface-2: #24211d;
+  --line: rgba(255, 238, 214, 0.1);
+  --line-2: rgba(255, 238, 214, 0.18);
+  --ink: #f4efe7;
+  --ink-2: #d9d2c7;
+  --muted: #a39a8e;
+  --faint: #6f675d;
+  --brass: #d9a866;
+  --brass-2: #f0c98a;
+  --brass-ink: #1a1307;
+  --ember: #e0684c;
+  --ember-soft: rgba(224, 104, 76, 0.2);
+  --sage: #9fcfa6;
+  --sage-soft: rgba(159, 207, 166, 0.18);
+  --night: #070a12;
+
+
+  /* Lichter, Schatten und Flächen der Seite */
+  --c1: rgba(255,238,214,0.06);
+  --c2: rgba(255,238,214,0.12);
+  --c3: rgba(13,12,11,0.72);
+  --c4: #3a2a17;
+  --c5: #16110c;
+  --c6: rgba(13,12,11,.55);
+  --c7: rgba(13,12,11,.15);
+  --c8: rgba(13,12,11,.7);
+  --c9: rgba(13,12,11,.75);
+  --c10: rgba(13,12,11,0);
+  --c11: rgba(13,12,11,.45);
+  --c12: rgba(24,22,19,0.72);
+  --c13: rgba(0,0,0,.8);
+  --c14: rgba(255,255,255,.02);
+  --c15: rgba(13,12,11,.9);
+  --c16: #6b5a45;
+  --c17: #2c241b;
+  --c18: #15110d;
+  --c19: #0a1024;
+  --c20: rgba(240,201,138,0.35);
+  --c21: rgba(240,201,138,0.12);
+  --c22: rgba(13,12,11,.82);
+  --c23: rgba(13,12,11,.35);
+  --c24: rgba(13,12,11,.2);
+  --c25: #f19a84;
+  --c26: rgba(217,168,102,.18);
+  --c27: rgba(19,17,15,.72);
+  --c28: rgba(24,22,19,.92);
+  --c29: rgba(255,238,214,.06);
+  --c30: rgba(244,239,231,.16);
+  --c31: rgba(159,207,166,.42);
+  --c32: #10160f;
+  --c33: rgba(255,238,214,.28);
+  --c34: #26221d;
+  --c35: #15120f;
+  --c36: rgba(0,0,0,.9);
+  --c37: #f3efe8;
+  --c38: #2a241d;
+  --c39: #8b8177;
+  --c40: #e3ddd3;
+  --c41: #c9b79c;
+  --c42: #8c7357;
+  --c43: #5a4632;
+  --c44: #e2dbd0;
+  --c45: rgba(0,0,0,.4);
+  --c46: rgba(0,0,0,.5);
+  --c47: rgba(217,168,102,.16);
+  --c48: rgba(27,25,22,.85);
+
+  --c-sheen: rgba(255, 255, 255, 0.35);
+  --c-glow: rgba(217, 168, 102, 0.55);
+  --c-ghost-glow: rgba(244, 239, 231, 0.35);
+  --c-fill-a: rgba(217, 168, 102, 0.25);
+  --c-seg: rgba(217, 168, 102, 0.12);
+
+  --c-m1: rgba(13, 12, 11, 0.88);
+  --c-m2: rgba(13, 12, 11, 0.55);
+  --c-m3: rgba(13, 12, 11, 0.85);
+
+  --r-s: 8px;
+  --r-m: 14px;
+  --r-l: 22px;
+  --r-pill: 999px;
+
+  --w: 1200px;
+  --gut: clamp(20px, 4vw, 48px);
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
