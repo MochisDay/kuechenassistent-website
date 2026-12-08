@@ -262,7 +262,13 @@
   if (greet) {
     let closed = false;
     try { closed = sessionStorage.getItem('ka-greet') === 'x'; } catch {}
-    if (!closed) setTimeout(() => { if (!$('#launcher').classList.contains('is-gone')) greet.hidden = false; }, 3500);
+    // Begrüßung erst nach dem Hero zeigen, damit sie nicht über dem Beispiel-Chat liegt
+    if (!closed) {
+      let ready = false, shown = false;
+      const show = () => { if (shown || !ready || scrollY < innerHeight * 0.6 || $('#launcher').classList.contains('is-gone')) return; shown = true; greet.hidden = false; removeEventListener('scroll', show); };
+      setTimeout(() => { ready = true; show(); }, 2500);
+      addEventListener('scroll', show, { passive: true });
+    }
     $('.greet__x', greet).addEventListener('click', () => { greet.hidden = true; try { sessionStorage.setItem('ka-greet', 'x'); } catch {} });
     $$('[data-ask]', greet).forEach((b) => b.addEventListener('click', () => {
       window.__kaAsk = b.dataset.ask; greet.hidden = true;
