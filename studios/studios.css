@@ -189,3 +189,4 @@
 .shero .actions { margin-top: 24px; }
 .sm-short { display: none; }
 @media (max-width: 560px) { .sm-long { display: none; } .sm-short { display: inline; } }
+.sec__head .mkt { margin-top: 12px; font-size: 16px; color: var(--ink-2); }
