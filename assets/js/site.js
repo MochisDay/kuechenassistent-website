@@ -286,7 +286,10 @@
       setTimeout(() => { ready = true; show(); }, 2500);
       addEventListener('scroll', show, { passive: true });
     }
-    $('.greet__x', greet).addEventListener('click', () => { greet.hidden = true; try { sessionStorage.setItem('ka-greet', 'x'); } catch {} });
+    const closeGreet = () => { greet.hidden = true; try { sessionStorage.setItem('ka-greet', 'x'); } catch {} };
+    $('.greet__x', greet).addEventListener('click', closeGreet);
+    // Tippen irgendwo daneben schließt die Begrüßung auch
+    document.addEventListener('pointerdown', (e) => { if (!greet.hidden && !e.target.closest('#launcher')) closeGreet(); });
     $$('[data-ask]', greet).forEach((b) => b.addEventListener('click', () => {
       window.__kaAsk = b.dataset.ask; greet.hidden = true;
       $('.launcher__btn').click();
