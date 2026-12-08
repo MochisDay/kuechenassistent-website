@@ -301,8 +301,6 @@
   /* Chatfenster im Look der Seite (Tidio liegt in einem Shadow-DOM) */
   const THEME = `.chat,#conversation-group,.input-group{background:#1b1916!important}
 #conversation-group{background:linear-gradient(180deg,#1b1916,#13110f)!important}
-.chat>div:not(#conversation-group):not(.input-group),.chat>div:not(#conversation-group):not(.input-group) *{color:#f4efe7!important}
-.chat>div:not(#conversation-group):not(.input-group) svg *{fill:#f4efe7!important}
 .message-operator{background:#2a2621!important;color:#eceae6!important}
 .message-operator *{color:#eceae6!important}
 .message-visitor{background:#d9a866!important;color:#1a1307!important}
@@ -315,11 +313,24 @@
 #button-body{background:#d9a866!important;box-shadow:0 14px 34px -12px rgba(217,168,102,.55)!important}
 #button-body svg path{fill:#1a1307!important}
 .flyMessage,.flyMessage .message-container{background:#1b1916!important;color:#eceae6!important;border:1px solid rgba(255,238,214,.18)}`;
+  // Tidio vergibt wechselnde Klassennamen: helle Flächen und dunkle Schrift werden deshalb direkt umgefärbt
+  const lum = (c) => { const m = c.match(/\d+(\.\d+)?/g); if (!m) return 1; const [r, g, b] = m.map(Number); return (0.299 * r + 0.587 * g + 0.114 * b) / 255; };
+  const alpha = (c) => { const m = c.match(/rgba\([^)]*,\s*([\d.]+)\)/); return m ? +m[1] : 1; };
   setInterval(() => {
     const host = document.getElementById('tidio-chat');
     const sr = host && host.shadowRoot;
-    if (sr && !sr.getElementById('ka-theme')) { const st = document.createElement('style'); st.id = 'ka-theme'; st.textContent = THEME; sr.append(st); }
-  }, 400);
+    if (!sr) return;
+    if (!sr.getElementById('ka-theme')) { const st = document.createElement('style'); st.id = 'ka-theme'; st.textContent = THEME; sr.append(st); }
+    const chat = sr.querySelector('.chat');
+    if (!chat || chat.offsetParent === null && !chat.getClientRects().length) return;
+    chat.querySelectorAll('*').forEach((el) => {
+      if (el.closest('.message-visitor') || el.closest('#button-body')) return;
+      const cs = getComputedStyle(el);
+      if (alpha(cs.backgroundColor) > 0.5 && lum(cs.backgroundColor) > 0.85) { el.style.setProperty('background-color', '#24211d', 'important'); el.style.setProperty('border-color', 'rgba(255,238,214,.14)', 'important'); }
+      if (lum(cs.color) < 0.45) el.style.setProperty('color', '#eceae6', 'important');
+      if (el.tagName === 'path' && cs.fill && lum(cs.fill) < 0.45 && !el.closest('button.send-button')) el.style.setProperty('fill', '#d9a866', 'important');
+    });
+  }, 500);
 
   /* Eine Einblendung: Abschnittsköpfe und Karten */
   if (!reduce && 'IntersectionObserver' in window) {
