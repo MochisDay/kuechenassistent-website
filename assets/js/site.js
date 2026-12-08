@@ -133,116 +133,81 @@
     }
   }
 
-  /* Lücken-Rechner: eine große Zahl, sieben Balken zum Ziehen */
+  /* Lücken-Rechner: Öffnungszeiten links, die Woche als sieben Säulen rechts */
   const calc = $('.calc');
   if (calc) {
     const wrap = $('.calc-wrap');
     const D = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'];
-    const DL = ['Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag', 'Sonntag'];
-    const PRESETS = {
-      a: [[9, 18], [9, 18], [9, 18], [9, 18], [9, 18], [10, 14], null],
-      b: [[10, 19], [10, 19], [10, 19], [10, 19], [10, 19], [10, 16], null],
-      c: [null, [9, 18], [9, 18], [9, 18], [9, 18], [9, 13], null]
-    };
-    const state = D.map(() => ({ on: true, f: 9, t: 18 }));
-    const lunch = { on: false, f: 13, t: 14 };
-
-    const mkRange = (label, get, set) => {
-      const r = document.createElement('div'); r.className = 'rng';
-      r.innerHTML = `<div class="rng__track"><div class="rng__fill"></div></div><div class="rng__ticks"></div>` +
-        `<input type="range" min="0" max="24" step="1" aria-label="${label} von"><input type="range" min="0" max="24" step="1" aria-label="${label} bis">`;
-      const [a, b] = $$('input', r);
-      const paint = () => { const v = get(); a.value = v.f; b.value = v.t; r.style.setProperty('--a', `${v.f / 24 * 100}%`); r.style.setProperty('--b', `${v.t / 24 * 100}%`); a.setAttribute('aria-valuetext', `${v.f} Uhr`); b.setAttribute('aria-valuetext', `${v.t} Uhr`); };
-      a.addEventListener('input', () => { const v = get(); set({ f: Math.min(+a.value, v.t - 1), t: v.t }); clearPreset(); update(); });
-      b.addEventListener('input', () => { const v = get(); set({ f: v.f, t: Math.max(+b.value, v.f + 1) }); clearPreset(); update(); });
-      r.paint = paint; return r;
-    };
-    const clearPreset = () => $$('[data-preset]').forEach((x) => x.setAttribute('aria-pressed', 'false'));
-    const list = $('#calc-days');
-    const rows = D.map((d, i) => {
-      const li = document.createElement('li'); li.className = 'day';
-      const tg = document.createElement('button'); tg.type = 'button'; tg.className = 'day__tg'; tg.textContent = d; tg.setAttribute('aria-label', `${DL[i]} geöffnet`);
-      const rng = mkRange(DL[i], () => state[i], (v) => { state[i].f = v.f; state[i].t = v.t; });
-      const t = document.createElement('span'); t.className = 'day__t';
-      tg.addEventListener('click', () => { state[i].on = !state[i].on; clearPreset(); update(); });
-      li.append(tg, rng, t); list.append(li);
-      return { li, tg, rng, t };
+    const G = { wk: { on: true, f: 9, t: 18 }, sa: { on: true, f: 10, t: 14 }, so: { on: false, f: 10, t: 14 } };
+    const opt = { mo: false, lunch: false };
+    const cols = $('#calc-cols');
+    const cells = D.map((d) => {
+      const c = document.createElement('div'); c.className = 'wk__col';
+      const bar = document.createElement('div'); bar.className = 'wk__bar';
+      const hs = Array.from({ length: 24 }, () => { const h = document.createElement('i'); bar.append(h); return h; });
+      const l = document.createElement('span'); l.className = 'wk__d'; l.textContent = d;
+      c.append(bar, l); cols.append(c); return hs;
     });
-    const lunchRow = document.createElement('div'); lunchRow.className = 'lunch';
-    const lunchBtn = document.createElement('button'); lunchBtn.type = 'button'; lunchBtn.className = 'mini-toggle'; lunchBtn.textContent = 'Pause'; lunchBtn.setAttribute('aria-label', 'Mittagspause');
-    const lunchRng = mkRange('Mittagspause', () => lunch, (v) => { lunch.f = v.f; lunch.t = v.t; });
-    const lunchT = document.createElement('span'); lunchT.className = 'lunch__t';
-    lunchRow.append(lunchBtn, lunchRng, lunchT);
-    list.after(lunchRow);
-    lunchBtn.addEventListener('click', () => { lunch.on = !lunch.on; update(); });
+    const dayOf = (i) => (i < 5 ? G.wk : i === 5 ? G.sa : G.so);
+    const openMap = () => D.map((_, i) => {
+      const g = dayOf(i), closedDay = !g.on || (i === 0 && opt.mo);
+      return Array.from({ length: 24 }, (_, h) => !closedDay && h >= g.f && h < g.t && !(opt.lunch && i < 6 && h === 13));
+    });
+    $$('.hrow').forEach((row) => {
+      const g = G[row.dataset.g];
+      $$('select', row).forEach((sel) => {
+        for (let h = 0; h <= 24; h++) { const o = document.createElement('option'); o.value = h; o.textContent = `${pad(h)}:00`; sel.append(o); }
+        sel.value = g[sel.dataset.k];
+        sel.addEventListener('change', () => {
+          g[sel.dataset.k] = +sel.value;
+          if (g.t <= g.f) { if (sel.dataset.k === 'f') g.t = Math.min(24, g.f + 1); else g.f = Math.max(0, g.t - 1); }
+          if (!g.on) { g.on = true; }
+          update();
+        });
+      });
+      $('.sw', row).addEventListener('click', () => { g.on = !g.on; update(); });
+    });
+    const chip = (id, k) => $(id).addEventListener('click', () => { opt[k] = !opt[k]; update(); });
+    chip('#calc-mo', 'mo'); chip('#calc-lunch', 'lunch');
 
-    const openMap = () => state.map((s) => Array.from({ length: 24 }, (_, h) => s.on && h >= s.f && h < s.t && !(lunch.on && h >= lunch.f && h < lunch.t)));
-    const fmt = (h) => `${pad(h)}:00`;
-    const fmtWait = (m) => { const h = Math.floor(m / 60), mm = m % 60; return h ? `${h} Std.${mm ? ` ${mm} Min.` : ''}` : `${mm} Min.`; };
-    let shownClosed = null;
-    function countTo(el, to) {
-      if (reduce || shownClosed === null) { el.textContent = to; shownClosed = to; return; }
-      const from = shownClosed, t0 = performance.now(); shownClosed = to;
-      const tick = (t) => { const k = Math.min(1, (t - t0) / 500); el.textContent = Math.round(from + (to - from) * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(tick); };
+    let shown = null;
+    const countTo = (el, to) => {
+      if (reduce || shown === null) { el.textContent = to; shown = to; return; }
+      const from = shown, t0 = performance.now(); shown = to;
+      const tick = (t) => { const k = Math.min(1, (t - t0) / 700); el.textContent = Math.round(from + (to - from) * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(tick); };
       requestAnimationFrame(tick);
-    }
-    function update() {
-      const map = openMap();
-      rows.forEach((r, i) => {
-        const s = state[i];
-        r.li.classList.toggle('is-off', !s.on);
-        r.tg.setAttribute('aria-pressed', String(s.on));
-        r.rng.paint();
-        r.t.textContent = s.on ? `${s.f}–${s.t} Uhr` : 'zu';
-      });
-      lunchRng.paint();
-      lunchBtn.setAttribute('aria-pressed', String(lunch.on));
-      lunchRow.classList.toggle('is-on', lunch.on);
-      lunchT.textContent = lunch.on ? `${lunch.f}–${lunch.t} Uhr` : 'keine';
-      const open = map.flat().filter(Boolean).length, closed = 168 - open;
-      countTo($('#calc-closed'), closed);
-      $('#calc-closed-label').textContent = calc.classList.contains('is-bot') ? 'pro Woche antwortet jetzt Ihr Assistent, sofort und in Ihrem Namen.' : 'pro Woche antwortet bei Ihnen niemand.';
-      moments(map);
-    }
-    const setPreset = (key) => {
-      PRESETS[key].forEach((v, i) => { state[i].on = !!v; if (v) { state[i].f = v[0]; state[i].t = v[1]; } });
-      $$('[data-preset]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.preset === key)));
-      update();
     };
-    $$('[data-preset]').forEach((b) => b.addEventListener('click', () => setPreset(b.dataset.preset)));
-
-    // Beispiel-Momente in geschlossenen Zeiten, mit Wartezeit bis zur nächsten Öffnung
-    const CANDIDATES = [[1, 20, 37, 'Frage zu einer Inselküche'], [5, 21, 48, 'Bitte um Rückruf'], [6, 20, 14, 'Terminwunsch für nächste Woche'], [4, 19, 12, 'Frage zu Lieferzeiten'], [6, 11, 5, 'Frage zu Ausstellungsgeräten'], [2, 22, 30, 'Frage zum Aufmaß']];
-    function moments(map) {
-      const ol = $('#calc-moments'); ol.replaceChildren();
-      const isOpenAt = (min) => { const m = ((min % 10080) + 10080) % 10080; return map[Math.floor(m / 1440)][Math.floor((m % 1440) / 60)]; };
-      const anyOpen = map.some((d) => d.some(Boolean));
-      CANDIDATES.filter(([d, h]) => !map[d][h]).slice(0, 3).forEach(([d, h, m, what]) => {
-        const start = d * 1440 + h * 60 + m;
-        let w = 0; if (anyOpen) { while (!isOpenAt(start + w) && w < 10080) w++; }
-        const n = (start + w) % 10080, nd = Math.floor(n / 1440), nm = n % 1440;
-        const li = document.createElement('li'); li.className = 'moment';
-        li.innerHTML = `<p class="moment__t">${DL[d]}, ${pad(h)}:${pad(m)} Uhr</p><p class="moment__q">${what}</p>` +
-          `<p class="moment__wait">${anyOpen ? `Wartet ${fmtWait(w)}, bis ${DL[nd]} ${pad(Math.floor(nm / 60))}:${pad(nm % 60)} Uhr` : 'Bekommt keine Antwort'}</p>` +
-          `<p class="moment__bot">Mit Assistent: Antwort in Sekunden</p>`;
-        ol.append(li);
+    function update() {
+      const bot = calc.classList.contains('is-bot');
+      $$('.hrow').forEach((row) => {
+        const g = G[row.dataset.g];
+        row.classList.toggle('is-off', !g.on);
+        $('.sw', row).setAttribute('aria-pressed', String(g.on));
+        $$('select', row).forEach((sel) => { sel.value = g[sel.dataset.k]; });
       });
+      $('#calc-mo').setAttribute('aria-pressed', String(opt.mo));
+      $('#calc-lunch').setAttribute('aria-pressed', String(opt.lunch));
+      const map = openMap();
+      map.forEach((day, i) => day.forEach((o, h) => { cells[i][h].className = o ? 'is-open' : ''; }));
+      const closed = 168 - map.flat().filter(Boolean).length;
+      countTo($('#calc-closed'), bot ? 0 : closed);
+      $('#calc-closed-label').textContent = bot
+        ? `ohne Antwort. Ihr Assistent übernimmt alle ${closed} Stunden, sofort und in Ihrem Namen.`
+        : 'pro Woche ist bei Ihnen niemand erreichbar.';
     }
-
     const toggle = $('#calc-toggle');
     toggle.addEventListener('click', () => {
       const on = toggle.getAttribute('aria-pressed') !== 'true';
       toggle.setAttribute('aria-pressed', String(on));
-      // Welle im Uhrzeigersinn, von innen nach außen
       calc.classList.toggle('is-bot', on); wrap.classList.toggle('is-bot', on);
       update();
     });
-    setPreset('a');
+    update();
 
     window.__calcSummary = () => {
       const map = openMap(), open = map.flat().filter(Boolean).length;
-      const lines = D.map((d, i) => `${d}: ${state[i].on ? `${state[i].f}–${state[i].t} Uhr` : 'geschlossen'}`);
-      return `Öffnungszeiten: ${lines.join(', ')}${lunch.on ? `, Mittagspause ${lunch.f}–${lunch.t} Uhr` : ''}. Geöffnet: ${open} Std./Woche, ohne Antwort: ${168 - open} Std./Woche.`;
+      const t = (g) => (g.on ? `${g.f}–${g.t} Uhr` : 'geschlossen');
+      return `Öffnungszeiten: Mo–Fr ${t(G.wk)}${opt.mo ? ' (Montag geschlossen)' : ''}, Sa ${t(G.sa)}, So ${t(G.so)}${opt.lunch ? ', Mittagspause 13–14 Uhr' : ''}. Geöffnet: ${open} Std./Woche, ohne Antwort: ${168 - open} Std./Woche.`;
     };
   }
 
