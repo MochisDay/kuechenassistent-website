@@ -230,14 +230,25 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .chip:hover { color: var(--ink); border-color: var(--c33); }
 .chip[aria-pressed="true"] { background: var(--ink-2); border-color: var(--ink-2); color: var(--bg); }
 
-.toggle { display: inline-flex; align-items: center; gap: 12px; padding: 6px 18px 6px 6px; border: 1px solid var(--line-2); border-radius: var(--r-pill); background: var(--bg-2); color: var(--ink); font: 600 15px var(--font); cursor: pointer; transition: border-color .3s var(--ease), box-shadow .4s var(--ease); }
-.toggle:hover { border-color: var(--brass); }
-.toggle:focus-visible { outline: 2px solid var(--brass); outline-offset: 3px; }
-.toggle[aria-pressed="true"] { border-color: var(--brass); box-shadow: 0 12px 34px -16px var(--brass); }
-.toggle__knob { position: relative; width: 44px; height: 26px; border-radius: var(--r-pill); background: var(--surface-2); transition: background-color .3s var(--ease); }
-.toggle__knob::after { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: var(--ink); transition: transform .35s var(--ease); }
-.toggle[aria-pressed="true"] .toggle__knob { background: var(--brass); }
-.toggle[aria-pressed="true"] .toggle__knob::after { transform: translateX(18px); background: var(--brass-ink); }
+.toggle { position: relative; display: inline-flex; align-items: center; gap: 16px; min-height: 68px; padding: 10px 26px 10px 12px; border: 1px solid var(--brass); border-radius: var(--r-pill); background: var(--c26); color: var(--ink); text-align: left; cursor: pointer; transition: background-color .35s var(--ease), box-shadow .4s var(--ease), transform .2s var(--ease); }
+.toggle::before { content: ""; position: absolute; inset: -1px; border-radius: inherit; border: 1px solid var(--brass); opacity: 0; pointer-events: none; }
+.js .toggle[aria-pressed="false"]::before { animation: togglePing 2.4s var(--ease) infinite; }
+@keyframes togglePing { 0% { opacity: .7; transform: scale(1); } 70%, 100% { opacity: 0; transform: scale(1.08, 1.3); } }
+.toggle:hover { background: var(--c20); transform: translateY(-1px); box-shadow: 0 16px 40px -18px var(--brass); }
+.toggle:active { transform: translateY(0) scale(.99); }
+.toggle:focus-visible { outline: 2px solid var(--brass-2); outline-offset: 4px; }
+.toggle[aria-pressed="true"] { background: var(--brass); color: var(--brass-ink); box-shadow: 0 18px 44px -18px var(--brass); }
+.toggle__t { display: grid; gap: 2px; }
+.toggle__t b { font-size: 17px; font-weight: 600; letter-spacing: -0.01em; }
+.toggle__t small { font-size: 13px; color: var(--muted); }
+.toggle[aria-pressed="true"] .toggle__t small { color: var(--c4); }
+.toggle__off, .toggle[aria-pressed="true"] .toggle__on { display: none; }
+.toggle[aria-pressed="true"] .toggle__off { display: block; }
+.toggle__knob { position: relative; flex: none; width: 56px; height: 34px; border-radius: var(--r-pill); background: var(--surface-2); transition: background-color .3s var(--ease); }
+.toggle__knob::after { content: ""; position: absolute; top: 4px; left: 4px; width: 26px; height: 26px; border-radius: 50%; background: var(--brass); transition: transform .4s var(--ease), background-color .3s var(--ease); }
+.toggle[aria-pressed="true"] .toggle__knob { background: var(--brass-ink); }
+.toggle[aria-pressed="true"] .toggle__knob::after { transform: translateX(22px); background: var(--brass); }
+@media (prefers-reduced-motion: reduce) { .js .toggle[aria-pressed="false"]::before { animation: none; } }
 
 /* Die Woche: sieben Säulen, oben 0 Uhr, unten 24 Uhr */
 .wk { margin: 0; }
@@ -267,7 +278,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .calc { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .calc__side { display: contents; }
   .wk { order: 3; margin-top: 24px; }
-  .toggle { order: 4; justify-self: start; margin-top: 20px; }
+  .toggle { order: 4; width: 100%; margin-top: 20px; }
   .hours { order: 5; margin-bottom: 0; }
   .wk__bar, .wk__axis { height: 220px; }
 }
