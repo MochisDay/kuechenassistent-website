@@ -134,10 +134,14 @@
 @keyframes lbIn { from { opacity: 0; transform: scale(.96); } }
 
 @media (max-width: 760px) {
-  .collage, .collage--ka { aspect-ratio: auto; display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 24px 4px 36px; margin-inline: calc(var(--gut) * -1); padding-inline: var(--gut); scrollbar-width: none; }
-  .collage::-webkit-scrollbar { display: none; }
-  .cl { position: relative; left: auto; top: auto; flex: 0 0 80%; scroll-snap-align: center; transform: none; rotate: calc(var(--r) * .5); }
-  .cl:nth-child(odd) { margin-top: 14px; }
+  .collage { aspect-ratio: 3 / 4.1; margin-inline: -6px; margin-bottom: 36px; }
+  .collage--ka { aspect-ratio: 3 / 4.5; }
+  .cl--nomob { display: none; }
+  .cl { left: var(--mx); top: var(--my); width: var(--mw); rotate: var(--mr); }
+  .cl__tag { left: 8px; top: 8px; padding: 4px 9px; font-size: 11px; }
+  .cl__fl { border-radius: var(--r-s); box-shadow: 0 24px 48px -18px var(--c36), 0 0 0 1px var(--c14); }
+  .feat li { padding: 8px 13px; font-size: 14px; }
+}
 }
 @media (prefers-reduced-motion: reduce) {
   .cl__fl { animation: none; }

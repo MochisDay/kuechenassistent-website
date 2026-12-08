@@ -26,12 +26,12 @@
     let tick = false;
     const par = () => {
       tick = false;
-      if (matchMedia('(max-width: 760px)').matches) { $$('.cl').forEach((el) => el.style.removeProperty('--py')); return; }
+      const amp = matchMedia('(max-width: 760px)').matches ? 40 : 90;
       cols.forEach((c) => {
         const r = c.getBoundingClientRect();
         if (r.bottom < 0 || r.top > innerHeight) return;
         const p = (r.top + r.height / 2 - innerHeight / 2) / innerHeight;
-        $$('.cl', c).forEach((el) => el.style.setProperty('--py', `${(-p * 90 * parseFloat(getComputedStyle(el).getPropertyValue('--d') || 1)).toFixed(1)}px`));
+        $$('.cl', c).forEach((el) => el.style.setProperty('--py', `${(-p * amp * parseFloat(getComputedStyle(el).getPropertyValue('--d') || 1)).toFixed(1)}px`));
       });
     };
     addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(par); } }, { passive: true });
