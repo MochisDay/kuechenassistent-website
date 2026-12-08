@@ -133,7 +133,7 @@
     }
   }
 
-  /* Lücken-Rechner: Schieberegler pro Tag, Wochen-Ziffernblatt mit 7 Ringen */
+  /* Lücken-Rechner: eine große Zahl, sieben Balken zum Ziehen */
   const calc = $('.calc');
   if (calc) {
     const wrap = $('.calc-wrap');
@@ -147,53 +147,34 @@
     const state = D.map(() => ({ on: true, f: 9, t: 18 }));
     const lunch = { on: false, f: 13, t: 14 };
 
-    // Regler bauen
     const mkRange = (label, get, set) => {
       const r = document.createElement('div'); r.className = 'rng';
       r.innerHTML = `<div class="rng__track"><div class="rng__fill"></div></div><div class="rng__ticks"></div>` +
         `<input type="range" min="0" max="24" step="1" aria-label="${label} von"><input type="range" min="0" max="24" step="1" aria-label="${label} bis">`;
       const [a, b] = $$('input', r);
       const paint = () => { const v = get(); a.value = v.f; b.value = v.t; r.style.setProperty('--a', `${v.f / 24 * 100}%`); r.style.setProperty('--b', `${v.t / 24 * 100}%`); a.setAttribute('aria-valuetext', `${v.f} Uhr`); b.setAttribute('aria-valuetext', `${v.t} Uhr`); };
-      a.addEventListener('input', () => { const v = get(); set({ f: Math.min(+a.value, v.t - 1), t: v.t }); paint(); update(); });
-      b.addEventListener('input', () => { const v = get(); set({ f: v.f, t: Math.max(+b.value, v.f + 1) }); paint(); update(); });
+      a.addEventListener('input', () => { const v = get(); set({ f: Math.min(+a.value, v.t - 1), t: v.t }); clearPreset(); update(); });
+      b.addEventListener('input', () => { const v = get(); set({ f: v.f, t: Math.max(+b.value, v.f + 1) }); clearPreset(); update(); });
       r.paint = paint; return r;
     };
+    const clearPreset = () => $$('[data-preset]').forEach((x) => x.setAttribute('aria-pressed', 'false'));
     const list = $('#calc-days');
     const rows = D.map((d, i) => {
       const li = document.createElement('li'); li.className = 'day';
       const tg = document.createElement('button'); tg.type = 'button'; tg.className = 'day__tg'; tg.textContent = d; tg.setAttribute('aria-label', `${DL[i]} geöffnet`);
       const rng = mkRange(DL[i], () => state[i], (v) => { state[i].f = v.f; state[i].t = v.t; });
       const t = document.createElement('span'); t.className = 'day__t';
-      tg.addEventListener('click', () => { state[i].on = !state[i].on; update(); });
+      tg.addEventListener('click', () => { state[i].on = !state[i].on; clearPreset(); update(); });
       li.append(tg, rng, t); list.append(li);
       return { li, tg, rng, t };
     });
+    const lunchRow = document.createElement('div'); lunchRow.className = 'lunch';
+    const lunchBtn = document.createElement('button'); lunchBtn.type = 'button'; lunchBtn.className = 'mini-toggle'; lunchBtn.textContent = 'Pause'; lunchBtn.setAttribute('aria-label', 'Mittagspause');
     const lunchRng = mkRange('Mittagspause', () => lunch, (v) => { lunch.f = v.f; lunch.t = v.t; });
-    $('#lunch-range').append(lunchRng);
-    const lunchBtn = $('#lunch-on');
+    const lunchT = document.createElement('span'); lunchT.className = 'lunch__t';
+    lunchRow.append(lunchBtn, lunchRng, lunchT);
+    list.after(lunchRow);
     lunchBtn.addEventListener('click', () => { lunch.on = !lunch.on; update(); });
-
-    // Ziffernblatt: 7 Ringe (innen Montag, außen Sonntag), je 24 Stunden-Segmente
-    const svg = $('#dial'), NS = 'http://www.w3.org/2000/svg', C = 200;
-    const R0 = 92, STEP = 14.5, SW = 10;
-    const pt = (r, a) => [C + r * Math.cos(a), C + r * Math.sin(a)];
-    const segs = [];
-    D.forEach((d, di) => {
-      const r = R0 + di * STEP;
-      for (let h = 0; h < 24; h++) {
-        const a0 = (h / 24) * Math.PI * 2 - Math.PI / 2 + 0.012, a1 = ((h + 1) / 24) * Math.PI * 2 - Math.PI / 2 - 0.012;
-        const [x0, y0] = pt(r, a0), [x1, y1] = pt(r, a1);
-        const p = document.createElementNS(NS, 'path');
-        p.setAttribute('d', `M${x0.toFixed(2)} ${y0.toFixed(2)} A${r} ${r} 0 0 1 ${x1.toFixed(2)} ${y1.toFixed(2)}`);
-        p.setAttribute('class', 'seg'); p.setAttribute('fill', 'none'); p.setAttribute('stroke-width', SW); p.setAttribute('stroke-linecap', 'butt');
-        p.dataset.d = di; p.dataset.h = h;
-        svg.append(p); segs.push(p);
-      }
-    });
-    [[0, '0'], [6, '6'], [12, '12'], [18, '18']].forEach(([h, s]) => {
-      const a = (h / 24) * Math.PI * 2 - Math.PI / 2, [x, y] = pt(R0 + 6 * STEP + 22, a);
-      const t = document.createElementNS(NS, 'text'); t.setAttribute('class', 'lbl'); t.setAttribute('x', x.toFixed(1)); t.setAttribute('y', (y + 4).toFixed(1)); t.setAttribute('text-anchor', 'middle'); t.textContent = `${s} Uhr`; svg.append(t);
-    });
 
     const openMap = () => state.map((s) => Array.from({ length: 24 }, (_, h) => s.on && h >= s.f && h < s.t && !(lunch.on && h >= lunch.f && h < lunch.t)));
     const fmt = (h) => `${pad(h)}:00`;
@@ -216,14 +197,11 @@
       });
       lunchRng.paint();
       lunchBtn.setAttribute('aria-pressed', String(lunch.on));
-      lunchBtn.closest('.lunch').classList.toggle('is-on', lunch.on);
-      let open = 0;
-      segs.forEach((p) => { const o = map[p.dataset.d][p.dataset.h]; p.classList.toggle('is-open', o); p.classList.toggle('is-closed', !o); if (o) open++; });
-      const closed = 168 - open;
-      $('#calc-open').textContent = open;
+      lunchRow.classList.toggle('is-on', lunch.on);
+      lunchT.textContent = lunch.on ? `${lunch.f}–${lunch.t} Uhr` : 'keine';
+      const open = map.flat().filter(Boolean).length, closed = 168 - open;
       countTo($('#calc-closed'), closed);
-      $('#calc-closed-label').innerHTML = calc.classList.contains('is-bot') ? 'Stunden pro Woche<br>antwortet der Assistent' : 'Stunden pro Woche<br>antwortet niemand';
-      svg.setAttribute('aria-label', `Wochenplan: ${open} Stunden geöffnet, ${closed} Stunden ohne Antwort`);
+      $('#calc-closed-label').textContent = calc.classList.contains('is-bot') ? 'pro Woche antwortet jetzt Ihr Assistent, sofort und in Ihrem Namen.' : 'pro Woche antwortet bei Ihnen niemand.';
       moments(map);
     }
     const setPreset = (key) => {
@@ -256,7 +234,6 @@
       const on = toggle.getAttribute('aria-pressed') !== 'true';
       toggle.setAttribute('aria-pressed', String(on));
       // Welle im Uhrzeigersinn, von innen nach außen
-      segs.forEach((p) => p.style.setProperty('--d', `${(+p.dataset.h * 0.025 + +p.dataset.d * 0.04).toFixed(3)}s`));
       calc.classList.toggle('is-bot', on); wrap.classList.toggle('is-bot', on);
       update();
     });

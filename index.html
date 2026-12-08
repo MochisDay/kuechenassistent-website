@@ -10,8 +10,8 @@
 <meta name="theme-color" content="#0d0c0b">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/tokens.css?v=8">
-<link rel="stylesheet" href="assets/css/site.css?v=8">
+<link rel="stylesheet" href="assets/css/tokens.css?v=9">
+<link rel="stylesheet" href="assets/css/site.css?v=9">
 </head>
 <body>
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -159,38 +159,24 @@
     </header>
 
     <div class="calc">
-      <div class="calc__panel">
-        <div class="calc__top">
-          <div class="segctl" role="group" aria-label="Vorlage wählen">
-            <button type="button" class="segctl__b" data-preset="a" aria-pressed="true">Mo–Fr 9–18 · Sa 10–14</button>
-            <button type="button" class="segctl__b" data-preset="b" aria-pressed="false">Mo–Fr 10–19 · Sa 10–16</button>
-            <button type="button" class="segctl__b" data-preset="c" aria-pressed="false">Di–Fr 9–18 · Sa 9–13</button>
-          </div>
-        </div>
-        <ol class="days" id="calc-days" aria-label="Öffnungszeiten pro Tag"></ol>
-        <div class="lunch">
-          <button type="button" class="mini-toggle" id="lunch-on" aria-pressed="false"><span class="mini-toggle__k" aria-hidden="true"></span>Mittagspause</button>
-          <div class="lunch__range" id="lunch-range"></div>
-        </div>
+      <div class="calc__head">
+        <p class="calc__big"><span class="calc__n num" id="calc-closed">0</span><span class="calc__of">von 168 Stunden</span></p>
+        <p class="calc__say" id="calc-closed-label">pro Woche antwortet bei Ihnen niemand.</p>
       </div>
 
-      <div class="calc__out">
-        <figure class="dial" aria-labelledby="dial-cap">
-          <svg class="dial__svg" id="dial" viewBox="0 0 400 400" role="img" aria-label="Wochenplan"></svg>
-          <div class="dial__center" aria-live="polite">
-            <span class="dial__n num" id="calc-closed">0</span>
-            <span class="dial__u" id="calc-closed-label">Stunden pro Woche<br>antwortet niemand</span>
-          </div>
-          <figcaption id="dial-cap" class="dial__key">
-            <span><i class="k k--open"></i>geöffnet <b class="num" id="calc-open">0</b> Std.</span>
-            <span><i class="k k--closed"></i>niemand antwortet</span>
-            <span><i class="k k--bot"></i>Assistent antwortet</span>
-            <span class="dial__hint">Innen Montag, außen Sonntag · jedes Feld eine Stunde</span>
-          </figcaption>
-        </figure>
-        <div class="switch">
-          <button type="button" class="toggle" id="calc-toggle" aria-pressed="false"><span class="toggle__knob" aria-hidden="true"></span><span>Mit Küchenassistent</span></button>
+      <div class="calc__bar">
+        <div class="segctl" role="group" aria-label="Vorlage wählen">
+          <button type="button" class="segctl__b" data-preset="a" aria-pressed="true">Mo–Fr 9–18, Sa 10–14</button>
+          <button type="button" class="segctl__b" data-preset="b" aria-pressed="false">Mo–Fr 10–19, Sa 10–16</button>
+          <button type="button" class="segctl__b" data-preset="c" aria-pressed="false">Di–Fr 9–18, Sa 9–13</button>
         </div>
+        <button type="button" class="toggle" id="calc-toggle" aria-pressed="false"><span class="toggle__knob" aria-hidden="true"></span><span>Mit Küchenassistent</span></button>
+      </div>
+
+      <div class="week">
+        <div class="week__axis" aria-hidden="true"><span></span><span>0</span><span>6</span><span>12</span><span>18</span><span>24 Uhr</span></div>
+        <ol class="days" id="calc-days" aria-label="Öffnungszeiten pro Tag, Griffe ziehen zum Ändern"></ol>
+        <p class="week__hint">Ziehen Sie die Griffe auf Ihre Öffnungszeiten. Ein Klick auf den Tag schaltet ihn an oder aus.</p>
       </div>
     </div>
 
@@ -395,6 +381,6 @@
   <p class="launcher__teaser" id="launcher-teaser">Fragen zum Küchenassistenten? <b>Unser KI-Assistent antwortet sofort.</b><small>Der Chat von Tidio lädt erst beim Klick.</small></p>
   <button class="launcher__btn" type="button" data-chat aria-label="Chat mit dem KI-Assistenten öffnen. Dabei wird der Chat-Dienst Tidio geladen." title="Chat öffnen (lädt Tidio)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4h0A2.5 2.5 0 0 1 3 13.5"/></svg></button>
 </div>
-<script src="assets/js/site.js?v=8" defer></script>
+<script src="assets/js/site.js?v=9" defer></script>
 </body>
 </html>
