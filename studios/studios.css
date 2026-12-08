@@ -194,3 +194,22 @@
 .pkg__setup b { color: var(--brass-2); }
 .pkg__once { padding-top: 14px; border-top: 1px solid var(--line); font-size: 15px; color: var(--muted); }
 .pkg__once b { color: var(--ink); }
+.pkg__once s { color: var(--faint); text-decoration-color: var(--ember); }
+.pkg__once .pkg__deal { color: var(--brass-2); font-size: 18px; }
+.pkg__once .xmas-only { line-height: 1.5; }
+
+/* Umschalter Monatlich / Einmalig */
+.mode { display: inline-flex; gap: 4px; margin-bottom: 24px; padding: 5px; border: 1px solid var(--line-2); border-radius: var(--r-pill); background: var(--surface); }
+.mode__b { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 22px; border: 0; border-radius: var(--r-pill); background: transparent; color: var(--ink-2); font: 600 15px var(--font); cursor: pointer; transition: background-color .3s var(--ease), color .3s var(--ease); }
+.mode__b:hover { color: var(--ink); }
+.mode__b[aria-pressed="true"] { background: var(--brass); color: var(--brass-ink); }
+.mode__b:focus-visible { outline: 2px solid var(--brass-2); outline-offset: 2px; }
+.mode__tag { padding: 2px 8px; border-radius: var(--r-pill); background: var(--ember-soft); color: var(--c25); font-size: 12px; }
+.mode__b[aria-pressed="true"] .mode__tag { background: var(--c24); color: var(--brass-ink); }
+.is-xmas .mode__tag { display: inline-block; }
+.js .pkgs[data-mode="abo"] .m-once, .js .pkgs[data-mode="once"] .m-abo { display: none; }
+.js .pkgs[data-mode="once"] .xmas-only.num, .js .pkgs[data-mode="once"] s.was { animation: kaPop .5s var(--ease); }
+@keyframes kaPop { from { opacity: 0; transform: translateY(6px); } }
+.pkg .m-abo, .pkg .m-once { display: grid; gap: 12px; }
+.js .pkgs[data-mode="abo"] .m-once, .js .pkgs[data-mode="once"] .m-abo { display: none; }
+.pkg__setup { margin-top: 0; }

@@ -45,10 +45,22 @@
     lb.addEventListener('click', (e) => { if (e.target === lb) lb.close(); });
   }
 
+  // Preise: Monatlich oder Einmalig
+  const pk = $('.pkgs');
+  if (pk) {
+    pk.dataset.mode = 'abo';
+    $$('.mode__b').forEach((b) => b.addEventListener('click', () => {
+      pk.dataset.mode = b.dataset.mode;
+      $$('.mode__b').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    }));
+  }
+
   // Paket-Knopf wählt die passende Option im Formular vor
   $$('[data-pick]').forEach((a) => a.addEventListener('click', () => {
     const r = $(`#studio-form input[name="interesse"][value="${a.dataset.pick}"]`);
     if (r) r.checked = true;
+    const msg = $('#studio-form textarea[name="ergebnis"]');
+    if (msg && pk && !msg.value) msg.value = pk.dataset.mode === 'once' ? 'Zahlweise: einmalig' : 'Zahlweise: monatlich';
   }));
 
   const GFORM = 'https://docs.google.com/forms/d/e/1FAIpQLSf83OKRmsZmGSLpZP1vm_ZwDfrNvgHIAPWkcp1P-pCmt0Aepg/formResponse';

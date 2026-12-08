@@ -11,7 +11,7 @@
 <link rel="preload" href="../assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/tokens.css?v=29">
 <link rel="stylesheet" href="../assets/css/site.css?v=29">
-<link rel="stylesheet" href="studios.css?v=20">
+<link rel="stylesheet" href="studios.css?v=23">
 </head>
 <body>
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -53,7 +53,7 @@
         <a class="btn" href="#anfrage">Kostenlose Vorschau anfragen</a>
         <a class="btn btn--ghost" href="#beispiel">Beispiel ansehen</a>
       </div>
-      <p class="shero__xmas xmas-only"><a href="#preise"><b>Weihnachtsangebot:</b> Einrichtung geschenkt, nur für die ersten 3 Studios bis 24.12.</a></p>
+      <p class="shero__xmas xmas-only"><a href="#preise"><b>Weihnachtsangebot:</b> Buchungsseite einmalig 490 €, nur für die ersten 3 Studios bis 24.12.</a></p>
     </div>
     <div class="stack" aria-hidden="true">
       <img class="stack__a" src="img/feffy-website.jpg" alt="" width="1830" height="1440" fetchpriority="high">
@@ -226,39 +226,55 @@
       <h2 id="preis-h">Klare Preise. Sie wählen.</h2>
       <p>Mit kleinem Monatsbeitrag, in dem alles drin ist, oder einmal bezahlt.</p>
       <p class="mkt">Zum Vergleich: Eine kleine Website kostet bei Agenturen meist ab 1.500 €, bei Freelancern ab etwa 800 €.</p>
-      <p class="xmas xmas-only"><b>Weihnachtsangebot</b> für die ersten 3 Studios: Einrichtung geschenkt. Auftrag bis 24.12., Umsetzung bis Ende Januar.</p>
+      <p class="xmas xmas-only"><b>Weihnachtsangebot</b> für die ersten 3 Studios beim Einmalpreis: Buchungsseite 490 €, Website und Buchungsseite 890 €. Auftrag bis 24.12., Umsetzung bis Ende Januar.</p>
+    </div>
+    <div class="mode" role="group" aria-label="Zahlweise wählen">
+      <button type="button" class="mode__b" data-mode="abo" aria-pressed="true">Monatlich</button>
+      <button type="button" class="mode__b" data-mode="once" aria-pressed="false">Einmalig <span class="xmas-only mode__tag">Weihnachtspreis</span></button>
     </div>
     <div class="pkgs">
       <article class="pkg rv">
         <h3>Buchungsseite</h3>
-        <p class="pkg__price"><span class="num">29 €</span><small>im Monat, inkl. MwSt.</small></p>
-        <p class="pkg__setup"><span class="xmas-only"><b>Einrichtung geschenkt</b> (ab 25.12.: 290 €)</span><span class="reg-only">plus 290 € Einrichtung</span></p>
+        <div class="m-abo">
+          <p class="pkg__price"><span class="num">29 €</span><small>im Monat, inkl. MwSt.</small></p>
+          <p class="pkg__setup">plus 290 € Einrichtung</p>
+        </div>
+        <div class="m-once">
+          <p class="pkg__price"><s class="was xmas-only">690 €</s><span class="num xmas-only">490 €</span><span class="num reg-only">690 €</span><small>einmalig, inkl. MwSt.</small></p>
+          <p class="pkg__setup"><span class="xmas-only"><b>Weihnachtspreis</b> für die ersten 3 Studios. Regulärer Preis ab 25.12.: 690 €</span><span class="reg-only">ohne Monatsbeitrag</span></p>
+        </div>
         <ul class="ticks">
           <li>Buchungsseite in Ihrem Look</li>
           <li>Anfrage, freie Termine, fertige Motive</li>
           <li>Eigener Admin-Bereich</li>
           <li>Anzahlung über Ihr Stripe-Konto möglich</li>
-          <li>Technik, Updates, Backups, kleine Änderungen</li>
+          <li class="m-abo">Technik, Updates, Backups, kleine Änderungen</li>
+          <li class="m-once">Läuft auf Ihrem eigenen kostenlosen Konto</li>
         </ul>
-        <p class="pkg__once">Oder einmalig <b>690 €</b>, ohne Monatsbeitrag</p>
         <a class="btn btn--ghost btn--wide" href="#anfrage" data-pick="Nur Buchungsseite">Buchungsseite anfragen</a>
       </article>
       <article class="pkg pkg--main rv">
         <h3>Website und Buchungsseite</h3>
-        <p class="pkg__price"><span class="num">39 €</span><small>im Monat, inkl. MwSt.</small></p>
-        <p class="pkg__setup"><span class="xmas-only"><b>Einrichtung geschenkt</b> (ab 25.12.: 590 €)</span><span class="reg-only">plus 590 € Einrichtung</span></p>
+        <div class="m-abo">
+          <p class="pkg__price"><span class="num">39 €</span><small>im Monat, inkl. MwSt.</small></p>
+          <p class="pkg__setup">plus 590 € Einrichtung</p>
+        </div>
+        <div class="m-once">
+          <p class="pkg__price"><s class="was xmas-only">1.190 €</s><span class="num xmas-only">890 €</span><span class="num reg-only">1.190 €</span><small>einmalig, inkl. MwSt.</small></p>
+          <p class="pkg__setup"><span class="xmas-only"><b>Weihnachtspreis</b> für die ersten 3 Studios. Regulärer Preis ab 25.12.: 1.190 €</span><span class="reg-only">ohne Monatsbeitrag</span></p>
+        </div>
         <ul class="ticks">
           <li>Alles aus dem Paket Buchungsseite</li>
           <li>Website bis 6 Bereiche, Handy und PC</li>
           <li>Impressum, Datenschutz und Cookie-Hinweis eingebaut</li>
           <li>Grundeinstellungen für Google</li>
-          <li>Technik, Updates, Backups, kleine Änderungen</li>
+          <li class="m-abo">Technik, Updates, Backups, kleine Änderungen</li>
+          <li class="m-once">Läuft auf Ihrem eigenen kostenlosen Konto</li>
         </ul>
-        <p class="pkg__once">Oder einmalig <b>1.190 €</b>, ohne Monatsbeitrag</p>
         <a class="btn btn--wide" href="#anfrage" data-pick="Website und Buchungsseite">Beides anfragen</a>
       </article>
     </div>
-    <p class="fine pkgs__note">Monatsbeitrag: Mindestlaufzeit 12 Monate, danach monatlich kündbar. Enthalten sind Hosting, Updates, Backups und kleine Änderungen bis 30 Minuten im Monat. Einmalig: Die Seite läuft auf Ihrem eigenen kostenlosen Konto, spätere Änderungen nach Absprache mit Preis vorab. Einrichtung bzw. Einmalpreis: 50 % bei Auftrag, der Rest bei Übergabe. Ihre Domain und die Stripe-Gebühren bei Kartenzahlung zahlen Sie direkt beim Anbieter. Alle Preise inklusive 19 % MwSt., Rechnung mit ausgewiesener Umsatzsteuer.</p>
+    <p class="fine pkgs__note"><b>Monatlich:</b> Einrichtung bei Auftrag, Monatsbeitrag ab Livegang. Mindestlaufzeit 12 Monate, danach monatlich kündbar. Enthalten sind Hosting, Updates, Backups und kleine Änderungen bis 30 Minuten im Monat. <b>Einmalig:</b> 50 % bei Auftrag, der Rest bei Übergabe. Die Seite läuft auf Ihrem eigenen kostenlosen Konto, spätere Änderungen nach Absprache mit Preis vorab. Ihre Domain und die Stripe-Gebühren bei Kartenzahlung zahlen Sie direkt beim Anbieter. Alle Preise inklusive 19 % MwSt., Rechnung mit ausgewiesener Umsatzsteuer.</p>
   </div>
 </section>
 
@@ -380,6 +396,6 @@
   </div>
 </footer>
 
-<script src="studios.js?v=5" defer></script>
+<script src="studios.js?v=6" defer></script>
 </body>
 </html>
