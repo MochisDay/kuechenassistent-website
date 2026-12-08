@@ -164,9 +164,21 @@
 .cmp tbody td.cmp__me::before { content: ""; display: inline-block; width: 16px; height: 16px; margin: 0 10px -2px 0; border-radius: 50%; background: var(--sage-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239fcfa6' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/10px no-repeat; }
 .cmp__note { margin-top: 14px; }
 @media (max-width: 760px) {
-  .cmp table { min-width: 600px; font-size: 14px; }
-  .cmp th, .cmp td { padding: 14px 14px; }
-  .cmp tbody th { position: sticky; left: 0; z-index: 1; background: var(--surface); }
+  .cmp { overflow: visible; border: 0; background: none; }
+  .cmp table, .cmp tbody, .cmp tr, .cmp th, .cmp td { display: block; width: auto; min-width: 0; }
+  .cmp thead { display: none; }
+  .cmp tr { margin-bottom: 12px; padding: 16px 18px; border: 1px solid var(--line-2); border-radius: var(--r-l); background: var(--surface); }
+  .cmp th, .cmp td { padding: 0; border: 0; }
+  .cmp tbody th { width: auto; margin-bottom: 10px; font-size: 17px; font-weight: 600; color: var(--ink); }
+  .cmp td { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; font-size: 14.5px; border-top: 1px solid var(--line); }
+  .cmp td::after { content: attr(data-l); order: -1; flex: none; color: var(--faint); font-size: 13px; }
+  .cmp td { text-align: right; }
+  .cmp tbody td.cmp__me { margin: 0 -10px; padding: 9px 10px; border: 1px solid var(--c20); border-radius: var(--r-s); background: var(--c-seg); }
+  .cmp tbody td.cmp__me::after { color: var(--brass-2); }
+  .cmp tbody td.cmp__me::before { display: none; }
 }
-.cmp__hint { display: none; margin-top: 12px; font-size: 14px; color: var(--brass-2); }
-@media (max-width: 760px) { .cmp__hint { display: block; } }
+.cmp__hint { display: none; }
+.shero__xmas { margin-top: 22px; }
+.shero__xmas a { display: inline-block; padding: 10px 16px; border: 1px solid var(--brass); border-radius: var(--r-pill); background: var(--c-seg); color: var(--ink); font-size: 15px; text-decoration: none; }
+.shero__xmas b { color: var(--brass-2); }
+.is-xmas .shero__xmas { display: block; }

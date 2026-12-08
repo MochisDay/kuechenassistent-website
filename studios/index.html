@@ -11,7 +11,7 @@
 <link rel="preload" href="../assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/tokens.css?v=29">
 <link rel="stylesheet" href="../assets/css/site.css?v=29">
-<link rel="stylesheet" href="studios.css?v=15">
+<link rel="stylesheet" href="studios.css?v=16">
 </head>
 <body>
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -26,7 +26,7 @@
       <ul class="nav__links">
         <li><a href="#beispiel">Beispiel</a></li>
         <li><a href="#leistungen">Leistungen</a></li>
-        <li><a href="#eigentum">Gehört Ihnen</a></li>
+        <li><a href="#vergleich">Vergleich</a></li>
         <li><a href="#preise">Preise</a></li>
         <li><a href="#fragen">Fragen</a></li>
       </ul>
@@ -48,6 +48,7 @@
         <a class="btn" href="#anfrage">Kostenlose Vorschau anfragen</a>
         <a class="btn btn--ghost" href="#beispiel">Beispiel ansehen</a>
       </div>
+      <p class="shero__xmas xmas-only"><a href="#preise"><b>Weihnachtsangebot:</b> Buchungsseite 490 € bis 24.12., nur für die ersten 3 Studios</a></p>
     </div>
     <div class="stack" aria-hidden="true">
       <img class="stack__a" src="img/feffy-website.jpg" alt="" width="1830" height="1440" fetchpriority="high">
@@ -146,6 +147,7 @@
           <li>Motive, Preise, Texte und Bilder selbst ändern</li>
           <li>Funktioniert am Handy, kein Programm nötig</li>
           <li>Kurze Einweisung bei der Übergabe</li>
+          <li>Auf Wunsch: Bestätigung und Erinnerung per E-Mail</li>
         </ul>
       </div>
     </div>
@@ -159,26 +161,8 @@
   </div>
 </section>
 
-<!-- EIGENE SEITE -->
-<section class="sec" id="vorteile" aria-labelledby="vort-h">
-  <div class="wrap">
-    <div class="sec__head">
-      <h2 id="vort-h">Eigene Seite statt App-Profil</h2>
-      <p>Buchungs-Apps sind praktisch, sehen aber bei jedem Studio gleich aus und kosten jeden Monat. Ihre eigene Seite gehört Ihnen.</p>
-    </div>
-    <div class="vs">
-      <div class="vs__i rv"><h3>Ihr Look, Ihre Domain</h3><p>Kein fremdes Logo und keine Vorlage. Kunden sehen Ihr Studio, nicht eine App.</p></div>
-      <div class="vs__i rv"><h3>Keine Monatsgebühr</h3><p>Einmal bezahlt. Kein Abo, keine Begrenzung bei Anfragen oder Terminen.</p></div>
-      <div class="vs__i rv"><h3>Anzahlung direkt zu Ihnen</h3><p>Auf Wunsch zahlen Kunden die Anzahlung gleich bei der Buchung, über Ihr eigenes Stripe-Konto mit Karte, PayPal oder Apple Pay. Keine Zusatzgebühr von mir, nur die üblichen Stripe-Gebühren.</p></div>
-      <div class="vs__i rv"><h3>Bestätigung und Erinnerung</h3><p>Auf Wunsch bekommen Kunden automatisch eine Bestätigung und vor dem Termin eine Erinnerung per E-Mail.</p></div>
-      <div class="vs__i rv"><h3>Auch über Google</h3><p>Mit eigener Website können neue Kunden Sie auch über Google finden, nicht nur auf Instagram.</p></div>
-      <div class="vs__i rv"><h3>Ein fester Ansprechpartner</h3><p>Fragen klären Sie direkt mit mir, auf Deutsch und schriftlich.</p></div>
-    </div>
-  </div>
-</section>
-
 <!-- GEHÖRT IHNEN -->
-<section class="sec sec--panel own" id="eigentum" aria-labelledby="own-h">
+<section class="sec own" id="eigentum" aria-labelledby="own-h">
   <div class="wrap own__in">
     <div class="own__main rv">
       <h2 id="own-h">Alles gehört Ihnen. Zu&nbsp;100&nbsp;%.</h2>
@@ -203,7 +187,7 @@
 </section>
 
 <!-- VERGLEICH -->
-<section class="sec" id="vergleich" aria-labelledby="cmp-h">
+<section class="sec sec--panel" id="vergleich" aria-labelledby="cmp-h">
   <div class="wrap">
     <div class="sec__head">
       <h2 id="cmp-h">Im Vergleich</h2>
@@ -213,15 +197,15 @@
       <table>
         <thead><tr><th scope="col"><span class="vh">Merkmal</span></th><th scope="col" class="cmp__me">Ihre Seite von mir</th><th scope="col">Buchungs-App</th><th scope="col">Website-Baukasten</th></tr></thead>
         <tbody>
-          <tr><th scope="row">Kosten</th><td class="cmp__me">Einmal bezahlt</td><td>Monatliches Abo</td><td>Monatliches Abo</td></tr>
-          <tr><th scope="row">Gebühr pro Anzahlung</th><td class="cmp__me">Keine von mir, nur Stripe</td><td>Oft zusätzlich</td><td>Je nach Anbieter</td></tr>
-          <tr><th scope="row">Design</th><td class="cmp__me">Komplett Ihr Look</td><td>Vorlage der App</td><td>Vorlagen, selbst gestalten</td></tr>
-          <tr><th scope="row">Ihre eigene Domain</th><td class="cmp__me">Ja</td><td>Meist Adresse der App</td><td>Ja, im Abo</td></tr>
-          <tr><th scope="row">Website dazu</th><td class="cmp__me">Auf Wunsch, fertig gebaut</td><td>Nein</td><td>Ja, selbst bauen</td></tr>
-          <tr><th scope="row">Anfrage mit Motiv und freie Tage</th><td class="cmp__me">Ja</td><td>Ja</td><td>Meist nur per Zusatz</td></tr>
-          <tr><th scope="row">Gehört Ihnen</th><td class="cmp__me">Ja, Code und Daten</td><td>Nein</td><td>Nein, bleibt beim Anbieter</td></tr>
-          <tr><th scope="row">Wer richtet es ein?</th><td class="cmp__me">Ich, fertig zur Übergabe</td><td>Sie selbst</td><td>Sie selbst</td></tr>
-          <tr><th scope="row">Ansprechpartner</th><td class="cmp__me">Persönlich, auf Deutsch</td><td>Support des Anbieters</td><td>Support des Anbieters</td></tr>
+          <tr><th scope="row">Kosten</th><td data-l="Ihre Seite von mir" class="cmp__me">Einmal bezahlt</td><td data-l="Buchungs-App">Monatliches Abo</td><td data-l="Website-Baukasten">Monatliches Abo</td></tr>
+          <tr><th scope="row">Gebühr pro Anzahlung</th><td data-l="Ihre Seite von mir" class="cmp__me">Keine von mir, nur Stripe</td><td data-l="Buchungs-App">Oft zusätzlich</td><td data-l="Website-Baukasten">Je nach Anbieter</td></tr>
+          <tr><th scope="row">Design</th><td data-l="Ihre Seite von mir" class="cmp__me">Komplett Ihr Look</td><td data-l="Buchungs-App">Vorlage der App</td><td data-l="Website-Baukasten">Vorlagen, selbst gestalten</td></tr>
+          <tr><th scope="row">Ihre eigene Domain</th><td data-l="Ihre Seite von mir" class="cmp__me">Ja</td><td data-l="Buchungs-App">Meist Adresse der App</td><td data-l="Website-Baukasten">Ja, im Abo</td></tr>
+          <tr><th scope="row">Website dazu</th><td data-l="Ihre Seite von mir" class="cmp__me">Auf Wunsch, fertig gebaut</td><td data-l="Buchungs-App">Nein</td><td data-l="Website-Baukasten">Ja, selbst bauen</td></tr>
+          <tr><th scope="row">Anfrage mit Motiv und freie Tage</th><td data-l="Ihre Seite von mir" class="cmp__me">Ja</td><td data-l="Buchungs-App">Ja</td><td data-l="Website-Baukasten">Meist nur per Zusatz</td></tr>
+          <tr><th scope="row">Gehört Ihnen</th><td data-l="Ihre Seite von mir" class="cmp__me">Ja, Code und Daten</td><td data-l="Buchungs-App">Nein</td><td data-l="Website-Baukasten">Nein, bleibt beim Anbieter</td></tr>
+          <tr><th scope="row">Wer richtet es ein?</th><td data-l="Ihre Seite von mir" class="cmp__me">Ich, fertig zur Übergabe</td><td data-l="Buchungs-App">Sie selbst</td><td data-l="Website-Baukasten">Sie selbst</td></tr>
+          <tr><th scope="row">Ansprechpartner</th><td data-l="Ihre Seite von mir" class="cmp__me">Persönlich, auf Deutsch</td><td data-l="Buchungs-App">Support des Anbieters</td><td data-l="Website-Baukasten">Support des Anbieters</td></tr>
         </tbody>
       </table>
     </div>
