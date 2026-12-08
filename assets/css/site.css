@@ -120,8 +120,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 }
 
 /* Scene */
-.scene { position: relative; height: 520vh; background: var(--bg); }
-.scene__stage { position: sticky; top: 0; height: 100svh; overflow: clip; isolation: isolate; }
+.scene { position: relative; background: var(--bg); }
+.scene__stage { position: relative; height: 100svh; min-height: 620px; overflow: clip; isolation: isolate; }
 .scene__stage.is-done .scene__media { filter: brightness(.45); }
 .scene__media { position: absolute; inset: 0; z-index: -1; transition: filter .6s var(--ease); background: linear-gradient(160deg, var(--c16), var(--c17) 60%, var(--c18)); }
 .scene__img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; transform: scale(calc(1.02 + var(--p, 0) * 0.08)); transform-origin: 60% 50%; filter: saturate(calc(1 - var(--n, 0) * 0.45)) brightness(calc(1 - var(--n, 0) * 0.55)); }
@@ -140,8 +140,19 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .pill.is-closed { background: var(--ember-soft); color: var(--c25); }
 .pill.is-bot { background: var(--c26); color: var(--brass-2); }
 .scene__caption { margin-top: 22px; max-width: 30ch; font-size: clamp(18px, 1.6vw, 22px); line-height: 1.4; color: var(--ink); min-height: 3em; }
-.scene__bar { margin-top: 34px; width: min(320px, 70%); height: 2px; background: var(--line-2); border-radius: 2px; overflow: hidden; }
-.scene__bar i { display: block; height: 100%; width: 100%; transform-origin: left; transform: scaleX(var(--p, 0)); background: var(--brass); }
+.scene__ctl { display: flex; align-items: center; gap: 16px; margin-top: 30px; width: min(380px, 100%); }
+.scene__play { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--line-2); border-radius: 50%; background: var(--c27); cursor: pointer; transition: border-color .25s var(--ease), background-color .25s var(--ease); }
+.scene__play:hover { border-color: var(--brass); }
+.scene__play:focus-visible, .scene__range:focus-visible { outline: 2px solid var(--brass); outline-offset: 3px; }
+.scene__play span { width: 0; height: 0; border-style: solid; border-width: 7px 0 7px 12px; border-color: transparent transparent transparent var(--ink); margin-left: 3px; }
+.scene__play[data-state="pause"] span { width: 12px; height: 14px; border: 0; margin: 0; border-left: 4px solid var(--ink); border-right: 4px solid var(--ink); }
+.scene__play[data-state="again"] span { width: 14px; height: 14px; margin: 0; border: 2px solid var(--ink); border-radius: 50%; border-top-color: transparent; }
+.scene__range { flex: 1; min-width: 0; height: 24px; margin: 0; background: none; -webkit-appearance: none; appearance: none; cursor: pointer; --p: 0; }
+.scene__range::-webkit-slider-runnable-track { height: 3px; border-radius: 3px; background: linear-gradient(90deg, var(--brass) calc(var(--p) * 100%), var(--line-2) 0); }
+.scene__range::-moz-range-track { height: 3px; border-radius: 3px; background: var(--line-2); }
+.scene__range::-moz-range-progress { height: 3px; border-radius: 3px; background: var(--brass); }
+.scene__range::-webkit-slider-thumb { -webkit-appearance: none; width: 16px; height: 16px; margin-top: -6.5px; border-radius: 50%; background: var(--brass-2); box-shadow: 0 0 0 4px var(--c21); }
+.scene__range::-moz-range-thumb { width: 16px; height: 16px; border: 0; border-radius: 50%; background: var(--brass-2); }
 
 .scene__right { position: relative; height: min(560px, 72svh); }
 .feed { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; gap: 14px; }
@@ -172,12 +183,12 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .scene__note { position: absolute; left: 0; right: 0; bottom: 18px; font-size: 12.5px; color: var(--faint); }
 
 @media (max-width: 900px) {
-  .scene { height: 560vh; }
+  .scene__stage { height: auto; min-height: 100svh; }
   .scene__in { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 18px; align-items: start; padding-top: 88px; padding-bottom: 44px; }
   .scene__clock { font-size: clamp(44px, 13vw, 72px); }
   .scene__caption { min-height: 4.2em; font-size: 17px; margin-top: 14px; }
   .scene__state { margin-top: 14px; }
-  .scene__bar { margin-top: 16px; }
+  .scene__ctl { margin-top: 16px; }
   .scene__title { margin-bottom: 10px; font-size: 17px; }
   .scene__stage::after { background: linear-gradient(180deg, var(--c-m1) 0%, var(--c-m2) 45%, var(--c-m3) 100%); }
   .scene__right { height: auto; min-height: 0; }

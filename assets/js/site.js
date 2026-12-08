@@ -53,7 +53,7 @@
     })();
   }
 
-  /* Szene: ein Wochenende, gesteuert vom Scrollen */
+  /* Szene: ein Wochenende, spielt im Bild von selbst ab */
   const scene = $('#szene');
   if (scene) {
     const stage = $('.scene__stage', scene);
@@ -84,13 +84,9 @@
     const ramp = (p, a, b) => clamp((p - a) / (b - a), 0, 1);
     const items = $$('[data-at]', feed);
     const cards = $$('.feed__item', feed);
-    let lastCap = '', ticking = false;
+    let lastCap = '';
 
-    const render = () => {
-      ticking = false;
-      const r = scene.getBoundingClientRect();
-      const total = scene.offsetHeight - innerHeight;
-      const p = clamp(-r.top / total, 0, 1);
+    const render = (p) => {
       const night = ramp(p, 0.05, 0.16) * (1 - 0.6 * ramp(p, 0.76, 0.86));
       const t = Math.round(timeAt(p));
       const day = Math.floor(t / 1440) % 7, mins = t % 1440;
@@ -120,12 +116,31 @@
       stage.style.setProperty('--p', p.toFixed(4));
       stage.style.setProperty('--n', night.toFixed(3));
       stage.style.setProperty('--g', (Math.max(glow, 0.45) * night).toFixed(3));
-      $('#sc-bar').style.setProperty('--p', p.toFixed(4));
+      range.value = Math.round(p * 1000);
+      range.style.setProperty('--p', p.toFixed(4));
     };
+    // Spielt von selbst ab, sobald die Szene im Bild ist. Regler zum Vor- und Zurückspulen.
+    const range = $('#sc-range'), playBtn = $('#sc-play');
+    const DUR = 16000;
+    let pos = 0, playing = false, last = 0, raf = 0, seen = false;
+    const setBtn = () => { playBtn.dataset.state = playing ? 'pause' : (pos >= 1 ? 'again' : 'play'); playBtn.setAttribute('aria-label', playing ? 'Pause' : (pos >= 1 ? 'Nochmal abspielen' : 'Abspielen')); };
+    const tick = (now) => {
+      if (!playing) return;
+      pos = Math.min(1, pos + (now - last) / DUR); last = now;
+      render(pos);
+      if (pos >= 1) { playing = false; setBtn(); return; }
+      raf = requestAnimationFrame(tick);
+    };
+    const play = () => { if (pos >= 1) pos = 0; playing = true; last = performance.now(); setBtn(); cancelAnimationFrame(raf); raf = requestAnimationFrame(tick); };
+    const pause = () => { playing = false; cancelAnimationFrame(raf); setBtn(); };
     if (!reduce) {
-      addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(render); } }, { passive: true });
-      addEventListener('resize', render);
-      render();
+      render(0); setBtn();
+      new IntersectionObserver(([e]) => {
+        if (e.isIntersecting) { if (!seen || (pos > 0 && pos < 1)) { seen = true; play(); } }
+        else if (playing) pause();
+      }, { threshold: 0.55 }).observe(stage);
+      range.addEventListener('input', () => { pause(); pos = range.value / 1000; render(pos); setBtn(); });
+      playBtn.addEventListener('click', () => (playing ? pause() : play()));
     } else {
       items.forEach((el) => el.classList.add('is-on')); inbox.classList.add('is-on');
       stage.style.setProperty('--n', '0.8');
@@ -262,10 +277,11 @@
   if (greet) {
     let closed = false;
     try { closed = sessionStorage.getItem('ka-greet') === 'x'; } catch {}
-    // Begrüßung erst nach dem Hero zeigen, damit sie nicht über dem Beispiel-Chat liegt
+    // Begrüßung erst nach Hero und Wochenend-Szene zeigen, damit sie nichts verdeckt
     if (!closed) {
       let ready = false, shown = false;
-      const show = () => { if (shown || !ready || scrollY < innerHeight * 0.6 || $('#launcher').classList.contains('is-gone')) return; shown = true; greet.hidden = false; removeEventListener('scroll', show); };
+      const after = () => { const z = $('#szene'); return z ? z.offsetTop + z.offsetHeight * 0.7 : innerHeight * 0.6; };
+      const show = () => { if (shown || !ready || scrollY < after() || $('#launcher').classList.contains('is-gone')) return; shown = true; greet.hidden = false; removeEventListener('scroll', show); };
       setTimeout(() => { ready = true; show(); }, 2500);
       addEventListener('scroll', show, { passive: true });
     }
