@@ -142,7 +142,6 @@
   .cl__fl { border-radius: var(--r-s); box-shadow: 0 24px 48px -18px var(--c36), 0 0 0 1px var(--c14); }
   .feat li { padding: 8px 13px; font-size: 14px; }
 }
-}
 @media (prefers-reduced-motion: reduce) {
   .cl__fl { animation: none; }
   .cl__in { transition: none; }
@@ -232,4 +231,99 @@
 .is-xmas .mode__hint.is-on { display: inline-block; animation: kaPop .5s var(--ease); }
 @media (prefers-reduced-motion: reduce) {
   .shero__xmas a::after, .is-xmas .mode__tag, .mode__b.is-nudge { animation: none; }
+}
+
+/* Kontakt-Box bei den Fragen */
+.ask__b { gap: 10px; margin-top: 18px; }
+.ask__m { margin-top: 16px; font-size: 15px; }
+.ask__m a { color: var(--brass-2); }
+.hide-m { display: inline; }
+
+/* Handy: kompakter, kürzere Seite */
+@media (max-width: 560px) {
+  .sec { padding: 64px 0; }
+  .sec__head { margin-bottom: 28px; }
+  .sec__head h2 { font-size: 34px; }
+  .sec__head p { font-size: 16px; }
+
+  /* Hero: Bild direkt unter die Überschrift */
+  .shero { padding: 92px 0 56px; }
+  .shero__in { display: flex; flex-direction: column; align-items: stretch; gap: 0; }
+  .shero__text { display: contents; }
+  .shero__from { order: 1; font-size: 13px; }
+  .shero h1 { order: 2; margin-top: 10px; font-size: 40px; }
+  .stack { order: 3; width: 100%; margin: 22px 0 4px; aspect-ratio: 16 / 10; }
+  .stack .stack__b { display: none; }
+  .stack__a { inset: 0; height: 100%; object-position: 0% 30%; }
+  .shero__lead { order: 4; margin-top: 18px; font-size: 16px; }
+  .hide-m { display: none; }
+  .free { order: 5; gap: 6px; margin-top: 16px; padding: 12px 14px; }
+  .free li { font-size: 14.5px; padding-left: 28px; }
+  .free li::before { width: 18px; height: 18px; }
+  .shero .actions { order: 6; margin-top: 18px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .shero .actions .btn { width: 100%; }
+  .shero__xmas { order: 7; margin-top: 14px; }
+  .shero__xmas a { font-size: 14px; border-radius: var(--r-m); }
+
+  /* Beispiel */
+  .collage { margin-bottom: 84px; }
+  .sec__head--sub { margin-top: 64px; margin-bottom: 20px; }
+  .sec__head--sub h2 { font-size: 28px; }
+  .feat { gap: 8px; margin-top: 20px; }
+  .feat li { padding: 6px 11px; font-size: 13px; }
+  .reflinks { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; margin-top: 20px; }
+  .reflinks .btn { width: 100%; min-height: 46px; padding: 0 12px; font-size: 14px; white-space: normal; text-align: center; line-height: 1.2; }
+  .reflinks .btn:only-child { grid-column: 1 / -1; }
+
+  /* Listen kompakter */
+  .ticks li { padding: 9px 0 9px 30px; font-size: 15px; }
+  .ticks li::before { top: 11px; width: 18px; height: 18px; }
+  .canlist { gap: 12px; }
+  .canlist__col { padding: 20px 18px; }
+  .canlist__col h3 { font-size: 19px; margin-bottom: 8px; }
+  .extra { margin-top: 28px; padding: 20px; gap: 16px; }
+
+  /* Eigentum */
+  .own h2 { font-size: 40px; }
+  .own__lead { margin-top: 16px; font-size: 16px; }
+  .own__list { margin-top: 18px; gap: 8px; }
+  .own__list li { padding: 7px 13px; font-size: 13.5px; }
+  .own__card { padding: 18px 20px; }
+  .own__card p { font-size: 15px; }
+
+  /* Vergleich als kompakte Tabelle */
+  .cmp thead { display: block; position: sticky; top: 64px; z-index: 2; background: var(--bg-2); }
+  .cmp thead tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; padding: 8px 0; border-bottom: 1px solid var(--line-2); }
+  .cmp thead th { display: block; padding: 0; border: 0; font-size: 12px; line-height: 1.25; }
+  .cmp thead th:first-child { display: none; }
+  .cmp thead .cmp__me { font-size: 12px; background: none; border: 0; }
+  .cmp tr { margin: 0; padding: 12px 0; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .cmp tbody th { grid-column: 1 / -1; margin: 0 0 4px; font-size: 15px; }
+  .cmp td, .cmp tbody td.cmp__me { display: block; margin: 0; padding: 0; border: 0; text-align: left; font-size: 13px; line-height: 1.35; background: none; border-radius: 0; }
+  .cmp td::after, .cmp tbody td.cmp__me::after { content: none; }
+  .cmp tbody td.cmp__me { color: var(--brass-2); }
+
+  /* Preise */
+  .pkg { gap: 16px; padding: 22px 18px; }
+  .pp__i { padding: 12px; }
+  .mode { margin-bottom: 14px; }
+  .mode__b { padding: 0 16px; }
+  .mode__hint { display: none !important; }
+
+  /* Ablauf kompakt */
+  .steps--4 { gap: 10px; }
+  .step { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 14px; padding: 16px 18px; }
+  .step .step__n { grid-row: 1 / span 2; margin: 0; }
+  .step h3 { font-size: 18px; }
+  .step p { margin-top: 4px; font-size: 15px; }
+
+  /* Kontakt-Box */
+  .ask { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 6px 14px; padding: 18px; }
+  .ask h3 { margin: 0; font-size: 18px; }
+  .ask__b { grid-column: 2; grid-row: 1; margin: 0; min-height: 42px; padding: 0 16px; }
+  .ask__t { grid-column: 1 / -1; font-size: 14.5px; }
+  .ask__m { grid-column: 1 / -1; margin-top: 6px; font-size: 13.5px; }
+
+  /* Anfrage */
+  .cta .sec__head h2 { font-size: 34px; }
 }
