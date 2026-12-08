@@ -1,10 +1,10 @@
 /* Studios-Seite · baut auf tokens.css und site.css auf */
 
-.shero { position: relative; padding: clamp(120px, 14vw, 180px) 0 clamp(72px, 9vw, 120px); overflow: clip; }
+.shero { position: relative; padding: clamp(110px, 11vw, 150px) 0 clamp(72px, 9vw, 120px); overflow: clip; }
 .shero::before { content: ""; position: absolute; inset: -30% -10% auto 30%; height: 90%; background: radial-gradient(50% 50% at 50% 50%, var(--c47), transparent 70%); pointer-events: none; }
 .shero__in { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(40px, 6vw, 88px); align-items: center; }
 .shero__from { font-size: 15px; color: var(--brass-2); max-width: 44ch; }
-.shero h1 { margin-top: 18px; font-size: clamp(44px, 6.2vw, 104px); letter-spacing: -0.045em; line-height: 0.98; max-width: 11ch; text-wrap: balance; }
+.shero h1 { margin-top: 18px; font-size: clamp(44px, 5.6vw, 88px); letter-spacing: -0.045em; line-height: 0.98; max-width: 11ch; text-wrap: balance; }
 .shero__lead { margin-top: 26px; font-size: clamp(17px, 1.5vw, 21px); color: var(--ink-2); max-width: 44ch; }
 
 .stack { position: relative; aspect-ratio: 5 / 4; }
@@ -182,3 +182,10 @@
 .shero__xmas a { display: inline-block; padding: 10px 16px; border: 1px solid var(--brass); border-radius: var(--r-pill); background: var(--c-seg); color: var(--ink); font-size: 15px; text-decoration: none; }
 .shero__xmas b { color: var(--brass-2); }
 .is-xmas .shero__xmas { display: block; }
+.free { display: grid; gap: 10px; margin-top: 28px; padding: 18px 20px; border: 1px solid var(--brass); border-radius: var(--r-l); background: linear-gradient(120deg, var(--c-seg), transparent 80%); max-width: 520px; }
+.free li { position: relative; padding-left: 30px; color: var(--ink-2); font-size: 16px; }
+.free li::before { content: ""; position: absolute; left: 0; top: 2px; width: 20px; height: 20px; border-radius: 50%; background: var(--sage-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239fcfa6' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/12px no-repeat; }
+.free b { color: var(--brass-2); font-weight: 600; }
+.shero .actions { margin-top: 24px; }
+.sm-short { display: none; }
+@media (max-width: 560px) { .sm-long { display: none; } .sm-short { display: inline; } }
