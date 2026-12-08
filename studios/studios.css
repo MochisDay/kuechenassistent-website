@@ -97,3 +97,10 @@
 .pkg__price small { flex-basis: 100%; }
 .wm-short { display: none; }
 @media (max-width: 560px) { .wordmark .wm-long { display: none; } .wordmark .wm-short { display: inline; } }
+.refs--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.refs--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.refs--2 .ref img { aspect-ratio: 16 / 9.3; object-position: top; }
+.sec__head--sub { margin-top: clamp(88px, 10vw, 140px); margin-bottom: clamp(32px, 4vw, 48px); }
+.sec__head--sub h2 { font-size: clamp(30px, 3.6vw, 52px); }
+@media (max-width: 980px) { .refs--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .refs--3, .refs--2 { grid-template-columns: minmax(0, 1fr); } }
