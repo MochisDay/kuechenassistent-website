@@ -10,8 +10,8 @@
 <meta name="theme-color" content="#0d0c0b">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/tokens.css?v=7">
-<link rel="stylesheet" href="assets/css/site.css?v=7">
+<link rel="stylesheet" href="assets/css/tokens.css?v=8">
+<link rel="stylesheet" href="assets/css/site.css?v=8">
 </head>
 <body>
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -151,7 +151,7 @@
 </section>
 
 <!-- RECHNER -->
-<section class="sec sec--panel" id="rechner" aria-labelledby="rechner-h">
+<section class="sec sec--panel calc-wrap" id="rechner" aria-labelledby="rechner-h">
   <div class="wrap">
     <header class="sec__head">
       <h2 id="rechner-h">Wann antwortet bei Ihnen niemand?</h2>
@@ -159,47 +159,42 @@
     </header>
 
     <div class="calc">
-      <form class="calc__form" id="calc-form" aria-label="Öffnungszeiten eingeben">
-        <div class="calc__presets" role="group" aria-label="Vorlage wählen">
-          <button type="button" class="chipbtn" data-preset="a">Mo–Fr 9–18, Sa 10–14</button>
-          <button type="button" class="chipbtn" data-preset="b">Mo–Fr 10–19, Sa 10–16</button>
-          <button type="button" class="chipbtn" data-preset="c">Di–Fr 9–18, Sa 9–13</button>
+      <div class="calc__panel">
+        <div class="calc__top">
+          <div class="segctl" role="group" aria-label="Vorlage wählen">
+            <button type="button" class="segctl__b" data-preset="a" aria-pressed="true">Mo–Fr 9–18 · Sa 10–14</button>
+            <button type="button" class="segctl__b" data-preset="b" aria-pressed="false">Mo–Fr 10–19 · Sa 10–16</button>
+            <button type="button" class="segctl__b" data-preset="c" aria-pressed="false">Di–Fr 9–18 · Sa 9–13</button>
+          </div>
         </div>
-        <table class="calc__table">
-          <thead><tr><th scope="col">Tag</th><th scope="col">Geöffnet</th><th scope="col">von</th><th scope="col">bis</th></tr></thead>
-          <tbody id="calc-days"></tbody>
-        </table>
-        <div class="calc__lunch">
-          <label class="check"><input type="checkbox" id="lunch-on"><span>Mittagspause</span></label>
-          <label class="sel"><span class="vh">Mittagspause von</span><select id="lunch-from"></select></label>
-          <span class="muted">bis</span>
-          <label class="sel"><span class="vh">Mittagspause bis</span><select id="lunch-to"></select></label>
+        <ol class="days" id="calc-days" aria-label="Öffnungszeiten pro Tag"></ol>
+        <div class="lunch">
+          <button type="button" class="mini-toggle" id="lunch-on" aria-pressed="false"><span class="mini-toggle__k" aria-hidden="true"></span>Mittagspause</button>
+          <div class="lunch__range" id="lunch-range"></div>
         </div>
-      </form>
+      </div>
 
       <div class="calc__out">
-        <div class="calc__nums">
-          <p><span class="big num" id="calc-open">0</span><span class="unit">Stunden pro Woche geöffnet</span></p>
-          <p><span class="big big--ember num" id="calc-closed">0</span><span class="unit" id="calc-closed-label">Stunden, in denen niemand antwortet</span></p>
-        </div>
-
-        <figure class="week" aria-labelledby="week-cap">
-          <div class="week__hours" aria-hidden="true"><span>0</span><span>6</span><span>12</span><span>18</span><span>24</span></div>
-          <div class="week__grid" id="week-grid" role="img" aria-label="Wochenplan"></div>
-          <figcaption id="week-cap" class="week__key">
-            <span><i class="k k--open"></i>geöffnet</span>
+        <figure class="dial" aria-labelledby="dial-cap">
+          <svg class="dial__svg" id="dial" viewBox="0 0 400 400" role="img" aria-label="Wochenplan"></svg>
+          <div class="dial__center" aria-live="polite">
+            <span class="dial__n num" id="calc-closed">0</span>
+            <span class="dial__u" id="calc-closed-label">Stunden pro Woche<br>antwortet niemand</span>
+          </div>
+          <figcaption id="dial-cap" class="dial__key">
+            <span><i class="k k--open"></i>geöffnet <b class="num" id="calc-open">0</b> Std.</span>
             <span><i class="k k--closed"></i>niemand antwortet</span>
             <span><i class="k k--bot"></i>Assistent antwortet</span>
+            <span class="dial__hint">Innen Montag, außen Sonntag · jedes Feld eine Stunde</span>
           </figcaption>
         </figure>
-
         <div class="switch">
           <button type="button" class="toggle" id="calc-toggle" aria-pressed="false"><span class="toggle__knob" aria-hidden="true"></span><span>Mit Küchenassistent</span></button>
         </div>
-
-        <ol class="moments" id="calc-moments" aria-label="Beispiel-Momente in Ihrer Woche"></ol>
       </div>
     </div>
+
+    <ol class="moments" id="calc-moments" aria-label="Beispiel-Momente in Ihrer Woche"></ol>
 
     <form class="sendres" id="calc-send" novalidate>
       <p class="sendres__t"><b>Ergebnis schicken lassen.</b> Mit Ihrer Website bauen wir Ihnen gleich eine kostenlose Demo dazu.</p>
@@ -400,6 +395,6 @@
   <p class="launcher__teaser" id="launcher-teaser">Fragen zum Küchenassistenten? <b>Unser KI-Assistent antwortet sofort.</b><small>Der Chat von Tidio lädt erst beim Klick.</small></p>
   <button class="launcher__btn" type="button" data-chat aria-label="Chat mit dem KI-Assistenten öffnen. Dabei wird der Chat-Dienst Tidio geladen." title="Chat öffnen (lädt Tidio)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4h0A2.5 2.5 0 0 1 3 13.5"/></svg></button>
 </div>
-<script src="assets/js/site.js?v=7" defer></script>
+<script src="assets/js/site.js?v=8" defer></script>
 </body>
 </html>

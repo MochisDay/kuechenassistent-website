@@ -133,9 +133,10 @@
     }
   }
 
-  /* Lücken-Rechner */
+  /* Lücken-Rechner: Schieberegler pro Tag, Wochen-Ziffernblatt mit 7 Ringen */
   const calc = $('.calc');
   if (calc) {
+    const wrap = $('.calc-wrap');
     const D = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'];
     const DL = ['Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag', 'Sonntag'];
     const PRESETS = {
@@ -143,102 +144,128 @@
       b: [[10, 19], [10, 19], [10, 19], [10, 19], [10, 19], [10, 16], null],
       c: [null, [9, 18], [9, 18], [9, 18], [9, 18], [9, 13], null]
     };
-    const tbody = $('#calc-days');
-    const hourOpts = (sel, v) => { sel.innerHTML = ''; for (let h = 0; h <= 24; h++) { const o = new Option(`${pad(h)}:00`, h); if (h === v) o.selected = true; sel.append(o); } };
-    D.forEach((d, i) => {
-      const tr = document.createElement('tr');
-      tr.innerHTML = `<td>${d}</td><td><label class="check"><input type="checkbox" data-on="${i}"><span class="vh">${DL[i]} geöffnet</span></label></td>` +
-        `<td><label><span class="vh">${DL[i]} von</span><select data-from="${i}"></select></label></td>` +
-        `<td><label><span class="vh">${DL[i]} bis</span><select data-to="${i}"></select></label></td>`;
-      tbody.append(tr);
-    });
-    hourOpts($('#lunch-from'), 13); hourOpts($('#lunch-to'), 14);
-    const setPreset = (key) => {
-      PRESETS[key].forEach((v, i) => {
-        $(`[data-on="${i}"]`).checked = !!v;
-        hourOpts($(`[data-from="${i}"]`), v ? v[0] : 9);
-        hourOpts($(`[data-to="${i}"]`), v ? v[1] : 18);
-      });
-      update();
-    };
+    const state = D.map(() => ({ on: true, f: 9, t: 18 }));
+    const lunch = { on: false, f: 13, t: 14 };
 
-    const grid = $('#week-grid');
-    D.forEach((d, i) => {
-      const row = document.createElement('div'); row.className = 'wrow';
-      row.innerHTML = `<span class="wrow__d">${d}</span><div class="wrow__h"></div>`;
-      const hrs = $('.wrow__h', row);
-      for (let h = 0; h < 24; h++) { const c = document.createElement('i'); c.className = 'cell'; c.dataset.d = i; c.dataset.h = h; hrs.append(c); }
-      grid.append(row);
-    });
-    const cells = $$('.cell', grid);
-
-    const openMap = () => {
-      const lunch = $('#lunch-on').checked ? [+$('#lunch-from').value, +$('#lunch-to').value] : null;
-      return D.map((_, i) => {
-        const on = $(`[data-on="${i}"]`).checked;
-        const f = +$(`[data-from="${i}"]`).value, t = +$(`[data-to="${i}"]`).value;
-        return Array.from({ length: 24 }, (_, h) => on && h >= f && h < t && !(lunch && h >= lunch[0] && h < lunch[1]));
-      });
+    // Regler bauen
+    const mkRange = (label, get, set) => {
+      const r = document.createElement('div'); r.className = 'rng';
+      r.innerHTML = `<div class="rng__track"><div class="rng__fill"></div></div><div class="rng__ticks"></div>` +
+        `<input type="range" min="0" max="24" step="1" aria-label="${label} von"><input type="range" min="0" max="24" step="1" aria-label="${label} bis">`;
+      const [a, b] = $$('input', r);
+      const paint = () => { const v = get(); a.value = v.f; b.value = v.t; r.style.setProperty('--a', `${v.f / 24 * 100}%`); r.style.setProperty('--b', `${v.t / 24 * 100}%`); a.setAttribute('aria-valuetext', `${v.f} Uhr`); b.setAttribute('aria-valuetext', `${v.t} Uhr`); };
+      a.addEventListener('input', () => { const v = get(); set({ f: Math.min(+a.value, v.t - 1), t: v.t }); paint(); update(); });
+      b.addEventListener('input', () => { const v = get(); set({ f: v.f, t: Math.max(+b.value, v.f + 1) }); paint(); update(); });
+      r.paint = paint; return r;
     };
+    const list = $('#calc-days');
+    const rows = D.map((d, i) => {
+      const li = document.createElement('li'); li.className = 'day';
+      const tg = document.createElement('button'); tg.type = 'button'; tg.className = 'day__tg'; tg.textContent = d; tg.setAttribute('aria-label', `${DL[i]} geöffnet`);
+      const rng = mkRange(DL[i], () => state[i], (v) => { state[i].f = v.f; state[i].t = v.t; });
+      const t = document.createElement('span'); t.className = 'day__t';
+      tg.addEventListener('click', () => { state[i].on = !state[i].on; update(); });
+      li.append(tg, rng, t); list.append(li);
+      return { li, tg, rng, t };
+    });
+    const lunchRng = mkRange('Mittagspause', () => lunch, (v) => { lunch.f = v.f; lunch.t = v.t; });
+    $('#lunch-range').append(lunchRng);
+    const lunchBtn = $('#lunch-on');
+    lunchBtn.addEventListener('click', () => { lunch.on = !lunch.on; update(); });
+
+    // Ziffernblatt: 7 Ringe (innen Montag, außen Sonntag), je 24 Stunden-Segmente
+    const svg = $('#dial'), NS = 'http://www.w3.org/2000/svg', C = 200;
+    const R0 = 92, STEP = 14.5, SW = 10;
+    const pt = (r, a) => [C + r * Math.cos(a), C + r * Math.sin(a)];
+    const segs = [];
+    D.forEach((d, di) => {
+      const r = R0 + di * STEP;
+      for (let h = 0; h < 24; h++) {
+        const a0 = (h / 24) * Math.PI * 2 - Math.PI / 2 + 0.012, a1 = ((h + 1) / 24) * Math.PI * 2 - Math.PI / 2 - 0.012;
+        const [x0, y0] = pt(r, a0), [x1, y1] = pt(r, a1);
+        const p = document.createElementNS(NS, 'path');
+        p.setAttribute('d', `M${x0.toFixed(2)} ${y0.toFixed(2)} A${r} ${r} 0 0 1 ${x1.toFixed(2)} ${y1.toFixed(2)}`);
+        p.setAttribute('class', 'seg'); p.setAttribute('fill', 'none'); p.setAttribute('stroke-width', SW); p.setAttribute('stroke-linecap', 'butt');
+        p.dataset.d = di; p.dataset.h = h;
+        svg.append(p); segs.push(p);
+      }
+    });
+    [[0, '0'], [6, '6'], [12, '12'], [18, '18']].forEach(([h, s]) => {
+      const a = (h / 24) * Math.PI * 2 - Math.PI / 2, [x, y] = pt(R0 + 6 * STEP + 22, a);
+      const t = document.createElementNS(NS, 'text'); t.setAttribute('class', 'lbl'); t.setAttribute('x', x.toFixed(1)); t.setAttribute('y', (y + 4).toFixed(1)); t.setAttribute('text-anchor', 'middle'); t.textContent = `${s} Uhr`; svg.append(t);
+    });
+
+    const openMap = () => state.map((s) => Array.from({ length: 24 }, (_, h) => s.on && h >= s.f && h < s.t && !(lunch.on && h >= lunch.f && h < lunch.t)));
+    const fmt = (h) => `${pad(h)}:00`;
     const fmtWait = (m) => { const h = Math.floor(m / 60), mm = m % 60; return h ? `${h} Std.${mm ? ` ${mm} Min.` : ''}` : `${mm} Min.`; };
-
-    let lastClosed = 0;
+    let shownClosed = null;
+    function countTo(el, to) {
+      if (reduce || shownClosed === null) { el.textContent = to; shownClosed = to; return; }
+      const from = shownClosed, t0 = performance.now(); shownClosed = to;
+      const tick = (t) => { const k = Math.min(1, (t - t0) / 500); el.textContent = Math.round(from + (to - from) * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(tick); };
+      requestAnimationFrame(tick);
+    }
     function update() {
       const map = openMap();
-      $$('tr', tbody).forEach((tr, i) => {
-        const on = $(`[data-on="${i}"]`, tr).checked;
-        $$('select', tr).forEach((s) => { s.disabled = !on; });
+      rows.forEach((r, i) => {
+        const s = state[i];
+        r.li.classList.toggle('is-off', !s.on);
+        r.tg.setAttribute('aria-pressed', String(s.on));
+        r.rng.paint();
+        r.t.textContent = s.on ? `${s.f}–${s.t} Uhr` : 'zu';
       });
-      $('#lunch-from').disabled = $('#lunch-to').disabled = !$('#lunch-on').checked;
+      lunchRng.paint();
+      lunchBtn.setAttribute('aria-pressed', String(lunch.on));
+      lunchBtn.closest('.lunch').classList.toggle('is-on', lunch.on);
       let open = 0;
-      cells.forEach((c) => { const o = map[c.dataset.d][c.dataset.h]; c.classList.toggle('is-open', o); if (o) open++; });
+      segs.forEach((p) => { const o = map[p.dataset.d][p.dataset.h]; p.classList.toggle('is-open', o); p.classList.toggle('is-closed', !o); if (o) open++; });
       const closed = 168 - open;
-      lastClosed = closed;
       $('#calc-open').textContent = open;
-      $('#calc-closed').textContent = calc.classList.contains('is-bot') ? closed : closed;
-      $('#calc-closed-label').textContent = calc.classList.contains('is-bot') ? 'Stunden, in denen jetzt der Assistent antwortet' : 'Stunden, in denen niemand antwortet';
-      grid.setAttribute('aria-label', `Wochenplan: ${open} Stunden geöffnet, ${closed} Stunden geschlossen`);
+      countTo($('#calc-closed'), closed);
+      $('#calc-closed-label').innerHTML = calc.classList.contains('is-bot') ? 'Stunden pro Woche<br>antwortet der Assistent' : 'Stunden pro Woche<br>antwortet niemand';
+      svg.setAttribute('aria-label', `Wochenplan: ${open} Stunden geöffnet, ${closed} Stunden ohne Antwort`);
       moments(map);
     }
+    const setPreset = (key) => {
+      PRESETS[key].forEach((v, i) => { state[i].on = !!v; if (v) { state[i].f = v[0]; state[i].t = v[1]; } });
+      $$('[data-preset]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.preset === key)));
+      update();
+    };
+    $$('[data-preset]').forEach((b) => b.addEventListener('click', () => setPreset(b.dataset.preset)));
 
-    // Beispiel-Momente: fallen in geschlossene Zeiten, Wartezeit bis zur nächsten Öffnung
-    const CANDIDATES = [[1, 20, 37, 'Frage zu einer Inselküche'], [4, 19, 12, 'Frage zu Lieferzeiten'], [5, 21, 48, 'Bitte um Rückruf'], [6, 20, 14, 'Terminwunsch für nächste Woche'], [6, 11, 5, 'Frage zu Ausstellungsgeräten'], [2, 22, 30, 'Frage zum Aufmaß']];
+    // Beispiel-Momente in geschlossenen Zeiten, mit Wartezeit bis zur nächsten Öffnung
+    const CANDIDATES = [[1, 20, 37, 'Frage zu einer Inselküche'], [5, 21, 48, 'Bitte um Rückruf'], [6, 20, 14, 'Terminwunsch für nächste Woche'], [4, 19, 12, 'Frage zu Lieferzeiten'], [6, 11, 5, 'Frage zu Ausstellungsgeräten'], [2, 22, 30, 'Frage zum Aufmaß']];
     function moments(map) {
-      const list = $('#calc-moments'); list.replaceChildren();
+      const ol = $('#calc-moments'); ol.replaceChildren();
       const isOpenAt = (min) => { const m = ((min % 10080) + 10080) % 10080; return map[Math.floor(m / 1440)][Math.floor((m % 1440) / 60)]; };
       const anyOpen = map.some((d) => d.some(Boolean));
-      const picks = CANDIDATES.filter(([d, h]) => !map[d][h]).slice(0, 3);
-      picks.forEach(([d, h, m, what]) => {
+      CANDIDATES.filter(([d, h]) => !map[d][h]).slice(0, 3).forEach(([d, h, m, what]) => {
         const start = d * 1440 + h * 60 + m;
         let w = 0; if (anyOpen) { while (!isOpenAt(start + w) && w < 10080) w++; }
-        const nextT = start + w, nd = Math.floor((nextT % 10080) / 1440), nm = nextT % 1440;
+        const n = (start + w) % 10080, nd = Math.floor(n / 1440), nm = n % 1440;
         const li = document.createElement('li'); li.className = 'moment';
-        li.innerHTML = `<p class="moment__t">${DL[d]}, ${pad(h)}:${pad(m)} · ${what}</p>` +
-          `<p class="moment__wait">${anyOpen ? `Heute: wartet bis ${DL[nd]}, ${pad(Math.floor(nm / 60))}:${pad(nm % 60)} Uhr · ${fmtWait(w)}` : 'Heute: keine Antwort'}</p>` +
-          `<p class="moment__bot">Mit Assistent: Antwort sofort, Terminwunsch landet im Postfach</p>`;
-        list.append(li);
+        li.innerHTML = `<p class="moment__t">${DL[d]}, ${pad(h)}:${pad(m)} Uhr</p><p class="moment__q">${what}</p>` +
+          `<p class="moment__wait">${anyOpen ? `Wartet ${fmtWait(w)}, bis ${DL[nd]} ${pad(Math.floor(nm / 60))}:${pad(nm % 60)} Uhr` : 'Bekommt keine Antwort'}</p>` +
+          `<p class="moment__bot">Mit Assistent: Antwort in Sekunden</p>`;
+        ol.append(li);
       });
     }
 
-    $('#calc-form').addEventListener('change', update);
-    $$('[data-preset]').forEach((b) => b.addEventListener('click', () => setPreset(b.dataset.preset)));
     const toggle = $('#calc-toggle');
     toggle.addEventListener('click', () => {
       const on = toggle.getAttribute('aria-pressed') !== 'true';
       toggle.setAttribute('aria-pressed', String(on));
-      // Welle von links nach rechts
-      cells.forEach((c) => c.style.setProperty('--d', `${(+c.dataset.h * 0.018 + +c.dataset.d * 0.03).toFixed(3)}s`));
-      calc.classList.toggle('is-bot', on);
+      // Welle im Uhrzeigersinn, von innen nach außen
+      segs.forEach((p) => p.style.setProperty('--d', `${(+p.dataset.h * 0.025 + +p.dataset.d * 0.04).toFixed(3)}s`));
+      calc.classList.toggle('is-bot', on); wrap.classList.toggle('is-bot', on);
       update();
     });
     setPreset('a');
 
-    // Ergebnis mitschicken
     window.__calcSummary = () => {
-      const map = openMap();
-      const lines = D.map((d, i) => { const on = $(`[data-on="${i}"]`).checked; return `${d}: ${on ? `${$(`[data-from="${i}"]`).value}–${$(`[data-to="${i}"]`).value} Uhr` : 'geschlossen'}`; });
-      const open = map.flat().filter(Boolean).length;
-      return `Öffnungszeiten: ${lines.join(', ')}${$('#lunch-on').checked ? `, Mittagspause ${$('#lunch-from').value}–${$('#lunch-to').value} Uhr` : ''}. Geöffnet: ${open} Std./Woche, ohne Antwort: ${168 - open} Std./Woche.`;
+      const map = openMap(), open = map.flat().filter(Boolean).length;
+      const lines = D.map((d, i) => `${d}: ${state[i].on ? `${state[i].f}–${state[i].t} Uhr` : 'geschlossen'}`);
+      return `Öffnungszeiten: ${lines.join(', ')}${lunch.on ? `, Mittagspause ${lunch.f}–${lunch.t} Uhr` : ''}. Geöffnet: ${open} Std./Woche, ohne Antwort: ${168 - open} Std./Woche.`;
     };
   }
 
@@ -346,8 +373,6 @@
     });
   }
 
-  /* Vorlagen-Chips: aktive Vorlage markieren */
-  $$('[data-preset]').forEach((b) => b.addEventListener('click', () => $$('[data-preset]').forEach((x) => x.classList.toggle('is-active', x === b))));
 
   /* "Neue Website anfragen" wählt die passende Option im Formular */
   $$('[data-interest]').forEach((a) => a.addEventListener('click', () => {
