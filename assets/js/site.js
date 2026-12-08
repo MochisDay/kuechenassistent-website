@@ -276,9 +276,16 @@
     if (!KEY) { location.href = `mailto:${MAIL}?subject=${encodeURIComponent('Frage an den Küchenassistenten')}`; return; }
     if (window.tidioChatApi) { tidioChatApi.show(); tidioChatApi.open(); return; }
     if (loading) return; loading = true; b.setAttribute('aria-busy', 'true');
-    document.addEventListener('tidioChat-ready', () => { b.removeAttribute('aria-busy'); tidioChatApi.show(); tidioChatApi.open(); }, { once: true });
+    document.addEventListener('tidioChat-ready', () => { b.removeAttribute('aria-busy'); const l = $('#launcher'); if (l) l.classList.add('is-gone'); tidioChatApi.show(); tidioChatApi.open(); }, { once: true });
     const s = document.createElement('script'); s.src = `https://code.tidio.co/${KEY}.js`; s.async = true; document.body.append(s);
   }));
+
+  /* Hinweis neben dem Chat-Knopf: kurz nach dem Laden einblenden, nach 9 Sekunden wieder weg */
+  const launcher = $('#launcher');
+  if (launcher) {
+    setTimeout(() => launcher.classList.add('is-teasing'), 2500);
+    setTimeout(() => launcher.classList.remove('is-teasing'), 11500);
+  }
 
   /* Chatfenster im Look der Seite (Tidio liegt in einem Shadow-DOM) */
   const THEME = `.chat,#conversation-group,.input-group{background:#1b1916!important}
