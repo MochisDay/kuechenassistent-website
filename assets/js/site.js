@@ -330,7 +330,7 @@
     const chat = sr.querySelector('.chat');
     if (!chat || chat.offsetParent === null && !chat.getClientRects().length) return;
     chat.querySelectorAll('*').forEach((el) => {
-      if (el.closest('.message-visitor') || el.closest('#button-body')) return;
+      if (el.closest('.message-visitor') || el.closest('#button-body') || el.closest('.footer-icons-wrapper')) return;
       const cs = getComputedStyle(el);
       if (alpha(cs.backgroundColor) > 0.5 && lum(cs.backgroundColor) > 0.85) { el.style.setProperty('background-color', '#24211d', 'important'); el.style.setProperty('border-color', 'rgba(255,238,214,.14)', 'important'); }
       if (lum(cs.color) < 0.45) el.style.setProperty('color', '#eceae6', 'important');
