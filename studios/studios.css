@@ -148,3 +148,25 @@
   .cl__in { transition: none; }
   .js .collage:not(.is-in) .cl__in { opacity: 1; transform: none; }
 }
+
+/* Vergleich */
+.cmp { overflow-x: auto; border: 1px solid var(--line-2); border-radius: var(--r-l); background: var(--surface); }
+.cmp:focus-visible { outline: 2px solid var(--brass-2); outline-offset: 3px; }
+.cmp table { width: 100%; min-width: 720px; border-collapse: collapse; font-size: 16px; }
+.cmp th, .cmp td { padding: 18px 22px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+.cmp tbody tr:last-child th, .cmp tbody tr:last-child td { border-bottom: 0; }
+.cmp thead th { font-size: 15px; font-weight: 600; color: var(--muted); }
+.cmp tbody th { font-weight: 500; color: var(--ink-2); width: 26%; }
+.cmp td { color: var(--muted); }
+.cmp .cmp__me { color: var(--ink); background: var(--c-seg); border-left: 1px solid var(--c20); border-right: 1px solid var(--c20); }
+.cmp thead .cmp__me { color: var(--brass-2); font-size: 17px; }
+.cmp tbody td.cmp__me { font-weight: 600; }
+.cmp tbody td.cmp__me::before { content: ""; display: inline-block; width: 16px; height: 16px; margin: 0 10px -2px 0; border-radius: 50%; background: var(--sage-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239fcfa6' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/10px no-repeat; }
+.cmp__note { margin-top: 14px; }
+@media (max-width: 760px) {
+  .cmp table { min-width: 600px; font-size: 14px; }
+  .cmp th, .cmp td { padding: 14px 14px; }
+  .cmp tbody th { position: sticky; left: 0; z-index: 1; background: var(--surface); }
+}
+.cmp__hint { display: none; margin-top: 12px; font-size: 14px; color: var(--brass-2); }
+@media (max-width: 760px) { .cmp__hint { display: block; } }
