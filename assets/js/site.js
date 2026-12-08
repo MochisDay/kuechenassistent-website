@@ -280,6 +280,24 @@
     const s = document.createElement('script'); s.src = `https://code.tidio.co/${KEY}.js`; s.async = true; document.body.append(s);
   }));
 
+  /* Chatfenster im Look der Seite (Tidio liegt in einem Shadow-DOM) */
+  const THEME = `.chat,#conversation-group,.input-group{background:#1b1916!important}
+#conversation-group{background:linear-gradient(180deg,#1b1916,#13110f)!important}
+.chat>div:not(#conversation-group):not(.input-group),.chat>div:not(#conversation-group):not(.input-group) *{color:#f4efe7!important}
+.chat>div:not(#conversation-group):not(.input-group) svg *{fill:#f4efe7!important}
+.message-operator{background:#2a2621!important;color:#eceae6!important}
+.message-operator *{color:#eceae6!important}
+.message-visitor{background:#d9a866!important;color:#1a1307!important}
+.message-visitor *{color:#1a1307!important}
+#new-message-textarea{background:#13110f!important;color:#f4efe7!important;border-radius:8px}
+#new-message-textarea::placeholder{color:#a39a8e!important}
+.flyMessage,.flyMessage .message-container{background:#1b1916!important;color:#eceae6!important;border:1px solid rgba(255,238,214,.18)}`;
+  setInterval(() => {
+    const host = document.getElementById('tidio-chat');
+    const sr = host && host.shadowRoot;
+    if (sr && !sr.getElementById('ka-theme')) { const st = document.createElement('style'); st.id = 'ka-theme'; st.textContent = THEME; sr.append(st); }
+  }, 400);
+
   /* Eine Einblendung: Abschnittsköpfe und Karten */
   if (!reduce && 'IntersectionObserver' in window) {
     const els = $$('.sec__head, .pair, .step, .canlist__col, .calc, .try__text, .try__visual, .cta__text, .demoform, .faq__list, .about');
