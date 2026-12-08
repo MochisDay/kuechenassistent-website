@@ -236,7 +236,6 @@
     } finally { btn.removeAttribute('aria-busy'); btn.disabled = false; }
   });
   handle($('#demo-form'), 'Demo-Anfrage');
-  handle($('#calc-send'), 'Lücken-Rechner', () => window.__calcSummary && window.__calcSummary());
 
   /* Chat: Tidio lädt erst nach Klick */
   const KEY = root.dataset.tidio || '';

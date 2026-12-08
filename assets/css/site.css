@@ -288,6 +288,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 }
 @media (prefers-reduced-motion: reduce) { .wk__bar i, .sw::after, .toggle__knob::after { transition: none; } }
 
+.calc__next { margin-top: 32px; }
 .sendres { display: grid; gap: 16px; margin-top: 48px; padding: 24px; border: 1px solid var(--line-2); border-radius: var(--r-l); background: var(--surface); }
 .sendres__t { color: var(--ink-2); }
 .sendres .fine { margin-top: 0; }
