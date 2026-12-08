@@ -311,7 +311,6 @@
 .footer-icons-wrapper button,.emoji-switch{background:transparent!important}
 .widgetLabel{display:none!important}
 #button-body{background:#d9a866!important;box-shadow:0 14px 34px -12px rgba(217,168,102,.55)!important}
-#button-body svg path{fill:#1a1307!important}
 .flyMessage,.flyMessage .message-container{background:#1b1916!important;color:#eceae6!important;border:1px solid rgba(255,238,214,.18)}`;
   // Tidio vergibt wechselnde Klassennamen: helle Flächen und dunkle Schrift werden deshalb direkt umgefärbt
   const lum = (c) => { const m = c.match(/\d+(\.\d+)?/g); if (!m) return 1; const [r, g, b] = m.map(Number); return (0.299 * r + 0.587 * g + 0.114 * b) / 255; };
