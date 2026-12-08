@@ -104,8 +104,8 @@
   --r-l: 22px;
   --r-pill: 999px;
 
-  --w: 1200px;
-  --gut: clamp(20px, 4vw, 48px);
+  --w: 1440px;
+  --gut: clamp(20px, 5vw, 72px);
 
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
