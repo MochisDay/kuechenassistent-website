@@ -329,7 +329,7 @@
   .cmpm tbody tr:last-child th, .cmpm tbody tr:last-child td { border-bottom: 0; }
   .cmpm tbody th { padding-left: 14px; text-align: left; font-weight: 500; color: var(--ink-2); line-height: 1.3; }
   .cmpm thead th { padding-top: 14px; padding-bottom: 12px; font-size: 12.5px; font-weight: 600; color: var(--muted); line-height: 1.2; }
-  .cmpm thead th:first-child { width: 47%; }
+  .cmpm thead th:first-child { width: 42%; }
   .cmpm thead th:nth-child(2) { width: 21%; }
   .cmpm .cmpm__me { background: var(--c-seg); }
   .cmpm thead .cmpm__me { color: var(--brass-2); }
@@ -339,3 +339,5 @@
   .cmpm__key .ic { width: 18px; height: 18px; background-size: 10px; margin-left: 6px; }
   .cmpm__key .ic:first-child { margin-left: 0; }
 }
+.cmp tbody td.cmp__num::before { display: none; }
+@media (max-width: 560px) { .cmpm__cost td { font-size: 12px; white-space: nowrap; padding-left: 2px; padding-right: 2px; letter-spacing: -0.01em; } }
