@@ -314,8 +314,7 @@
 .message-visitor *{color:#1a1307!important}
 #new-message-textarea{background:#13110f!important;color:#f4efe7!important;border-radius:8px}
 #new-message-textarea::placeholder{color:#a39a8e!important}
-.footer-icons-wrapper svg,.footer-icons-wrapper svg *{fill:#a39a8e!important;background:transparent!important}
-.footer-icons-wrapper button,.emoji-switch{background:transparent!important}
+.footer-icons-wrapper,.emoji-switch{display:none!important}
 .widgetLabel{display:none!important}
 #button-body{background:#d9a866!important;box-shadow:0 14px 34px -12px rgba(217,168,102,.55)!important}
 .flyMessage,.flyMessage .message-container{background:#1b1916!important;color:#eceae6!important;border:1px solid rgba(255,238,214,.18)}`;
