@@ -2,7 +2,7 @@
    critique: one idea per screen; the scene carries the wow, the rest stays quiet. waive 19: ranges like Mo–Fr; waive 58: owner asked for all sections. */
 
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-snap-type: y proximity; overflow-x: clip; background: var(--bg); }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; overflow-x: clip; background: var(--bg); }
 body { margin: 0; overflow-x: clip; background: var(--bg); color: var(--ink); font: 400 17px/1.55 var(--font); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 img { display: block; max-width: 100%; height: auto; }
@@ -120,7 +120,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 }
 
 /* Scene */
-.scene { position: relative; background: var(--bg); scroll-snap-align: start; scroll-snap-stop: normal; }
+.scene { position: relative; background: var(--bg); }
 .scene__stage { position: relative; height: 100svh; min-height: 620px; overflow: clip; isolation: isolate; }
 .scene__stage.is-done .scene__media { filter: brightness(.45); }
 .scene__media { position: absolute; inset: 0; z-index: -1; transition: filter .6s var(--ease); background: linear-gradient(160deg, var(--c16), var(--c17) 60%, var(--c18)); }
