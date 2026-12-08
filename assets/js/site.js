@@ -291,6 +291,8 @@
 .message-visitor *{color:#1a1307!important}
 #new-message-textarea{background:#13110f!important;color:#f4efe7!important;border-radius:8px}
 #new-message-textarea::placeholder{color:#a39a8e!important}
+.footer-icons-wrapper svg,.footer-icons-wrapper svg *{fill:#a39a8e!important;background:transparent!important}
+.footer-icons-wrapper button,.emoji-switch{background:transparent!important}
 .flyMessage,.flyMessage .message-container{background:#1b1916!important;color:#eceae6!important;border:1px solid rgba(255,238,214,.18)}`;
   setInterval(() => {
     const host = document.getElementById('tidio-chat');
