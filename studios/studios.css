@@ -219,3 +219,17 @@
 .pp__n { font-size: clamp(32px, 3.4vw, 46px); font-weight: 600; letter-spacing: -0.04em; line-height: 1; color: var(--ink); }
 .pp__plus { align-self: center; font-size: 22px; color: var(--brass-2); }
 .pkg--main .pp__i { border-color: var(--c20); }
+
+/* Hinweis-Animation Weihnachtsangebot */
+.shero__xmas a { position: relative; overflow: hidden; isolation: isolate; }
+.shero__xmas a::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(100deg, transparent 30%, var(--c21) 50%, transparent 70%); transform: translateX(-120%); animation: xShine 4.5s var(--ease) 1.5s infinite; }
+@keyframes xShine { 0% { transform: translateX(-120%); } 35%, 100% { transform: translateX(120%); } }
+.is-xmas .mode__tag { animation: xGlow 2.4s ease-in-out infinite; }
+@keyframes xGlow { 0%, 100% { box-shadow: 0 0 0 0 var(--ember-soft); } 50% { box-shadow: 0 0 0 6px transparent, 0 0 18px 2px var(--ember-soft); } }
+.mode__b.is-nudge { animation: xNudge 1.1s var(--ease) 2; }
+@keyframes xNudge { 0%, 100% { transform: none; } 20% { transform: translateY(-4px) scale(1.04); } 40% { transform: translateY(0) scale(1); } 60% { transform: translateY(-2px) scale(1.02); } }
+.mode__hint { display: none; margin: 0 0 24px 10px; font-size: 14px; color: var(--brass-2); vertical-align: middle; }
+.is-xmas .mode__hint.is-on { display: inline-block; animation: kaPop .5s var(--ease); }
+@media (prefers-reduced-motion: reduce) {
+  .shero__xmas a::after, .is-xmas .mode__tag, .mode__b.is-nudge { animation: none; }
+}

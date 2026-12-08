@@ -52,7 +52,18 @@
     $$('.mode__b').forEach((b) => b.addEventListener('click', () => {
       pk.dataset.mode = b.dataset.mode;
       $$('.mode__b').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      const h = $('.mode__hint'); if (h && b.dataset.mode === 'once') h.classList.remove('is-on');
     }));
+    // Weihnachten: Einmalig-Knopf wackelt kurz, sobald die Preise sichtbar werden
+    const once = $('.mode__b[data-mode="once"]'), hint = $('.mode__hint');
+    if (document.documentElement.classList.contains('is-xmas') && once && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const io3 = new IntersectionObserver((es) => es.forEach((e) => {
+        if (!e.isIntersecting || pk.dataset.mode !== 'abo') return;
+        once.classList.remove('is-nudge'); void once.offsetWidth; once.classList.add('is-nudge');
+        if (hint) hint.classList.add('is-on');
+      }), { threshold: 0.6 });
+      io3.observe($('.mode'));
+    } else if (hint && document.documentElement.classList.contains('is-xmas')) hint.classList.add('is-on');
   }
 
   // Paket-Knopf wählt die passende Option im Formular vor
