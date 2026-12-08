@@ -307,6 +307,7 @@
 #new-message-textarea::placeholder{color:#a39a8e!important}
 .footer-icons-wrapper,.emoji-switch{display:none!important}
 .widgetLabel{display:none!important}
+button:hover,button:focus-visible,[role=button]:hover{background-color:rgba(217,168,102,.14)!important;color:#f4efe7!important}
 #button-body{background:#d9a866!important;box-shadow:0 14px 34px -12px rgba(217,168,102,.55)!important}
 .flyMessage,.flyMessage .message-container{background:#1b1916!important;color:#eceae6!important;border:1px solid rgba(255,238,214,.18)}`;
   // Tidio vergibt wechselnde Klassennamen: helle Flächen und dunkle Schrift werden deshalb direkt umgefärbt
