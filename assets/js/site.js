@@ -274,9 +274,16 @@
   let loading = false;
   $$('[data-chat]').forEach((b) => b.addEventListener('click', () => {
     if (!KEY) { location.href = `mailto:${MAIL}?subject=${encodeURIComponent('Frage an den Küchenassistenten')}`; return; }
-    if (window.tidioChatApi) { tidioChatApi.show(); tidioChatApi.open(); return; }
+    if (window.tidioChatApi) { const l = $('#launcher'); if (l) l.classList.add('is-gone'); tidioChatApi.show(); tidioChatApi.open(); return; }
     if (loading) return; loading = true; b.setAttribute('aria-busy', 'true');
-    document.addEventListener('tidioChat-ready', () => { b.removeAttribute('aria-busy'); const l = $('#launcher'); if (l) l.classList.add('is-gone'); tidioChatApi.show(); tidioChatApi.open(); }, { once: true });
+    document.addEventListener('tidioChat-ready', () => {
+      b.removeAttribute('aria-busy');
+      const l = $('#launcher');
+      // Beim Schließen verschwindet Tidio wieder, unser eigener Knopf kommt zurück
+      tidioChatApi.on('close', () => { tidioChatApi.hide(); if (l) l.classList.remove('is-gone'); });
+      if (l) l.classList.add('is-gone');
+      tidioChatApi.show(); tidioChatApi.open();
+    }, { once: true });
     const s = document.createElement('script'); s.src = `https://code.tidio.co/${KEY}.js`; s.async = true; document.body.append(s);
   }));
 
@@ -300,6 +307,9 @@
 #new-message-textarea::placeholder{color:#a39a8e!important}
 .footer-icons-wrapper svg,.footer-icons-wrapper svg *{fill:#a39a8e!important;background:transparent!important}
 .footer-icons-wrapper button,.emoji-switch{background:transparent!important}
+.widgetLabel{display:none!important}
+#button-body{background:#d9a866!important;box-shadow:0 14px 34px -12px rgba(217,168,102,.55)!important}
+#button-body svg path{fill:#1a1307!important}
 .flyMessage,.flyMessage .message-container{background:#1b1916!important;color:#eceae6!important;border:1px solid rgba(255,238,214,.18)}`;
   setInterval(() => {
     const host = document.getElementById('tidio-chat');
