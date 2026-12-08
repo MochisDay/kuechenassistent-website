@@ -4,6 +4,21 @@
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const MAIL = 'gianluca@kuechenassistent.de';
 
+  // Neu laden: immer oben starten, keine #anker in der Adresse
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  if (location.hash) { history.replaceState(null, '', location.pathname + location.search); scrollTo(0, 0); }
+  addEventListener('pageshow', (e) => { if (!e.persisted) scrollTo(0, 0); });
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey) return;
+    const t = document.getElementById(a.getAttribute('href').slice(1));
+    if (!t) return;
+    e.preventDefault();
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    t.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
+    if (a.classList.contains('skip')) { t.setAttribute('tabindex', '-1'); t.focus({ preventScroll: true }); }
+  });
+
   const nav = $('#nav');
   const onNav = () => nav && nav.classList.toggle('is-solid', scrollY > 40);
   onNav(); addEventListener('scroll', onNav, { passive: true });

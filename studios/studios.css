@@ -341,3 +341,10 @@
 }
 .cmp tbody td.cmp__num::before { display: none; }
 @media (max-width: 560px) { .cmpm__cost td { font-size: 12px; white-space: nowrap; padding-left: 2px; padding-right: 2px; letter-spacing: -0.01em; } }
+
+/* Beispiel: Buchungsseite und Website getrennt */
+.sec__head--first { margin-top: 0; }
+.bsp__h { font-size: clamp(30px, 3.6vw, 52px); letter-spacing: -0.035em; line-height: 1.02; }
+.collage--web { aspect-ratio: 16 / 8.6; }
+@media (max-width: 760px) { .collage--web { aspect-ratio: 3 / 3.1; margin-top: 28px; } .collage--book { margin-top: 12px; } }
+@media (max-width: 560px) { .bsp__h { font-size: 28px; } .sec__head--first { margin-top: 0; } }
