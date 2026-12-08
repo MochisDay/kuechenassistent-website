@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>document.documentElement.classList.add("js")</script>
+<script>document.documentElement.classList.add("js");if(Date.now()<Date.parse("2026-12-25T00:00:00+01:00"))document.documentElement.classList.add("is-xmas")</script>
 <title>Buchungsseiten und Websites für Studios · Gianluca Colapietro</title>
 <meta name="description" content="Buchungsseite und Website für Ihr Studio: Kunden fragen Motive und freie Termine online an, Sie pflegen alles selbst im eigenen Admin-Bereich. Klare Preise, kostenlose Vorschau.">
 <meta name="theme-color" content="#0d0c0b">
@@ -11,7 +11,7 @@
 <link rel="preload" href="../assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/tokens.css?v=29">
 <link rel="stylesheet" href="../assets/css/site.css?v=29">
-<link rel="stylesheet" href="studios.css?v=3">
+<link rel="stylesheet" href="studios.css?v=4">
 </head>
 <body>
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -26,7 +26,7 @@
       <ul class="nav__links">
         <li><a href="#beispiel">Beispiel</a></li>
         <li><a href="#leistungen">Leistungen</a></li>
-        <li><a href="#vorteile">Vorteile</a></li>
+        <li><a href="#eigentum">Gehört Ihnen</a></li>
         <li><a href="#preise">Preise</a></li>
         <li><a href="#fragen">Fragen</a></li>
       </ul>
@@ -153,17 +153,43 @@
   </div>
 </section>
 
+<!-- GEHÖRT IHNEN -->
+<section class="sec sec--panel own" id="eigentum" aria-labelledby="own-h">
+  <div class="wrap own__in">
+    <div class="own__main rv">
+      <h2 id="own-h">Alles gehört Ihnen. Zu&nbsp;100&nbsp;%.</h2>
+      <p class="own__lead">Ihre Website und Ihre Buchungsseite laufen auf Ihren eigenen Konten, nicht auf meinen. Sie bekommen den vollständigen Code, alle Zugänge und alle Daten.</p>
+      <ul class="own__list">
+        <li>Kein Abo, an das Sie gebunden sind</li>
+        <li>Keine Gebühr pro Buchung</li>
+        <li>Kein fremdes Logo</li>
+      </ul>
+    </div>
+    <div class="own__side">
+      <div class="own__card rv">
+        <h3>Und wenn wir nicht mehr zusammenarbeiten?</h3>
+        <p>Dann läuft alles weiter wie bisher. Es gehört ja Ihnen.</p>
+      </div>
+      <div class="own__card rv">
+        <h3>Laufende Kosten</h3>
+        <p>Nur Ihre Domain, wenige Euro im Jahr. Bei Kartenzahlungen kommen die üblichen Stripe-Gebühren dazu. Sie gehen direkt an Stripe, nicht an mich.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- PREISE -->
 <section class="sec" id="preise" aria-labelledby="preis-h">
   <div class="wrap">
     <div class="sec__head">
       <h2 id="preis-h">Klare Preise, einmal bezahlt</h2>
       <p>Keine monatliche Gebühr an mich. Sie pflegen Ihre Seite danach selbst.</p>
+      <p class="xmas xmas-only"><b>Weihnachtsangebot</b> für die ersten 3 Studios: Auftrag bis 24.12., Umsetzung bis Ende Januar.</p>
     </div>
     <div class="pkgs">
       <article class="pkg rv">
         <h3>Buchungsseite</h3>
-        <p class="pkg__price"><span class="num">690 €</span><small>einmalig, inkl. MwSt.</small></p>
+        <p class="pkg__price"><span class="num xmas-only">490 €</span><span class="num reg-only">690 €</span><small><span class="xmas-only">Weihnachtspreis, danach 690 €. </span>Einmalig, inkl. MwSt.</small></p>
         <ul class="ticks">
           <li>Buchungsseite in Ihrem Look</li>
           <li>Anfrage, freie Termine, fertige Motive</li>
@@ -174,7 +200,7 @@
       </article>
       <article class="pkg pkg--main rv">
         <h3>Website und Buchungsseite</h3>
-        <p class="pkg__price"><span class="num">1.390 €</span><small>einmalig, inkl. MwSt.</small></p>
+        <p class="pkg__price"><span class="num xmas-only">890 €</span><span class="num reg-only">1.190 €</span><small><span class="xmas-only">Weihnachtspreis, danach 1.190 €. </span>Einmalig, inkl. MwSt.</small></p>
         <ul class="ticks">
           <li>Alles aus dem Paket Buchungsseite</li>
           <li>Website bis 6 Bereiche, Handy und PC</li>
@@ -184,7 +210,7 @@
         <a class="btn btn--wide" href="#anfrage" data-pick="Website und Buchungsseite">Beides anfragen</a>
       </article>
     </div>
-    <p class="fine pkgs__note">Anzahlung per Stripe sowie Bestätigung und Erinnerung per E-Mail auf Wunsch, Aufpreis nach Umfang. Domain und Hosting laufen auf Ihren Namen, die Domain kostet beim Anbieter meist 1 bis 2 € im Monat. Wünsche, die Sie nicht selbst im Admin ändern können, erledige ich nach kurzer Absprache, den Preis nenne ich vorher. Alle Preise inklusive 19 % MwSt., Rechnung mit ausgewiesener Umsatzsteuer.</p>
+    <p class="fine pkgs__note">Anzahlung per Stripe sowie Bestätigung und Erinnerung per E-Mail auf Wunsch, Aufpreis nach Umfang. Domain und Hosting laufen auf Ihren Namen. 50 % bei Auftrag, der Rest bei Übergabe. Wünsche, die Sie nicht selbst im Admin ändern können, erledige ich nach kurzer Absprache, den Preis nenne ich vorher. Alle Preise inklusive 19 % MwSt., Rechnung mit ausgewiesener Umsatzsteuer.</p>
   </div>
 </section>
 
@@ -195,21 +221,26 @@
       <h2 id="ablauf-h">So läuft es ab</h2>
       <p>Alles schriftlich abgestimmt, so ist jeder Schritt dokumentiert.</p>
     </div>
-    <ol class="steps">
+    <ol class="steps steps--4">
       <li class="step">
         <span class="step__n num">1</span>
-        <h3>Kostenlose Vorschau</h3>
-        <p>Sie schicken mir Ihr Instagram oder Ihre Website. Ich baue eine Vorschau in Ihrem Look, unverbindlich.</p>
+        <h3>Ich baue Ihre Seite</h3>
+        <p>Mit Ihren Texten, Bildern und Preisen, in Ihrem Look.</p>
       </li>
       <li class="step">
         <span class="step__n num">2</span>
-        <h3>Angebot und Inhalte</h3>
-        <p>Gefällt Ihnen die Vorschau, bekommen Sie ein schriftliches Angebot. Dann schicken Sie Logo, Fotos, Preise und Texte.</p>
+        <h3>Kostenlose Vorschau</h3>
+        <p>Sie sehen alles vorab und geben Ihr Okay. Erst dann wird es verbindlich.</p>
       </li>
       <li class="step">
         <span class="step__n num">3</span>
-        <h3>Fertig in etwa einer Woche</h3>
-        <p>Nach Erhalt Ihrer Inhalte. Sie prüfen, ich passe an, dann geht die Seite live und Sie bekommen Ihre Einweisung.</p>
+        <h3>Ihre eigenen Konten</h3>
+        <p>Sie legen Ihre Konten an und laden mich ein. Ich brauche nie Ihre Passwörter.</p>
+      </li>
+      <li class="step">
+        <span class="step__n num">4</span>
+        <h3>Ich übertrage alles</h3>
+        <p>Auf Ihre Konten, mit kurzer Einweisung in den Admin-Bereich. Fertig.</p>
       </li>
     </ol>
   </div>
@@ -228,11 +259,11 @@
       </details>
       <details>
         <summary>Wem gehört die Seite?</summary>
-        <p>Ihnen. Domain und Konten laufen auf Ihren Namen, Sie hängen nicht an mir.</p>
+        <p>Ihnen, zu 100 %. Sie bekommen den vollständigen Code, alle Zugänge und alle Daten. Domain und Konten laufen auf Ihren Namen.</p>
       </details>
       <details>
         <summary>Gibt es laufende Kosten?</summary>
-        <p>An mich nicht. Sie zahlen nur Ihre Domain beim Anbieter, meist 1 bis 2 € im Monat.</p>
+        <p>An mich nicht. Sie zahlen nur Ihre Domain, wenige Euro im Jahr. Bei Kartenzahlungen kommen die Stripe-Gebühren dazu, die direkt an Stripe gehen.</p>
       </details>
       <details>
         <summary>Was brauchen Sie von mir?</summary>
@@ -292,6 +323,6 @@
   </div>
 </footer>
 
-<script src="studios.js?v=1" defer></script>
+<script src="studios.js?v=2" defer></script>
 </body>
 </html>
