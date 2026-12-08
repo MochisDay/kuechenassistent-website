@@ -113,6 +113,7 @@
       const done = p >= 0.82;
       inbox.classList.toggle('is-on', done);
       feed.classList.toggle('is-done', done);
+      stage.classList.toggle('is-done', done);
 
       // Licht: Bildschirmschein, wenn gerade eine Nachricht beantwortet wird
       const glow = Math.max(0, ...items.map((el) => { const a = +el.dataset.at; return p >= a ? 1 - ramp(p, a + 0.02, a + 0.14) : 0; }));
