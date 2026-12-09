@@ -15,7 +15,7 @@
 
   // Hero: Tinte im Wasser
   const narrow = matchMedia('(max-width: 899px)').matches;
-  const ink = P.inkField(document.getElementById('ink'), { origin: narrow ? [0.6, 0.84] : [0.8, 0.5], guard: narrow ? [2, 0.5, 0.64] : [1, 0.54, 0.66], paper: '#ece6dc', ink: '#0c0b0a' });
+  const ink = P.inkField(document.getElementById('ink'), { origin: narrow ? [0.6, 0.84] : [0.8, 0.5], guard: narrow ? [2, 0.52, 0.72] : [1, 0.56, 0.72], paper: '#ece6dc', ink: '#0c0b0a' });
   window.__ink = ink;
 
   // Buchstaben der Überschrift

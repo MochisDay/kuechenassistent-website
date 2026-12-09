@@ -53,7 +53,7 @@ void main(){
   float md = length(p - m);
   float mouse = smoothstep(0.30, 0.0, md + (f - 0.5) * 0.45) * uMouseAmt;
   vec2 uv = gl_FragCoord.xy / uRes;
-  float guard = uGuard.x < 0.5 ? 1.0 : (uGuard.x < 1.5 ? smoothstep(uGuard.y, uGuard.z, uv.x + (f - 0.5) * 0.08) : smoothstep(uGuard.y, uGuard.z, uv.y + (f - 0.5) * 0.08));
+  float guard = uGuard.x < 0.5 ? 1.0 : (uGuard.x < 1.5 ? smoothstep(uGuard.y, uGuard.z, uv.x + (f - 0.5) * 0.22 + (r.y - 0.5) * 0.12) : smoothstep(uGuard.y, uGuard.z, uv.y + (f - 0.5) * 0.3 + (r.y - 0.5) * 0.16));
   float dens = (bloom + mouse * 0.8) * guard + uFlood * 1.9 * (f + 0.25);
   dens = clamp(dens, 0.0, 1.0);
   float ink = smoothstep(0.38, 0.72, dens + (r.x - 0.5) * 0.12);
