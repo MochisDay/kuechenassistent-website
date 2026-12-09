@@ -138,7 +138,7 @@
   T.forEach((t) => {
     const b = document.createElement('button');
     b.type = 'button'; b.className = 'opt'; b.setAttribute('aria-pressed', 'false'); b.dataset.id = t.id;
-    b.innerHTML = `<b>${esc(t.name)}</b>${t.note ? `<small>${esc(t.note)}</small>` : ''}<span>${t.min} Min.</span><i>${t.eur} €</i>`;
+    b.innerHTML = `<b>${esc(t.name)}</b>${t.note ? `<small>${esc(t.note)}</small>` : ''}<span>${t.dur || t.min + ' Min.'}</span><i>${t.price || t.eur + ' €'}</i>`;
     b.addEventListener('click', () => { st.t = t; $$('.opt', opts).forEach((o) => o.setAttribute('aria-pressed', String(o === b))); update(); });
     opts.append(b);
   });
@@ -185,7 +185,7 @@
   const form = $('#form');
   form.addEventListener('input', update);
   const dateTxt = () => st.d ? `${WD[st.d.getDay()]}, ${st.d.getDate()}. ${MON[st.d.getMonth()]}` : '';
-  const drawSum = () => { $('#sum').innerHTML = `<div><dt>${ITEM}</dt><dd>${esc(st.t.name)}</dd></div><div><dt>Termin</dt><dd>${dateTxt()}, ${st.time} Uhr</dd></div><div><dt>Dauer und Preis</dt><dd>${st.t.min} Min., ${st.t.eur} €</dd></div>`; };
+  const drawSum = () => { $('#sum').innerHTML = `<div><dt>${ITEM}</dt><dd>${esc(st.t.name)}</dd></div><div><dt>Termin</dt><dd>${dateTxt()}, ${st.time} Uhr</dd></div><div><dt>Dauer und Preis</dt><dd>${st.t.dur || st.t.min + ' Min.'}, ${st.t.price || st.t.eur + ' €'}</dd></div>`; };
 
   const next = $('#next'), back = $('#back');
   const ok = () => ({ 1: !!st.t, 2: !!st.d, 3: !!st.time, 4: form.name.value.trim().length > 1 && form.tel.value.trim().length > 4 })[st.step];

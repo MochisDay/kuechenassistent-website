@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Termin anfragen, Tusche Tattoo-Atelier (Musterseite)</title>
+<meta name="robots" content="noindex">
+<link rel="preload" href="fonts/bodoni.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../kit/kit.css?v=1">
+<link rel="stylesheet" href="../kit/premium/premium.css?v=1">
+<link rel="stylesheet" href="tusche.css?v=1">
+<script>document.documentElement.classList.add("js")</script>
+</head>
+<body class="bk">
+<div class="demo"><div class="wrap"><span>Musterseite: Anfrage zum Ausprobieren, es wird nichts gesendet.</span><a href="../beispiele/">Alle Beispiele</a></div></div>
+
+<header class="nav is-solid" id="nav">
+  <div class="wrap">
+    <a class="brand" href="./" data-ink>Tusche</a>
+    <a class="btn btn--sm btn--line" href="./" data-ink>Zur Website</a>
+  </div>
+</header>
+
+<main class="book">
+  <div class="wrap">
+    <div class="book__head">
+      <h1>Termin anfragen</h1>
+      <p>Vier Schritte. Die Beratung ist kostenlos.</p>
+    </div>
+    <ol class="prog" aria-hidden="true"><li></li><li></li><li></li><li></li></ol>
+
+    <section class="step" data-step="1" aria-labelledby="s1">
+      <h2 id="s1">Worum geht es?</h2>
+      <div class="opts" id="opts"></div>
+    </section>
+
+    <section class="step" data-step="2" aria-labelledby="s2">
+      <h2 id="s2">Welcher Tag?</h2>
+      <div class="cal">
+        <div class="cal__top"><b id="calTitle"></b><div class="cal__nav"><button type="button" id="calPrev" aria-label="Vorheriger Monat">‹</button><button type="button" id="calNext" aria-label="Nächster Monat">›</button></div></div>
+        <div class="cal__grid" id="calGrid"></div>
+        <p class="cal__key"><span>freie Termine</span></p>
+      </div>
+    </section>
+
+    <section class="step" data-step="3" aria-labelledby="s3">
+      <h2 id="s3">Welche Uhrzeit?</h2>
+      <div class="slots" id="slots"></div>
+    </section>
+
+    <section class="step" data-step="4" aria-labelledby="s4">
+      <h2 id="s4">Ihre Angaben</h2>
+      <dl class="sum" id="sum"></dl>
+      <form class="form" id="form" novalidate>
+        <label>Name<input name="name" autocomplete="name" required></label>
+        <label>Telefon<input name="tel" type="tel" autocomplete="tel" required></label>
+        <label>E-Mail<input name="mail" type="email" autocomplete="email"></label>
+        <label>Hinweis (optional)<textarea name="msg" placeholder="Ihre Idee: Motiv, Körperstelle, ungefähre Größe"></textarea></label>
+        <label class="check"><input type="checkbox" name="first"> Ich bin zum ersten Mal hier</label>
+      </form>
+    </section>
+
+    <section class="step" data-step="5" aria-live="polite">
+      <div class="done">
+        <div class="done__ic"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+        <h2>Termin angefragt</h2>
+        <p id="doneText"></p>
+        <small>Musterseite: Es wurde nichts gesendet. Bei Ihrer echten Seite bekommt das Studio die Anfrage sofort.</small>
+        <p style="margin-top:28px"><a class="btn" href="../#anfrage">So eine Seite für mein Studio</a></p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<div class="bar" id="bar">
+  <div class="wrap">
+    <p class="bar__info" id="barInfo"><b>Noch nichts gewählt</b>Schritt 1 von 4</p>
+    <button class="btn btn--line btn--sm" type="button" id="back">Zurück</button>
+    <button class="btn" type="button" id="next" disabled>Weiter</button>
+  </div>
+</div>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Tusche ist ein fiktives Tattoo-Atelier.</span>
+    <span><a href="../../impressum.html">Impressum</a>&emsp;<a href="../../datenschutz.html">Datenschutz</a></span>
+  </div>
+</footer>
+<script>
+window.SITE = {
+  item: 'Anliegen',
+  open: [2, 3, 4, 5, 6],
+  slots: { wd: ['11:00', '12:30', '14:00', '15:30', '17:00'], sa: ['10:00', '11:30', '13:00', '14:30'] },
+  treat: [
+    { id: 'beratung', name: 'Beratung', note: 'Motiv und Platzierung besprechen, kostenlos', min: 30, eur: 0, price: 'kostenlos' },
+    { id: 'klein', name: 'Kleines Motiv', note: 'Bis etwa 5 cm, Fineline oder Schrift', min: 60, eur: 120, price: 'ab 120 €' },
+    { id: 'mittel', name: 'Mittleres Motiv', note: 'Etwa handgroß', min: 180, eur: 390, dur: 'ca. 3 Std.', price: 'ab 390 €' },
+    { id: 'tag', name: 'Tagessitzung', note: 'Großflächig, Sleeve oder Rücken', min: 360, eur: 850, dur: 'ca. 6 Std.', price: '850 €' }
+  ]
+};
+</script>
+<script src="../kit/kit.js?v=1"></script>
+<script src="../kit/premium/premium.js?v=1"></script>
+<script>Premium.inkLinks("#0c0b0a"); Premium.cursor();</script>
+</body>
+</html>

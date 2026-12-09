@@ -1,0 +1,2 @@
+GSAP 3.15.1 (gsap.min.js, ScrollTrigger.min.js, SplitText.min.js)
+Standard "No Charge" GSAP License, kostenlos auch kommerziell: https://gsap.com/standard-license
