@@ -379,3 +379,25 @@
 .muster-trio .muster span { left: 12px; bottom: 12px; padding: 8px 12px; font-size: 15px; }
 @media (min-width: 761px) { .muster-trio .reflinks { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; } }
 @media (max-width: 760px) { .muster-trio { grid-template-columns: minmax(0, 1fr); } }
+
+/* Teaser „Alle Beispiele“ */
+.more { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 40px; align-items: center; margin-top: clamp(72px, 9vw, 120px); padding: clamp(28px, 4vw, 48px); border: 1px solid var(--line-2); border-radius: 28px; background: var(--bg-2); color: var(--ink); text-decoration: none; overflow: hidden; transition: border-color .4s var(--ease); }
+.more:hover { border-color: var(--brass); }
+.more__txt { display: grid; gap: 14px; }
+.more__txt b { font-size: clamp(30px, 3.6vw, 52px); font-weight: 600; letter-spacing: -0.04em; line-height: 1; }
+.more__txt > span:not(.more__go) { color: var(--muted); max-width: 44ch; }
+.more__go { display: inline-flex; align-items: center; gap: 10px; margin-top: 8px; color: var(--brass); font-weight: 600; }
+.more__go svg { transition: transform .4s var(--ease); }
+.more:hover .more__go svg { transform: translateX(6px); }
+.more__fan { position: relative; height: clamp(200px, 22vw, 300px); }
+.more__fan img { position: absolute; left: 50%; top: 50%; width: 68%; aspect-ratio: 16 / 9.1; object-fit: cover; object-position: 0 0; border-radius: 12px; border: 1px solid var(--line-2); box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .8); transform: translate(-50%, -50%) translate(var(--tx), var(--ty)) rotate(var(--rot)); transition: transform .7s var(--ease); }
+.more__fan img:nth-child(1) { --tx: -34%; --ty: 6%; --rot: -9deg; }
+.more__fan img:nth-child(2) { --tx: -12%; --ty: -4%; --rot: -3deg; }
+.more__fan img:nth-child(3) { --tx: 12%; --ty: 4%; --rot: 3deg; }
+.more__fan img:nth-child(4) { --tx: 32%; --ty: -6%; --rot: 8deg; }
+.more:hover .more__fan img:nth-child(1) { --tx: -46%; --rot: -13deg; }
+.more:hover .more__fan img:nth-child(2) { --tx: -16%; --ty: -8%; --rot: -4deg; }
+.more:hover .more__fan img:nth-child(3) { --tx: 16%; --ty: 8%; --rot: 4deg; }
+.more:hover .more__fan img:nth-child(4) { --tx: 44%; --ty: -10%; --rot: 12deg; }
+@media (max-width: 760px) { .more { grid-template-columns: minmax(0, 1fr); } .more__fan { order: -1; height: 190px; } }
+@media (prefers-reduced-motion: reduce) { .more__fan img { transition: none; } }
