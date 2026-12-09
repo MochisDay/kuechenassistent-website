@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Millimeter Barbershop (Musterseite)</title>
+<meta name="description" content="Musterseite eines fiktiven Barbershops: Website mit Online-Buchung.">
+<meta name="robots" content="noindex">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../kit/kit.css?v=1">
+<link rel="stylesheet" href="mm.css?v=1">
+<script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+
+<div id="intro" data-dur="1700" aria-hidden="true">
+  <div class="intro__in">
+    <div class="intro__rule"><i></i></div>
+    <p class="intro__mm"><span data-count data-from="0" data-to="3" data-dec="1">0,0</span> mm</p>
+    <p class="intro__word">Millimeter</p>
+  </div>
+</div>
+
+<div class="demo"><div class="wrap"><span>Musterseite: fiktiver Barbershop, zur Ansicht.</span><a href="../">Eigene Seite anfragen</a></div></div>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Millimeter, nach oben"><b>Millimeter</b><span>Barbershop</span></a>
+    <nav aria-label="Hauptmenü"><ul>
+      <li><a href="#leistungen">Leistungen</a></li>
+      <li><a href="#laenge">Länge</a></li>
+      <li><a href="#ablauf">Ablauf</a></li>
+      <li><a href="#besuch">Besuch</a></li>
+    </ul></nav>
+    <a class="btn btn--sm" href="buchen.html" data-magnet>Termin buchen</a>
+  </div>
+</header>
+
+<div class="ruler" aria-hidden="true"><div class="ruler__scale"></div><div class="ruler__mark"><span data-readout data-from="0" data-to="30" data-dec="1">0,0</span> mm</div></div>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero__grid">
+      <h1 class="hero__h" data-split>Präzision auf den Millimeter.</h1>
+      <div class="hero__txt">
+        <p class="hero__lead">Fade, Schnitt und Bart. Sie buchen online und sitzen pünktlich im Stuhl.</p>
+        <div class="hero__act">
+          <a class="btn" href="buchen.html" data-magnet>Termin buchen</a>
+          <a class="btn btn--line" href="#leistungen">Preise ansehen</a>
+        </div>
+      </div>
+      <figure class="spec">
+        <img src="img/profil.jpg" alt="Mann im Profil mit Low Fade, Seitenscheitel und gepflegtem Bart" width="1568" height="1045" data-wait>
+        <svg class="spec__lines" viewBox="0 0 1568 1045" preserveAspectRatio="none" aria-hidden="true">
+          <path style="--o:0" d="M800 150 L1010 96 L1250 96"/>
+          <path style="--o:1" d="M1070 470 L1140 404 L1250 404"/>
+          <path style="--o:2" class="m-hide" d="M1050 665 L1130 610 L1250 610"/>
+          <path style="--o:3" d="M690 870 L560 950 L250 950"/>
+          <circle style="--o:0" cx="800" cy="150" r="8"/><circle style="--o:1" cx="1070" cy="470" r="8"/><circle style="--o:2" class="m-hide" cx="1050" cy="665" r="8"/><circle style="--o:3" cx="690" cy="870" r="8"/>
+        </svg>
+        <figcaption>
+          <span class="tag" style="--o:0;left:80.5%;top:9.2%">Deckhaar <b>6 cm</b></span>
+          <span class="tag" style="--o:1;left:80.5%;top:38.7%">Übergang <b>0,5–3 mm</b></span>
+          <span class="tag m-hide" style="--o:2;left:80.5%;top:58.4%">Kontur <b>0 mm</b></span>
+          <span class="tag tag--l" style="--o:3;left:3%;top:90.9%">Bart <b>9 mm</b></span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <div class="tape" aria-hidden="true"><div class="tape__in" data-track=".35" id="tape"></div></div>
+
+  <section class="sec" id="leistungen">
+    <div class="wrap">
+      <div class="sec__head rv">
+        <h2>Leistungen</h2>
+        <p>Feste Preise, feste Dauer. Was hier steht, zahlen Sie auch.</p>
+      </div>
+      <div class="sheet rv" role="table" aria-label="Leistungen mit Dauer und Preis">
+        <div class="sheet__row sheet__row--head" role="row"><span role="columnheader">Leistung</span><span role="columnheader">Dauer</span><span role="columnheader">Preis</span></div>
+        <a class="sheet__row" role="row" href="buchen.html?b=fade"><span role="cell"><b>Skin Fade</b><small>Übergang ab 0 mm, Kontur mit Klinge</small></span><span role="cell">45 Min.</span><span role="cell">32 €</span></a>
+        <a class="sheet__row" role="row" href="buchen.html?b=schnitt"><span role="cell"><b>Haarschnitt</b><small>Schere und Maschine, inklusive Waschen</small></span><span role="cell">40 Min.</span><span role="cell">28 €</span></a>
+        <a class="sheet__row" role="row" href="buchen.html?b=kombi"><span role="cell"><b>Schnitt und Bart</b><small>Komplett in einem Termin</small></span><span role="cell">60 Min.</span><span role="cell">42 €</span></a>
+        <a class="sheet__row" role="row" href="buchen.html?b=bart"><span role="cell"><b>Bart in Form</b><small>Trimmen, Kontur, Öl</small></span><span role="cell">20 Min.</span><span role="cell">18 €</span></a>
+        <a class="sheet__row" role="row" href="buchen.html?b=rasur"><span role="cell"><b>Nassrasur</b><small>Heißes Tuch, Klinge, Balsam</small></span><span role="cell">30 Min.</span><span role="cell">25 €</span></a>
+        <a class="sheet__row" role="row" href="buchen.html?b=kids"><span role="cell"><b>Kinderschnitt</b><small>Bis 12 Jahre</small></span><span role="cell">30 Min.</span><span role="cell">18 €</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec--tool" id="laenge">
+    <div class="wrap tool">
+      <figure class="tool__pic rv"><img src="img/fade.jpg" alt="Barber schneidet einen Fade mit der Maschine" width="1568" height="1045" loading="lazy" data-par="40"></figure>
+      <div class="tool__panel rv" style="--d:120ms">
+        <h2>Wie kurz an den Seiten?</h2>
+        <p class="tool__hint">Ziehen Sie den Regler. So finden Sie heraus, was Sie buchen.</p>
+        <div class="tool__read"><output id="mmOut" for="mm">0,5</output><span>mm</span></div>
+        <div class="tool__bars" id="bars" aria-hidden="true"></div>
+        <label class="sr" for="mm">Länge an den Seiten in Millimetern</label>
+        <input class="tool__range" id="mm" type="range" min="0" max="4" step="1" value="1">
+        <div class="tool__ticks" aria-hidden="true"><span>0</span><span>0,5</span><span>1</span><span>2</span><span>3</span></div>
+        <p class="tool__txt" id="mmTxt" aria-live="polite"></p>
+        <a class="btn" id="mmBtn" href="buchen.html?b=fade" data-magnet>Skin Fade buchen</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec--dark" id="handarbeit">
+    <div class="wrap work">
+      <div class="work__head rv"><h2>Handarbeit, nicht Fließband.</h2><p>Ein Stuhl, ein Kunde, volle Aufmerksamkeit. Wir nehmen uns die Zeit, die auf der Preisliste steht.</p></div>
+      <figure class="work__a rv"><div class="work__clip" data-prog><img src="img/bart.jpg" alt="Barber kürzt mit der Maschine die Seiten bei einem Mann mit Vollbart" width="1568" height="920" loading="lazy"></div><figcaption>Seiten kurz, Bart voll</figcaption></figure>
+      <figure class="work__b rv" style="--d:150ms"><div class="work__clip" data-prog><img src="img/schere.jpg" alt="Barber schneidet das Deckhaar mit Schere und Kamm" width="1568" height="1047" loading="lazy"></div><figcaption>Deckhaar mit der Schere</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="sec" id="ablauf">
+    <div class="wrap">
+      <div class="sec__head rv"><h2>So läuft es ab</h2></div>
+      <ol class="steps" data-prog>
+        <li class="rv"><span class="steps__n">1</span><h3>Online buchen</h3><p>Leistung, Tag und Uhrzeit wählen. Dauert eine Minute, auch nachts.</p></li>
+        <li class="rv" style="--d:120ms"><span class="steps__n">2</span><h3>Kurz absprechen</h3><p>Länge und Übergang klären wir, bevor die Maschine angeht.</p></li>
+        <li class="rv" style="--d:240ms"><span class="steps__n">3</span><h3>Schneiden</h3><p>Sie kommen zur gebuchten Zeit dran. Bezahlen bar oder mit Karte.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec sec--visit" id="besuch">
+    <div class="wrap visit">
+      <div class="rv">
+        <h2>Besuch</h2>
+        <p class="visit__addr">Musterstraße 12<br>12345 Musterstadt</p>
+        <p class="visit__note">Zwei Minuten vom Bahnhof. Parken im Hof.</p>
+      </div>
+      <dl class="hours rv" style="--d:120ms">
+        <div><dt>Montag</dt><dd>geschlossen</dd></div>
+        <div><dt>Dienstag bis Freitag</dt><dd>10:00 – 19:00</dd></div>
+        <div><dt>Samstag</dt><dd>09:00 – 15:00</dd></div>
+        <div><dt>Sonntag</dt><dd>geschlossen</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="wrap cta__in">
+      <h2 class="rv">Der nächste Schnitt. Auf den Millimeter.</h2>
+      <a class="btn btn--light rv" style="--d:120ms" href="buchen.html" data-magnet>Termin buchen</a>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__in">
+    <p class="foot__brand">Millimeter</p>
+    <p>Millimeter ist ein fiktiver Barbershop. Diese Seite zeigt, wie Ihre Seite aussehen könnte. Fotos: Pexels.</p>
+    <p><a href="../../impressum.html">Impressum</a>&emsp;<a href="../../datenschutz.html">Datenschutz</a></p>
+  </div>
+</footer>
+
+<script>
+window.SITE = { intro: true };
+(() => {
+  // Maßband
+  const tape = document.getElementById('tape');
+  let h = '';
+  for (let i = 0; i <= 60; i++) h += `<span>${i}</span>`;
+  tape.innerHTML = h;
+
+  // Längen-Regler
+  const V = [
+    { mm: '0', name: 'Skin Fade', b: 'fade', t: 'Unten bis auf die Haut, nach oben weich verlaufend. Der schärfste Kontrast.' },
+    { mm: '0,5', name: 'Skin Fade', b: 'fade', t: 'Fast auf der Haut. Wirkt sehr sauber und hält etwa drei Wochen.' },
+    { mm: '1', name: 'Haarschnitt', b: 'schnitt', t: 'Kurz, aber nicht kahl. Der Klassiker für jeden Tag.' },
+    { mm: '2', name: 'Haarschnitt', b: 'schnitt', t: 'Dezent kurz. Wächst unauffällig raus.' },
+    { mm: '3', name: 'Haarschnitt', b: 'schnitt', t: 'Seiten nur in Form gebracht, oben bleibt Länge.' }
+  ];
+  const r = document.getElementById('mm'), out = document.getElementById('mmOut'), txt = document.getElementById('mmTxt'), btn = document.getElementById('mmBtn'), bars = document.getElementById('bars');
+  const N = 34;
+  bars.innerHTML = '<i></i>'.repeat(N);
+  const draw = () => {
+    const v = V[+r.value];
+    out.textContent = v.mm; txt.textContent = v.t;
+    btn.textContent = v.name + ' buchen'; btn.href = 'buchen.html?b=' + v.b;
+    const base = [0, .5, 1, 2, 3][+r.value] / 3;
+    [...bars.children].forEach((b, i) => {
+      const x = i / (N - 1);
+      const s = base + (1 - base) * Math.pow(Math.max(0, (x - .18) / .82), 1.4);
+      b.style.setProperty('--h', Math.max(.04, Math.min(1, s)).toFixed(3));
+    });
+    r.style.setProperty('--v', r.value / 4);
+  };
+  r.addEventListener('input', draw);
+  draw();
+})();
+</script>
+<script src="../kit/kit.js?v=1"></script>
+</body>
+</html>

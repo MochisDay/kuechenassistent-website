@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Termin buchen, Millimeter Barbershop (Musterseite)</title>
+<meta name="robots" content="noindex">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../kit/kit.css?v=1">
+<link rel="stylesheet" href="mm.css?v=1">
+<script>document.documentElement.classList.add("js")</script>
+</head>
+<body class="bk">
+<div class="demo"><div class="wrap"><span>Musterseite: Buchung zum Ausprobieren, es wird nichts gesendet.</span><a href="../">Eigene Seite anfragen</a></div></div>
+
+<header class="nav is-solid" id="nav">
+  <div class="wrap">
+    <a class="brand" href="./"><b>Millimeter</b><span>Barbershop</span></a>
+    <a class="btn btn--sm btn--line" href="./">Zur Website</a>
+  </div>
+</header>
+
+<main class="book">
+  <div class="wrap">
+    <div class="book__head">
+      <h1>Termin buchen</h1>
+      <p>Vier Schritte, etwa eine Minute.</p>
+    </div>
+    <ol class="prog" aria-hidden="true"><li>Leistung</li><li>Tag</li><li>Uhrzeit</li><li>Angaben</li></ol>
+
+    <section class="step" data-step="1" aria-labelledby="s1">
+      <h2 id="s1">Welche Leistung?</h2>
+      <div class="opts" id="opts"></div>
+    </section>
+
+    <section class="step" data-step="2" aria-labelledby="s2">
+      <h2 id="s2">Welcher Tag?</h2>
+      <div class="cal">
+        <div class="cal__top"><b id="calTitle"></b><div class="cal__nav"><button type="button" id="calPrev" aria-label="Vorheriger Monat">‹</button><button type="button" id="calNext" aria-label="Nächster Monat">›</button></div></div>
+        <div class="cal__grid" id="calGrid"></div>
+        <p class="cal__key"><span>freie Termine</span></p>
+      </div>
+    </section>
+
+    <section class="step" data-step="3" aria-labelledby="s3">
+      <h2 id="s3">Welche Uhrzeit?</h2>
+      <div class="slots" id="slots"></div>
+    </section>
+
+    <section class="step" data-step="4" aria-labelledby="s4">
+      <h2 id="s4">Ihre Angaben</h2>
+      <dl class="sum" id="sum"></dl>
+      <form class="form" id="form" novalidate>
+        <label>Name<input name="name" autocomplete="name" required></label>
+        <label>Telefon<input name="tel" type="tel" autocomplete="tel" required></label>
+        <label>E-Mail<input name="mail" type="email" autocomplete="email"></label>
+        <label>Hinweis (optional)<textarea name="msg" placeholder="z. B. Wunschlänge oben, Foto bringe ich mit"></textarea></label>
+        <label class="check"><input type="checkbox" name="first"> Ich bin zum ersten Mal hier</label>
+      </form>
+    </section>
+
+    <section class="step" data-step="5" aria-live="polite">
+      <div class="done">
+        <div class="done__ic"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+        <h2>Termin angefragt</h2>
+        <p id="doneText"></p>
+        <small>Musterseite: Es wurde nichts gesendet. Bei Ihrer echten Seite bekommt das Studio die Anfrage sofort.</small>
+        <p style="margin-top:28px"><a class="btn" href="../#anfrage">So eine Seite für mein Studio</a></p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<div class="bar" id="bar">
+  <div class="wrap">
+    <p class="bar__info" id="barInfo"><b>Noch nichts gewählt</b>Schritt 1 von 4</p>
+    <button class="btn btn--line btn--sm" type="button" id="back">Zurück</button>
+    <button class="btn" type="button" id="next" disabled>Weiter</button>
+  </div>
+</div>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Millimeter ist ein fiktiver Barbershop.</span>
+    <span><a href="../../impressum.html">Impressum</a>&emsp;<a href="../../datenschutz.html">Datenschutz</a></span>
+  </div>
+</footer>
+<script>
+window.SITE = {
+  item: 'Leistung',
+  open: [2, 3, 4, 5, 6],
+  slots: { wd: ['10:00', '10:45', '11:30', '13:00', '14:30', '15:15', '16:00', '17:30', '18:15'], sa: ['09:00', '09:45', '10:30', '11:15', '12:30', '13:15'] },
+  treat: [
+    { id: 'fade', name: 'Skin Fade', note: 'Übergang ab 0 mm', min: 45, eur: 32 },
+    { id: 'schnitt', name: 'Haarschnitt', note: 'Schere und Maschine', min: 40, eur: 28 },
+    { id: 'kombi', name: 'Schnitt und Bart', note: 'Komplett in einem Termin', min: 60, eur: 42 },
+    { id: 'bart', name: 'Bart in Form', note: 'Trimmen, Kontur, Öl', min: 20, eur: 18 },
+    { id: 'rasur', name: 'Nassrasur', note: 'Heißes Tuch, Klinge', min: 30, eur: 25 },
+    { id: 'kids', name: 'Kinderschnitt', note: 'Bis 12 Jahre', min: 30, eur: 18 }
+  ]
+};
+</script>
+<script src="../kit/kit.js?v=1"></script>
+</body>
+</html>
