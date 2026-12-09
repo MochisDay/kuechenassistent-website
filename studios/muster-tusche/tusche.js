@@ -33,7 +33,7 @@
     return;
   }
 
-  if (ink) gsap.to(ink.st, { intro: narrow ? .7 : 1, duration: 3.2, ease: 'power2.out', delay: .25 });
+  if (ink) gsap.to(ink.st, { intro: narrow ? .62 : .76, duration: 3.2, ease: 'power2.out', delay: .25 });
 
   // Hero: beim Scrollen läuft die Tinte über die ganze Seite
   gsap.timeline({ scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom bottom', scrub: true,
