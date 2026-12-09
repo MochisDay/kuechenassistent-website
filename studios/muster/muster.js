@@ -23,9 +23,21 @@
     img.src = 'img/' + f.dataset.ph + '.jpg';
   });
 
+  // Seite bereit: Start-Animation auslösen
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => requestAnimationFrame(() => document.documentElement.classList.add('is-ready')));
+
+  // Parallax für [data-par] (nur ohne reduzierte Bewegung)
+  const par = $$('[data-par]');
+  if (par.length && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    let tick = false;
+    const run = () => { tick = false; const vh = innerHeight; par.forEach((el) => { const r = el.getBoundingClientRect(); const c = (r.top + r.height / 2 - vh / 2) / vh; el.style.setProperty('--par', (c * parseFloat(el.dataset.par || 40)).toFixed(1) + 'px'); }); };
+    addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(run); } }, { passive: true });
+    run();
+  }
+
   // ---------- Buchung ----------
   if (!$('#opts')) return;
-  const T = [
+  const T = window.TREAT || [
     { id: 'klassisch', name: 'Klassische Gesichtsbehandlung', min: 60, eur: 79 },
     { id: 'tiefen', name: 'Tiefenreinigung', min: 75, eur: 95 },
     { id: 'antiaging', name: 'Anti-Aging Pflege', min: 90, eur: 119 },

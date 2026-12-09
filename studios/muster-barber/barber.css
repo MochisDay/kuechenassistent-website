@@ -1,0 +1,137 @@
+/* Musterseite Barbershop · Kante Barbers (fiktiv) · baut auf ../muster/muster.css auf · Schriften lokal (OFL) */
+@font-face { font-family: "Shoulders"; src: url("fonts/bigshoulders.woff2") format("woff2-variations"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Manrope"; src: url("fonts/manrope.woff2") format("woff2-variations"); font-weight: 200 800; font-display: swap; }
+
+:root {
+  --mist: #141b23;
+  --mist-2: #1a232d;
+  --paper: #1d2630;
+  --ink: #ece6da;
+  --ink-2: #c7c0b3;
+  --muted: #8f8b84;
+  --line: #2d3946;
+  --moss: #c8834a;
+  --moss-2: #b2703a;
+  --blush: #3a2c20;
+  --blush-2: #2a2520;
+  --serif: "Shoulders", Impact, sans-serif;
+  --sans: "Manrope", system-ui, sans-serif;
+  --r: 6px;
+  --r-s: 6px;
+  color-scheme: dark;
+}
+body { background: var(--mist); }
+.demo { background: #0b0f13; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 800; letter-spacing: 0; line-height: .9; text-transform: uppercase; font-variation-settings: normal; }
+.brand b { font-family: var(--serif); font-weight: 900; font-size: 30px; text-transform: uppercase; letter-spacing: .01em; }
+.btn { border-radius: 4px; color: #16100a; }
+.btn:hover { color: #16100a; }
+.btn--line { color: var(--ink); border-color: var(--ink-2); }
+.btn--line:hover { background: #222c37; color: var(--ink); }
+
+/* Hero */
+.bhero { position: relative; min-height: min(88vh, 860px); display: grid; align-items: end; overflow: hidden; }
+.bhero__bg { position: absolute; inset: 0; }
+.bhero__bg img { position: absolute; left: 0; bottom: -14%; width: 100%; height: 160%; object-fit: cover; object-position: 50% 100%; transform: translateY(var(--par, 0)) scale(1.04); }
+.bhero__bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(14, 19, 25, .95) 0%, rgba(14, 19, 25, .75) 38%, rgba(14, 19, 25, .05) 75%), linear-gradient(0deg, var(--mist) 0%, transparent 35%); }
+.bhero__in { position: relative; padding: 120px 0 72px; }
+.bhero h1 { font-size: clamp(72px, 11vw, 176px); max-width: 10ch; }
+.bhero h1 .w { display: block; overflow: hidden; }
+.bhero h1 .w > span { display: block; }
+.js .bhero h1 .w > span { transform: translateY(102%); transition: transform 1.05s var(--ease); transition-delay: calc(var(--i) * 110ms); }
+.is-ready .bhero h1 .w > span { transform: none; }
+.bhero h1 .w:last-child { color: var(--moss); }
+.bhero__lead { margin-top: 22px; max-width: 34ch; font-size: 19px; color: var(--ink-2); }
+.bhero__act { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.js .bhero__lead, .js .bhero__act, .js .today { opacity: 0; transform: translateY(14px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
+.js .bhero__lead { transition-delay: .5s; } .js .bhero__act { transition-delay: .65s; } .js .today { transition-delay: .85s; }
+.is-ready .bhero__lead, .is-ready .bhero__act, .is-ready .today { opacity: 1; transform: none; }
+
+/* Heute frei */
+.today { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 30px; padding: 10px; border: 1px solid var(--line); border-radius: 8px; background: rgba(20, 27, 35, .7); backdrop-filter: blur(6px); }
+.today b { padding: 0 8px; font-size: 14px; color: var(--ink-2); font-weight: 600; }
+.today a { padding: 8px 12px; border-radius: 4px; background: #222c37; color: var(--ink); text-decoration: none; font-weight: 700; font-size: 15px; transition: background-color .2s, color .2s; }
+.today a:hover { background: var(--moss); color: #16100a; }
+
+/* Laufband mit Kontur */
+.strip { overflow: hidden; padding: 26px 0; border-block: 1px solid var(--line); }
+.strip__track { display: flex; width: max-content; animation: run 34s linear infinite; }
+.strip__track span { padding-right: 46px; font: 900 clamp(44px, 6vw, 84px)/1 var(--serif); text-transform: uppercase; color: transparent; -webkit-text-stroke: 1.5px var(--ink-2); white-space: nowrap; }
+.strip__track span:nth-child(even) { color: var(--moss); -webkit-text-stroke: 0; }
+@keyframes run { to { transform: translateX(-50%); } }
+
+/* Leistungen */
+.list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.list li { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 24px; align-items: baseline; padding: 26px 8px; border-bottom: 1px solid var(--line); overflow: hidden; }
+.list li::before { content: ""; position: absolute; inset: 0; background: var(--moss); transform: scaleX(0); transform-origin: left; transition: transform .45s var(--ease); z-index: 0; }
+.list li:hover::before { transform: scaleX(1); }
+.list li > * { position: relative; z-index: 1; transition: color .3s; }
+.list li:hover > * { color: #16100a; }
+.list h3 { font-size: clamp(32px, 4vw, 54px); }
+.list p { color: var(--muted); font-size: 15px; }
+.list b { font: 800 clamp(30px, 3.4vw, 46px)/1 var(--serif); }
+.list a { position: absolute; inset: 0; z-index: 2; }
+.list a:focus-visible { outline: 2px solid var(--moss); outline-offset: -2px; }
+
+/* Großes Bild mit Zoom beim Scrollen */
+.zoom { position: relative; height: clamp(320px, 60vw, 640px); overflow: hidden; }
+.zoom img { position: absolute; left: 0; top: -10%; width: 100%; height: 120%; object-fit: cover; transform: translateY(var(--par, 0)); }
+.zoom__cap { position: absolute; left: 0; right: 0; bottom: 0; padding: 120px 0 36px; background: linear-gradient(0deg, rgba(14, 19, 25, .9), transparent); }
+.zoom__cap h2 { font-size: clamp(48px, 7vw, 110px); max-width: 12ch; }
+
+/* Ablauf */
+.trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px; list-style: none; margin: 0; padding: 0; counter-reset: s; background: var(--line); border: 1px solid var(--line); }
+.trio li { padding: 32px 28px; background: var(--mist); counter-increment: s; }
+.trio li::before { content: "0" counter(s); display: block; font: 900 64px/1 var(--serif); color: var(--moss); margin-bottom: 18px; }
+.trio h3 { font-size: 32px; }
+.trio p { margin-top: 10px; color: var(--ink-2); }
+
+/* Studio */
+.shop { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1fr); gap: 56px; align-items: center; }
+.shop figure { margin: 0; aspect-ratio: 3 / 4; overflow: hidden; border-radius: var(--r); }
+.shop figure img { width: 100%; height: 112%; object-fit: cover; transform: translateY(var(--par, 0)); }
+.shop h2 { font-size: clamp(48px, 6vw, 90px); }
+.shop .hours { margin-top: 18px; }
+
+.bcta { padding: 110px 0; text-align: center; background: var(--moss); color: #16100a; }
+.bcta h2 { font-size: clamp(56px, 9vw, 150px); color: #16100a; }
+.bcta p { margin-top: 14px; font-size: 18px; }
+.bcta .btn { margin-top: 28px; background: #16100a; border-color: #16100a; color: var(--ink); }
+.bcta .btn:hover { background: #2a211a; color: var(--ink); }
+
+/* Buchung im Barber-Look */
+.opt[aria-pressed="true"] { background: #2b2419; }
+.day { color: var(--ink); }
+.day.is-free { background: #26323e; }
+.day.is-free:hover { background: #31404e; }
+.day[disabled] { color: #4d5864; }
+.day[aria-pressed="true"] { color: #16100a; }
+.day[aria-pressed="true"]::after { background: #16100a; }
+.slot[aria-pressed="true"] { color: #16100a; }
+.slot[disabled] { color: #4d5864; }
+.cal__key span::before { background: #26323e; }
+.done__ic { color: #16100a; }
+.done .btn { color: #16100a; }
+.prog li.is-on { background: var(--moss); }
+.check input { accent-color: var(--moss); }
+
+@media (max-width: 900px) {
+  .bhero { min-height: 92vh; }
+  .bhero__bg img { object-position: 78% 100%; }
+  .bhero__bg::after { background: linear-gradient(0deg, rgba(14, 19, 25, .97) 30%, rgba(14, 19, 25, .55) 70%, rgba(14, 19, 25, .25) 100%); }
+  .bhero__in { padding: 280px 0 48px; }
+  .list li { grid-template-columns: minmax(0, 1fr) auto; }
+  .list p { grid-column: 1; grid-row: 2; }
+  .list b { grid-column: 2; grid-row: 1 / span 2; }
+  .trio, .shop { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 560px) {
+  .bhero h1 { font-size: 82px; }
+  .today a { padding: 7px 10px; font-size: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .strip__track { animation: none; }
+  .js .bhero h1 .w > span, .js .bhero__lead, .js .bhero__act, .js .today { transform: none !important; opacity: 1 !important; }
+  .zoom img { transform: none; top: 0; height: 100%; }
+}
+.day.is-free[aria-pressed="true"] { background: var(--moss); color: #16100a; }

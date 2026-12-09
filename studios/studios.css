@@ -372,3 +372,6 @@
 .muster small { display: block; font-size: 13px; font-weight: 400; color: var(--muted); }
 @media (prefers-reduced-motion: reduce) { .muster img { transition: none; } }
 @media (max-width: 560px) { .muster span { display: none; } }
+
+.muster-duo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; margin-top: 40px; }
+@media (max-width: 760px) { .muster-duo { grid-template-columns: minmax(0, 1fr); gap: 36px; } }
