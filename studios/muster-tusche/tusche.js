@@ -15,7 +15,7 @@
 
   // Hero: Tinte im Wasser
   const narrow = matchMedia('(max-width: 899px)').matches;
-  const ink = P.inkField(document.getElementById('ink'), { origin: narrow ? [0.62, 0.74] : [0.78, 0.52], paper: '#ece6dc', ink: '#0c0b0a' });
+  const ink = P.inkField(document.getElementById('ink'), { origin: narrow ? [0.6, 0.84] : [0.8, 0.5], guard: narrow ? [2, 0.5, 0.64] : [1, 0.54, 0.66], paper: '#ece6dc', ink: '#0c0b0a' });
   window.__ink = ink;
 
   // Buchstaben der Überschrift
@@ -33,13 +33,14 @@
     return;
   }
 
-  if (ink) gsap.to(ink.st, { intro: narrow ? .62 : 1, duration: 3.2, ease: 'power2.out', delay: .25 });
+  if (ink) gsap.to(ink.st, { intro: narrow ? .7 : 1, duration: 3.2, ease: 'power2.out', delay: .25 });
 
   // Hero: beim Scrollen läuft die Tinte über die ganze Seite
   gsap.timeline({ scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom bottom', scrub: true,
-    onUpdate: (s) => { if (ink) ink.st.flood = Math.min(1, s.progress * 1.35); root.classList.toggle('nav-dark', s.progress > .55); onNav(); } } })
-    .to('.hero__in', { yPercent: -18, opacity: 0, ease: 'none' }, 0)
-    .to('.hero__hint', { opacity: 0, ease: 'none', duration: .2 }, 0);
+    onUpdate: (s) => { if (ink) ink.st.flood = Math.max(0, Math.min(1, (s.progress - .22) * 1.7)); root.classList.toggle('nav-dark', s.progress > .55); onNav(); } } })
+    .to('.hero__in', { yPercent: -14, opacity: 0, ease: 'none', duration: .24 }, 0)
+    .to('.hero__hint', { opacity: 0, ease: 'none', duration: .1 }, 0)
+    .to({}, { duration: .76 }, .24);
 
   // Arbeiten: waagrecht durch die Bilder
   const mm = gsap.matchMedia();

@@ -9,7 +9,7 @@ html.lenis, html.lenis body { height: auto; }
 .cur { position: fixed; left: 0; top: 0; z-index: 200; pointer-events: none; mix-blend-mode: difference; opacity: 0; transition: opacity .3s; }
 .cur.is-on { opacity: 1; }
 .cur span { position: absolute; left: -7px; top: -7px; display: grid; place-items: center; width: 14px; height: 14px; border-radius: 50%; background: #fff; color: #000; font: 600 13px/1 var(--f-body, sans-serif); white-space: nowrap; transition: width .45s cubic-bezier(.22, .8, .24, 1), height .45s cubic-bezier(.22, .8, .24, 1), left .45s cubic-bezier(.22, .8, .24, 1), top .45s cubic-bezier(.22, .8, .24, 1); }
-.cur.is-big span { width: 54px; height: 54px; left: -27px; top: -27px; }
+.cur.is-big span { width: 54px; height: 54px; left: -27px; top: -27px; background: transparent; box-shadow: inset 0 0 0 1.5px #fff; }
 .cur.is-text span { width: 96px; height: 96px; left: -48px; top: -48px; }
 
 /* Seitenwechsel */

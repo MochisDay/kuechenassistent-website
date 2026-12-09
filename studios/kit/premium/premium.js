@@ -34,7 +34,7 @@
   const FRAG = `
 precision highp float;
 uniform vec2 uRes; uniform float uTime; uniform vec2 uMouse; uniform float uMouseAmt; uniform float uFlood; uniform float uIntro;
-uniform vec3 uPaper; uniform vec3 uInk; uniform vec2 uOrigin;
+uniform vec3 uPaper; uniform vec3 uInk; uniform vec2 uOrigin; uniform vec3 uGuard;
 float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 float noise(vec2 p){ vec2 i = floor(p), f = fract(p); vec2 u = f*f*(3.0-2.0*f);
   return mix(mix(hash(i), hash(i+vec2(1.0,0.0)), u.x), mix(hash(i+vec2(0.0,1.0)), hash(i+vec2(1.0,1.0)), u.x), u.y); }
@@ -52,7 +52,9 @@ void main(){
   vec2 m = (uMouse - 0.5 * uRes) / uRes.y;
   float md = length(p - m);
   float mouse = smoothstep(0.30, 0.0, md + (f - 0.5) * 0.45) * uMouseAmt;
-  float dens = bloom + mouse * 0.8 + uFlood * 1.9 * (f + 0.25);
+  vec2 uv = gl_FragCoord.xy / uRes;
+  float guard = uGuard.x < 0.5 ? 1.0 : (uGuard.x < 1.5 ? smoothstep(uGuard.y, uGuard.z, uv.x + (f - 0.5) * 0.08) : smoothstep(uGuard.y, uGuard.z, uv.y + (f - 0.5) * 0.08));
+  float dens = (bloom + mouse * 0.8) * guard + uFlood * 1.9 * (f + 0.25);
   dens = clamp(dens, 0.0, 1.0);
   float ink = smoothstep(0.38, 0.72, dens + (r.x - 0.5) * 0.12);
   float wash = smoothstep(0.04, 0.55, dens) * 0.22;
@@ -76,10 +78,11 @@ void main(){
     const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
     const loc = gl.getAttribLocation(pr, 'a'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-    const U = {}; ['uRes', 'uTime', 'uMouse', 'uMouseAmt', 'uFlood', 'uIntro', 'uPaper', 'uInk', 'uOrigin'].forEach((n) => U[n] = gl.getUniformLocation(pr, n));
+    const U = {}; ['uRes', 'uTime', 'uMouse', 'uMouseAmt', 'uFlood', 'uIntro', 'uPaper', 'uInk', 'uOrigin', 'uGuard'].forEach((n) => U[n] = gl.getUniformLocation(pr, n));
     gl.uniform3fv(U.uPaper, hex(o.paper || '#ece6dc'));
     gl.uniform3fv(U.uInk, hex(o.ink || '#0c0b0a'));
     gl.uniform2fv(U.uOrigin, o.origin || [0.68, 0.5]);
+    gl.uniform3fv(U.uGuard, o.guard || [0, 0, 0]);
     const st = { flood: 0, intro: still ? 1 : 0, mx: -9999, my: -9999, tx: -9999, ty: -9999, amt: 0, tamt: 0, t0: performance.now(), on: true, time: null };
     const q = Math.min(devicePixelRatio || 1, 1.5) * (o.quality || (touch ? 0.5 : 0.7));
     const size = () => { const r = canvas.getBoundingClientRect(); canvas.width = Math.max(2, Math.round(r.width * q)); canvas.height = Math.max(2, Math.round(r.height * q)); gl.viewport(0, 0, canvas.width, canvas.height); st.rect = r; };
@@ -211,7 +214,7 @@ void main(){
     el.setAttribute('aria-label', el.textContent.trim());
     el.innerHTML = words.map((w) => `<span class="fw" aria-hidden="true">${w}</span>`).join(' ');
     if (still || !window.gsap || !window.ScrollTrigger) { el.classList.add('is-filled'); return; }
-    gsap.fromTo(el.querySelectorAll('.fw'), { opacity: .16 }, { opacity: 1, stagger: .1, ease: 'none', scrollTrigger: { trigger: el, start: 'top 80%', end: 'bottom 40%', scrub: true } });
+    gsap.fromTo(el.querySelectorAll('.fw'), { opacity: .45 }, { opacity: 1, stagger: .1, ease: 'none', scrollTrigger: { trigger: el, start: 'top 80%', end: 'bottom 40%', scrub: true } });
   }
 
   window.Premium = { still, touch, smooth, inkField, inkReveal, cursor, inkLinks, fillText };
