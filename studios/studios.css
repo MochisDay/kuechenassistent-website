@@ -39,11 +39,11 @@
 .pkgs__note { margin-top: 22px; max-width: 80ch; }
 /* Hero: Hinweis auf besondere Seiten */
 .shero__vis { position: relative; }
-.h3d { position: absolute; right: -2%; bottom: 2%; z-index: 2; display: flex; align-items: center; gap: 12px; padding: 8px 18px 8px 8px; border: 1px solid var(--brass); border-radius: var(--r-pill); background: var(--c28); color: var(--ink); text-decoration: none; box-shadow: 0 30px 60px -24px var(--c36); backdrop-filter: blur(10px); transition: border-color .3s var(--ease), transform .3s var(--ease); }
+.h3d { position: absolute; right: -2%; bottom: 2%; z-index: 2; display: flex; align-items: center; gap: 12px; padding: 8px 18px 8px 8px; border: 1px solid var(--brass); border-radius: var(--r-pill); background: var(--c28); color: var(--ink); text-decoration: none; box-shadow: 0 30px 60px -24px var(--c36); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); transition: border-color .3s var(--ease), transform .3s var(--ease); }
 .h3d:hover { border-color: var(--brass-2); transform: translateY(-3px); }
 .h3d:focus-visible { outline: 2px solid var(--brass-2); outline-offset: 3px; }
 .h3d__obj { flex: none; width: 64px; height: 64px; border-radius: 50%; background: radial-gradient(closest-side, var(--c26), transparent); }
-.h3d__obj img { display: block; width: 100%; height: 100%; }
+.h3d__obj > * { display: block; width: 100%; height: 100%; }
 .h3d__txt { display: grid; gap: 2px; line-height: 1.25; }
 .h3d__txt b { font-size: 16px; font-weight: 600; color: var(--brass-2); }
 .h3d__txt span { font-size: 14px; color: var(--ink-2); }
@@ -221,6 +221,7 @@
 .free li::before { content: ""; position: absolute; left: 0; top: 2px; width: 20px; height: 20px; border-radius: 50%; background: var(--sage-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239fcfa6' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/12px no-repeat; }
 .free b { color: var(--brass-2); font-weight: 600; }
 .shero .actions { margin-top: 24px; }
+.shero__note { display: none; }
 .sm-short { display: none; }
 @media (max-width: 560px) { .sm-long { display: none; } .sm-short { display: inline; } }
 .sec__head .mkt { margin-top: 12px; font-size: 16px; color: var(--ink-2); }
@@ -297,7 +298,17 @@
   .free li::before { width: 18px; height: 18px; }
   .shero .actions { order: 6; margin-top: 18px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
   .shero .actions .btn { width: 100%; }
-  .shero__xmas { order: 7; margin-top: 14px; }
+  .shero__xmas { order: 8; margin-top: 18px; }
+  /* Handy: Hero aufgeräumt, ein Button, Vorteile als eine Zeile */
+  .shero__vis { order: 3; margin: 22px 0 26px; }
+  .shero__vis .stack { margin: 0; }
+  .free, .shero .actions .btn--ghost { display: none; }
+  .shero__note { display: block; order: 7; margin-top: 10px; font-size: 14px; color: var(--muted); text-align: center; }
+  .h3d { left: 10px; right: auto; bottom: -18px; transform: none; gap: 8px; padding: 4px 14px 4px 4px; }
+  .h3d:hover { transform: none; }
+  .h3d__obj { width: 40px; height: 40px; }
+  .h3d__txt b { font-size: 14px; }
+  .h3d__txt span { display: none; }
   .shero__xmas a { font-size: 14px; border-radius: var(--r-m); }
 
   /* Beispiel */

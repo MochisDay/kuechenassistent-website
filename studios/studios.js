@@ -114,40 +114,60 @@
   });
 })();
 
-/* 3D-Logo als Bildfolge: im Hero dreht es sich langsam, im Bereich „besonders“ beim Scrollen */
+/* 3D-Logo als Bildfolge auf Canvas (wie bei Ivo): Bilder vorab dekodiert, Winkel gleitet weich nach.
+   Hero-Karte dreht sich langsam von selbst, im Bereich „besonders“ dreht es sich beim Scrollen. */
 (() => {
   const seqs = document.querySelectorAll('img[data-seq]');
   if (!seqs.length || matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
-  const pad = (i) => String(i).padStart(2, '0');
-  const START = 6;
+  const small = matchMedia('(max-width: 760px)').matches;
   seqs.forEach((img) => {
-    const base = img.dataset.seq, n = +img.dataset.n || 48;
-    let frames = null, shown = START, visible = false;
-    const load = () => {
-      if (frames) return;
-      frames = Array.from({ length: n }, (_, i) => { const im = new Image(); im.decoding = 'async'; im.src = base + pad(i) + '.webp'; return im; });
+    const base = img.dataset.seq, N = +img.dataset.n, digits = +(img.dataset.d || 2);
+    const step = !('auto' in img.dataset) && small ? 2 : 1;      // Handy: jedes 2. Bild reicht
+    const n = Math.ceil(N / step), start = Math.round((+img.dataset.start || 0) / step);
+    const frames = new Array(n);
+    const cv = document.createElement('canvas');
+    cv.className = img.className; cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', img.alt || '');
+    const ctx = cv.getContext('2d');
+    let loading = false, visible = false, shown = -1;
+    const url = (k) => base + String(k * step).padStart(digits, '0') + '.webp';
+    const get = (k) => new Promise((res) => {
+      const im = new Image(); im.decoding = 'async';
+      im.onload = () => (im.decode ? im.decode() : Promise.resolve()).catch(() => {}).then(() => { frames[k] = im; res(); });
+      im.onerror = res; im.src = url(k);
+    });
+    const load = async () => {
+      if (loading) return; loading = true;
+      await get(start);
+      img.replaceWith(cv); io.unobserve(img); io.observe(cv); visible = true; size(); draw(start, true);
+      const order = []; for (let k = 0; k < n; k += 4) order.push(k); for (let k = 0; k < n; k++) if (k % 4) order.push(k);
+      for (let i = 0; i < order.length; i += 6) await Promise.all(order.slice(i, i + 6).filter((k) => !frames[k]).map(get));
     };
-    const show = (i) => {
-      i = ((i % n) + n) % n;
-      if (i === shown || !frames || !frames[i].complete) return;
-      img.src = frames[i].src; shown = i;
+    const size = () => { const w = Math.round(cv.getBoundingClientRect().width * Math.min(2, devicePixelRatio || 1)) || 480; if (cv.width !== w) { cv.width = cv.height = w; shown = -1; } };
+    const nearest = (k) => { for (let d = 0; d < n; d++) { const a = frames[(k + d) % n], b = frames[(k - d + n) % n]; if (a) return a; if (b) return b; } return null; };
+    const draw = (k, force) => {
+      k = ((k % n) + n) % n; if (k === shown && !force) return;
+      const im = frames[k] || nearest(k); if (!im) return;
+      ctx.clearRect(0, 0, cv.width, cv.height); ctx.drawImage(im, 0, 0, cv.width, cv.height); shown = k;
     };
-    new IntersectionObserver((es) => es.forEach((e) => { visible = e.isIntersecting; if (visible) load(); }), { rootMargin: '300px 0px' }).observe(img);
-    if ('auto' in img.dataset) {
-      const t0 = performance.now();
-      const tick = (t) => { if (visible && !document.hidden) show(START + Math.floor((t - t0) / 1000 * 10)); requestAnimationFrame(tick); };
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (!e.target.isConnected) return; visible = e.isIntersecting; if (visible) load(); }), { rootMargin: '400px 0px' });
+    io.observe(img);
+    addEventListener('resize', () => { if (cv.isConnected) { size(); draw(shown < 0 ? start : shown, true); } }, { passive: true });
+    const sec = img.closest('section');
+    const auto = 'auto' in img.dataset;
+    let angle = null;
+    const tick = (t) => {
       requestAnimationFrame(tick);
-    }
-    if ('scroll' in img.dataset) {
-      const sec = img.closest('section') || img;
-      let raf = 0;
-      const upd = () => {
-        raf = 0; if (!visible) return;
+      if (!visible || !cv.isConnected || document.hidden) return;
+      let target;
+      if (auto) target = start / n * 360 + t / 1000 * 30;            // 30 Grad pro Sekunde
+      else {
         const r = sec.getBoundingClientRect(), vh = innerHeight;
         const p = Math.min(1, Math.max(0, (vh - r.top) / (vh + r.height)));
-        show(START + Math.round(p * n * 1.25));
-      };
-      addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(upd); }, { passive: true });
-    }
+        target = start / n * 360 + p * 450;                            // 1,25 Umdrehungen durch den Bereich
+      }
+      if (angle === null || auto) angle = target; else { angle += (target - angle) * 0.12; if (Math.abs(target - angle) < 0.05) angle = target; }
+      draw(Math.round(angle / 360 * n));
+    };
+    requestAnimationFrame(tick);
   });
 })();
