@@ -37,12 +37,41 @@
 .pkg .ticks { flex: 1; }
 .pkg .btn { align-self: stretch; }
 .pkgs__note { margin-top: 22px; max-width: 80ch; }
-.pkg--special { margin-top: 20px; display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); align-items: center; gap: clamp(20px, 4vw, 48px); border-color: var(--brass); border-style: dashed; }
-.pkg--special p { margin: 10px 0 0; max-width: 58ch; }
-.pkg--special__side { display: grid; gap: 14px; }
-.pkg--special .pkg__price { margin: 0; }
-.pkg--special .pkg__price .num { font-size: clamp(30px, 3vw, 40px); }
-@media (max-width: 760px) { .pkg--special { grid-template-columns: minmax(0, 1fr); } }
+/* Hero: Hinweis auf besondere Seiten */
+.shero__vis { position: relative; }
+.h3d { position: absolute; right: -2%; bottom: 2%; z-index: 2; display: flex; align-items: center; gap: 12px; padding: 8px 18px 8px 8px; border: 1px solid var(--brass); border-radius: var(--r-pill); background: var(--c28); color: var(--ink); text-decoration: none; box-shadow: 0 30px 60px -24px var(--c36); backdrop-filter: blur(10px); transition: border-color .3s var(--ease), transform .3s var(--ease); }
+.h3d:hover { border-color: var(--brass-2); transform: translateY(-3px); }
+.h3d:focus-visible { outline: 2px solid var(--brass-2); outline-offset: 3px; }
+.h3d__obj { flex: none; width: 64px; height: 64px; border-radius: 50%; background: radial-gradient(closest-side, var(--c26), transparent); }
+.h3d__obj img { display: block; width: 100%; height: 100%; }
+.h3d__txt { display: grid; gap: 2px; line-height: 1.25; }
+.h3d__txt b { font-size: 16px; font-weight: 600; color: var(--brass-2); }
+.h3d__txt span { font-size: 14px; color: var(--ink-2); }
+
+/* Besondere Seiten */
+.x3d { position: relative; overflow: clip; border-block: 1px solid var(--line); background: radial-gradient(60% 70% at 22% 50%, var(--c26), transparent 70%), var(--bg); }
+.x3d__in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(32px, 6vw, 96px); align-items: center; }
+.x3d__stage { position: relative; display: grid; justify-items: center; }
+.x3d__stage::after { content: ""; position: absolute; left: 22%; right: 22%; bottom: 13%; height: 7%; border-radius: 50%; background: radial-gradient(closest-side, var(--c13), transparent); filter: blur(6px); z-index: 0; }
+.x3d__obj { position: relative; z-index: 1; display: block; width: min(100%, 520px); height: auto; aspect-ratio: 1; }
+.x3d__hint { margin-top: 6px; font-size: 14px; color: var(--muted); }
+.x3d__text h2 { font-size: clamp(34px, 4.4vw, 64px); letter-spacing: -0.04em; line-height: 1; max-width: 13ch; overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
+.x3d__lead { margin-top: 22px; font-size: clamp(17px, 1.4vw, 20px); color: var(--ink-2); max-width: 46ch; }
+.feat.x3d__list { margin-top: 28px; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.x3d__price { margin-top: 32px; padding-top: 28px; border-top: 1px solid var(--line-2); }
+.x3d__price .pkg__price { margin: 0; display: grid; gap: 6px; }
+.x3d__price .pkg__price .num { font-size: clamp(28px, 2.8vw, 38px); color: var(--brass-2); }
+.x3d__price .pkg__price small { font-size: 15px; color: var(--muted); }
+.x3d__price .actions { margin-top: 22px; }
+.pkgs__x3d { margin-top: 20px; padding: 16px 22px; border: 1px dashed var(--brass); border-radius: var(--r-m); color: var(--ink-2); }
+.pkgs__x3d a { color: var(--brass-2); font-weight: 600; }
+@media (max-width: 980px) {
+  .x3d__in { grid-template-columns: minmax(0, 1fr); }
+  .x3d__obj { width: min(78%, 400px); }
+  .h3d { right: 50%; bottom: -26px; transform: translateX(50%); white-space: nowrap; }
+  .h3d:hover { transform: translateX(50%) translateY(-3px); }
+  .shero__vis { margin-bottom: 44px; }
+}
 
 .cta__mail { margin-top: 18px; font-size: 16px; color: var(--muted); }
 .cta__mail a { color: var(--brass-2); }
@@ -407,3 +436,4 @@
 .more:hover .more__fan img:nth-child(4) { --tx: 44%; --ty: -10%; --rot: 12deg; }
 @media (max-width: 760px) { .more { grid-template-columns: minmax(0, 1fr); } .more__fan { order: -1; height: 190px; } }
 @media (prefers-reduced-motion: reduce) { .more__fan img { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .h3d { transition: none; } .x3d__hint { display: none; } }

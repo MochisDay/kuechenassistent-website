@@ -113,3 +113,41 @@
     } finally { btn.removeAttribute('aria-busy'); btn.disabled = false; }
   });
 })();
+
+/* 3D-Logo als Bildfolge: im Hero dreht es sich langsam, im Bereich „besonders“ beim Scrollen */
+(() => {
+  const seqs = document.querySelectorAll('img[data-seq]');
+  if (!seqs.length || matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  const pad = (i) => String(i).padStart(2, '0');
+  const START = 6;
+  seqs.forEach((img) => {
+    const base = img.dataset.seq, n = +img.dataset.n || 48;
+    let frames = null, shown = START, visible = false;
+    const load = () => {
+      if (frames) return;
+      frames = Array.from({ length: n }, (_, i) => { const im = new Image(); im.decoding = 'async'; im.src = base + pad(i) + '.webp'; return im; });
+    };
+    const show = (i) => {
+      i = ((i % n) + n) % n;
+      if (i === shown || !frames || !frames[i].complete) return;
+      img.src = frames[i].src; shown = i;
+    };
+    new IntersectionObserver((es) => es.forEach((e) => { visible = e.isIntersecting; if (visible) load(); }), { rootMargin: '300px 0px' }).observe(img);
+    if ('auto' in img.dataset) {
+      const t0 = performance.now();
+      const tick = (t) => { if (visible && !document.hidden) show(START + Math.floor((t - t0) / 1000 * 10)); requestAnimationFrame(tick); };
+      requestAnimationFrame(tick);
+    }
+    if ('scroll' in img.dataset) {
+      const sec = img.closest('section') || img;
+      let raf = 0;
+      const upd = () => {
+        raf = 0; if (!visible) return;
+        const r = sec.getBoundingClientRect(), vh = innerHeight;
+        const p = Math.min(1, Math.max(0, (vh - r.top) / (vh + r.height)));
+        show(START + Math.round(p * n * 1.25));
+      };
+      addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(upd); }, { passive: true });
+    }
+  });
+})();

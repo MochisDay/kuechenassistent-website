@@ -20,7 +20,7 @@
 <link rel="preload" href="../assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/tokens.css?v=29">
 <link rel="stylesheet" href="../assets/css/site.css?v=29">
-<link rel="stylesheet" href="studios.css?v=35">
+<link rel="stylesheet" href="studios.css?v=36">
 </head>
 <body>
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -64,9 +64,15 @@
       </div>
       <p class="shero__xmas xmas-only"><a href="#preise"><b>Weihnachtsangebot:</b> Buchungsseite einmalig 490 €, nur für die ersten 3 Studios bis 24.12.</a></p>
     </div>
-    <div class="stack" aria-hidden="true">
-      <img class="stack__a" src="img/feffy-website.jpg" alt="" width="1830" height="1440" fetchpriority="high">
-      <img class="stack__b" src="img/feffy-kalender.jpg" alt="" width="732" height="636">
+    <div class="shero__vis">
+      <div class="stack" aria-hidden="true">
+        <img class="stack__a" src="img/feffy-website.jpg" alt="" width="1830" height="1440" fetchpriority="high">
+        <img class="stack__b" src="img/feffy-kalender.jpg" alt="" width="732" height="636">
+      </div>
+      <a class="h3d" href="#besonders">
+        <span class="h3d__obj"><img src="img/logo3d/s06.webp" alt="" width="168" height="168" data-seq="img/logo3d/s" data-n="48" data-auto></span>
+        <span class="h3d__txt"><b>Auch in 3D</b><span>Seiten, die es nur einmal gibt</span></span>
+      </a>
     </div>
   </div>
 </section>
@@ -145,6 +151,32 @@
         <img src="img/muster-millimeter.jpg" alt="" width="1800" height="1025" loading="lazy">
       </span>
     </a>
+  </div>
+</section>
+
+<!-- BESONDERS: 3D und Animation, nach Aufwand -->
+<section class="sec x3d" id="besonders" aria-labelledby="x3d-h">
+  <div class="wrap x3d__in">
+    <div class="x3d__stage">
+      <img class="x3d__obj" src="img/logo3d/f06.webp" alt="Mein Logo als 3D-Objekt aus Messing" width="560" height="560" loading="lazy" data-seq="img/logo3d/f" data-n="48" data-scroll>
+      <p class="x3d__hint">Scrollen Sie, das Logo dreht sich mit.</p>
+    </div>
+    <div class="x3d__text">
+      <h2 id="x3d-h">Eine Seite, die es nur einmal gibt.</h2>
+      <p class="x3d__lead">Für Studios, die auffallen wollen, entwerfe ich die Seite von Grund auf neu. Mit Ihrem Logo oder Ihrer Arbeit in 3D und Bewegung, die zu Ihrem Stil passt.</p>
+      <ul class="feat x3d__list">
+        <li>3D-Objekt aus Ihrem Logo, gebaut in Blender</li>
+        <li>Animationen beim Scrollen</li>
+        <li>Ladebildschirm und Übergänge in Ihrem Stil</li>
+      </ul>
+      <div class="x3d__price">
+        <p class="pkg__price"><span class="num">Preis nach Aufwand</span><small>Angebot nach kurzem Gespräch. Die Vorschau Ihrer Startseite bleibt kostenlos.</small></p>
+        <div class="actions">
+          <a class="btn" href="#anfrage" data-pick="Website und Buchungsseite" data-note="Besonderes Projekt: Website mit 3D oder Animation">Besonderes Projekt anfragen</a>
+          <a class="btn btn--ghost" href="beispiele/">Beispiele mit Animation</a>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -315,17 +347,7 @@
         <a class="btn btn--wide" href="#anfrage" data-pick="Website und Buchungsseite">Beides anfragen</a>
       </article>
     </div>
-    <!-- Besondere Seiten: eigens entworfen (3D, Animation), Preis nach Aufwand -->
-    <article class="pkg pkg--special rv">
-      <div>
-        <h3>Eine Seite, die es nur einmal gibt</h3>
-        <p>Ein Logo in 3D, das sich beim Scrollen dreht, eigene Animationen, ein Ladebildschirm in Ihrem Stil. Solche Seiten entwerfe ich jedes Mal neu, deshalb gibt es dafür keinen Festpreis, sondern ein Angebot nach Aufwand. Die Vorschau Ihrer Startseite ist auch hier kostenlos.</p>
-      </div>
-      <div class="pkg--special__side">
-        <p class="pkg__price"><span class="num">nach Aufwand</span><small>Angebot nach kurzem Gespräch</small></p>
-        <a class="btn btn--ghost btn--wide" href="#anfrage" data-pick="Website und Buchungsseite" data-note="Besonderes Projekt: Website mit 3D oder Animation">Besonderes Projekt anfragen</a>
-      </div>
-    </article>
+    <p class="pkgs__x3d">Eine besondere Seite mit 3D oder Animation? Dafür gibt es ein Angebot nach Aufwand. <a href="#besonders">Mehr dazu</a></p>
     <p class="fine pkgs__note"><b>Monatlich:</b> Einrichtung bei Auftrag, Monatsbeitrag ab Livegang. Mindestlaufzeit 3 Monate, danach monatlich kündbar. Inhalte und Daten bekommen Sie bei Kündigung immer mit, die Seite selbst können Sie jederzeit übernehmen (400 € bzw. 600 €). Enthalten sind Hosting, Updates, Backups und kleine Änderungen bis 30 Minuten im Monat. <b>Einmalig:</b> 50 % bei Auftrag, der Rest bei Übergabe. Die Seite läuft auf Ihrem eigenen kostenlosen Konto, spätere Änderungen nach Absprache mit Preis vorab. Ihre Domain und die Stripe-Gebühren bei Kartenzahlung zahlen Sie direkt beim Anbieter. Alle Preise inklusive 19 % MwSt., Rechnung mit ausgewiesener Umsatzsteuer.</p>
   </div>
 </section>
@@ -454,6 +476,6 @@
   </div>
 </footer>
 
-<script src="studios.js?v=9" defer></script>
+<script src="studios.js?v=10" defer></script>
 </body>
 </html>
