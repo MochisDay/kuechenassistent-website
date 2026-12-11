@@ -87,7 +87,7 @@
     if (r) { r.checked = true; const f = $('#studio-form'); if (f && f.schritte) f.schritte.go(1, false); }
     const msg = $('#studio-form textarea[name="ergebnis"]');
     if (msg && a.dataset.note) { if (!msg.value.includes(a.dataset.note)) msg.value = a.dataset.note + (msg.value ? '\n' + msg.value : ''); }
-    else if (msg && pk && !msg.value) msg.value = pk.dataset.mode === 'once' ? 'Zahlweise: einmalig' : 'Zahlweise: monatlich';
+    else if (msg && pk && !msg.value && a.dataset.pick !== 'Besondere Seite') msg.value = pk.dataset.mode === 'once' ? 'Zahlweise: einmalig' : 'Zahlweise: monatlich';
   }));
 
   const GFORM = 'https://docs.google.com/forms/d/e/1FAIpQLSfJbhGEd8XYLhfJD8KE7yh_JxsbWrfYzb1-xi28c9PlAv90Aw/formResponse';
@@ -101,6 +101,8 @@
     $$('input[required]', form).forEach((i) => { const ok = i.type === 'checkbox' ? i.checked : i.checkValidity() && i.value.trim(); i.setAttribute('aria-invalid', ok ? 'false' : 'true'); if (!ok && !bad) bad = i; });
     if (bad) { if (form.schritte) form.schritte.go(form.schritte.stepOf(bad), false); msg.className = 'formmsg is-err'; msg.textContent = 'Bitte füllen Sie die markierten Felder aus.'; bad.focus(); return; }
     const data = Object.fromEntries(new FormData(form));
+    // Besondere Seite: im Google-Formular als „Website und Buchungsseite“ mit Vermerk in der Nachricht
+    if (data.interesse === 'Besondere Seite') { data.interesse = 'Website und Buchungsseite'; data.ergebnis = 'Besonderes Projekt: Website mit 3D oder Animation' + (data.ergebnis ? '\n' + data.ergebnis : ''); }
     const body = new URLSearchParams();
     Object.entries(FIELDS).forEach(([k, id]) => { if (data[k]) body.append(id, String(data[k]).slice(0, 2000)); });
     const btn = $('button[type="submit"]', form);
