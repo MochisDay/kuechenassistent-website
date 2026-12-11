@@ -128,7 +128,7 @@
     const cv = document.createElement('canvas');
     cv.className = img.className; cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', img.alt || '');
     const ctx = cv.getContext('2d');
-    let loading = false, visible = false, shown = -1;
+    let loading = false, visible = false, shown = -1, ready = false;
     const url = (k) => base + String(k * step).padStart(digits, '0') + '.webp';
     const get = (k) => new Promise((res) => {
       const im = new Image(); im.decoding = 'async';
@@ -141,6 +141,7 @@
       img.replaceWith(cv); io.unobserve(img); io.observe(cv); visible = true; size(); draw(start, true);
       const order = []; for (let k = 0; k < n; k += 4) order.push(k); for (let k = 0; k < n; k++) if (k % 4) order.push(k);
       for (let i = 0; i < order.length; i += 6) await Promise.all(order.slice(i, i + 6).filter((k) => !frames[k]).map(get));
+      ready = true; t0 = performance.now();
     };
     const size = () => { const w = Math.round(cv.getBoundingClientRect().width * Math.min(2, devicePixelRatio || 1)) || 480; if (cv.width !== w) { cv.width = cv.height = w; shown = -1; } };
     const nearest = (k) => { for (let d = 0; d < n; d++) { const a = frames[(k + d) % n], b = frames[(k - d + n) % n]; if (a) return a; if (b) return b; } return null; };
@@ -154,12 +155,12 @@
     addEventListener('resize', () => { if (cv.isConnected) { size(); draw(shown < 0 ? start : shown, true); } }, { passive: true });
     const sec = img.closest('section');
     const auto = 'auto' in img.dataset;
-    let angle = null;
+    let angle = null, t0 = 0;
     const tick = (t) => {
       requestAnimationFrame(tick);
       if (!visible || !cv.isConnected || document.hidden) return;
       let target;
-      if (auto) target = start / n * 360 + t / 1000 * 30;            // 30 Grad pro Sekunde
+      if (auto) { if (!ready) return; target = start / n * 360 + (t - t0) / 1000 * 45; }   // erst drehen, wenn alle Bilder da sind; 45 Grad pro Sekunde
       else {
         const r = sec.getBoundingClientRect(), vh = innerHeight;
         const p = Math.min(1, Math.max(0, (vh - r.top) / (vh + r.height)));
