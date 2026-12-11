@@ -37,6 +37,12 @@
 .pkg .ticks { flex: 1; }
 .pkg .btn { align-self: stretch; }
 .pkgs__note { margin-top: 22px; max-width: 80ch; }
+.pkg--special { margin-top: 20px; display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); align-items: center; gap: clamp(20px, 4vw, 48px); border-color: var(--brass); border-style: dashed; }
+.pkg--special p { margin: 10px 0 0; max-width: 58ch; }
+.pkg--special__side { display: grid; gap: 14px; }
+.pkg--special .pkg__price { margin: 0; }
+.pkg--special .pkg__price .num { font-size: clamp(30px, 3vw, 40px); }
+@media (max-width: 760px) { .pkg--special { grid-template-columns: minmax(0, 1fr); } }
 
 .cta__mail { margin-top: 18px; font-size: 16px; color: var(--muted); }
 .cta__mail a { color: var(--brass-2); }

@@ -86,7 +86,8 @@
     const r = $(`#studio-form input[name="interesse"][value="${a.dataset.pick}"]`);
     if (r) r.checked = true;
     const msg = $('#studio-form textarea[name="ergebnis"]');
-    if (msg && pk && !msg.value) msg.value = pk.dataset.mode === 'once' ? 'Zahlweise: einmalig' : 'Zahlweise: monatlich';
+    if (msg && a.dataset.note) { if (!msg.value.includes(a.dataset.note)) msg.value = a.dataset.note + (msg.value ? '\n' + msg.value : ''); }
+    else if (msg && pk && !msg.value) msg.value = pk.dataset.mode === 'once' ? 'Zahlweise: einmalig' : 'Zahlweise: monatlich';
   }));
 
   const GFORM = 'https://docs.google.com/forms/d/e/1FAIpQLSfJbhGEd8XYLhfJD8KE7yh_JxsbWrfYzb1-xi28c9PlAv90Aw/formResponse';
