@@ -19,7 +19,7 @@
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/tokens.css?v=29">
-<link rel="stylesheet" href="../assets/css/site.css?v=29">
+<link rel="stylesheet" href="../assets/css/site.css?v=31">
 <link rel="stylesheet" href="studios.css?v=38">
 </head>
 <body>
@@ -439,23 +439,33 @@
   <div class="wrap cta__in">
     <div class="cta__text">
       <h2 id="anfrage-h">Ihre Vorschau, kostenlos.</h2>
-      <p>Schreiben Sie mir kurz, was Sie brauchen. Ich melde mich innerhalb von 24 Stunden per E-Mail.</p>
+      <p>Fünf kurze Fragen, keine Minute. Ich melde mich innerhalb von 24 Stunden per E-Mail.</p>
       <p class="cta__mail">Lieber direkt? <a href="mailto:gianluca@kuechenassistent.de?subject=Anfrage%20Buchungsseite">gianluca@kuechenassistent.de</a></p>
     </div>
-    <form class="demoform sform" id="studio-form" novalidate>
-      <label class="field"><span>Ihr Name</span><input name="name" autocomplete="name" required></label>
-      <label class="field"><span>Studio</span><input name="studio" autocomplete="organization" required></label>
-      <label class="field sform__full"><span>Instagram oder Website <small>(optional)</small></span><input name="website" type="text" placeholder="@ihrstudio oder www.ihr-studio.de"></label>
-      <fieldset class="seg">
-        <legend>Was interessiert Sie?</legend>
-        <label><input type="radio" name="interesse" value="Nur Buchungsseite" checked><span>Nur Buchungsseite</span></label>
-        <label><input type="radio" name="interesse" value="Nur Website"><span>Nur Website</span></label>
-        <label><input type="radio" name="interesse" value="Website und Buchungsseite"><span>Website und Buchungsseite</span></label>
-      </fieldset>
-      <label class="field"><span>E-Mail</span><input name="email" type="email" autocomplete="email" required></label>
-      <label class="field"><span>Telefon <small>(optional)</small></span><input name="telefon" type="tel" autocomplete="tel"></label>
-      <label class="field sform__full"><span>Nachricht <small>(optional)</small></span><textarea name="ergebnis" rows="4" maxlength="1500" placeholder="Zum Beispiel: Wer hat Sie empfohlen, was soll die Seite können?"></textarea></label>
-      <label class="check check--consent"><input type="checkbox" name="consent" required><span>Ich bin einverstanden, dass meine Angaben zur Bearbeitung der Anfrage verwendet werden. Mehr in der <a href="../datenschutz.html">Datenschutzerklärung</a>.</span></label>
+    <form class="demoform sform" id="studio-form" novalidate data-steps>
+      <div class="fstep" data-q="Was darf es sein?">
+        <fieldset class="seg">
+          <legend>Was interessiert Sie?</legend>
+          <label><input type="radio" name="interesse" value="Nur Buchungsseite" checked><span>Nur Buchungsseite</span></label>
+          <label><input type="radio" name="interesse" value="Nur Website"><span>Nur Website</span></label>
+          <label><input type="radio" name="interesse" value="Website und Buchungsseite"><span>Website und Buchungsseite</span></label>
+        </fieldset>
+      </div>
+      <div class="fstep" data-q="Wie heißt Ihr Studio?">
+        <label class="field"><span>Studio</span><input name="studio" autocomplete="organization" required></label>
+        <label class="field"><span>Instagram oder Website <small>(optional)</small></span><input name="website" type="text" placeholder="@ihrstudio oder www.ihr-studio.de"></label>
+      </div>
+      <div class="fstep" data-q="Und wie heißen Sie?">
+        <label class="field sform__full"><span>Ihr Name</span><input name="name" autocomplete="name" required></label>
+      </div>
+      <div class="fstep" data-q="Wohin darf ich Ihre Vorschau schicken?">
+        <label class="field"><span>E-Mail</span><input name="email" type="email" autocomplete="email" required></label>
+        <label class="field"><span>Telefon <small>(optional)</small></span><input name="telefon" type="tel" autocomplete="tel"></label>
+      </div>
+      <div class="fstep" data-q="Noch etwas, das ich wissen sollte?">
+        <label class="field sform__full"><span>Nachricht <small>(optional)</small></span><textarea name="ergebnis" rows="4" maxlength="1500" placeholder="Zum Beispiel: Was soll die Seite können?"></textarea></label>
+        <label class="check check--consent"><input type="checkbox" name="consent" required><span>Ich bin einverstanden, dass meine Angaben zur Bearbeitung der Anfrage verwendet werden. Mehr in der <a href="../datenschutz.html">Datenschutzerklärung</a>.</span></label>
+      </div>
       <button class="btn btn--wide sform__send" type="submit">Anfrage senden</button>
       <p class="formmsg" role="status" aria-live="polite"></p>
     </form>
@@ -477,6 +487,7 @@
   </div>
 </footer>
 
-<script src="studios.js?v=13" defer></script>
+<script src="../assets/js/schritte.js?v=3" defer></script>
+<script src="studios.js?v=14" defer></script>
 </body>
 </html>

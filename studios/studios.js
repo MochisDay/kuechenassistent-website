@@ -84,7 +84,7 @@
   // Paket-Knopf wählt die passende Option im Formular vor
   $$('[data-pick]').forEach((a) => a.addEventListener('click', () => {
     const r = $(`#studio-form input[name="interesse"][value="${a.dataset.pick}"]`);
-    if (r) r.checked = true;
+    if (r) { r.checked = true; const f = $('#studio-form'); if (f && f.schritte) f.schritte.go(1, false); }
     const msg = $('#studio-form textarea[name="ergebnis"]');
     if (msg && a.dataset.note) { if (!msg.value.includes(a.dataset.note)) msg.value = a.dataset.note + (msg.value ? '\n' + msg.value : ''); }
     else if (msg && pk && !msg.value) msg.value = pk.dataset.mode === 'once' ? 'Zahlweise: einmalig' : 'Zahlweise: monatlich';
@@ -99,7 +99,7 @@
     const msg = $('.formmsg', form);
     let bad = null;
     $$('input[required]', form).forEach((i) => { const ok = i.type === 'checkbox' ? i.checked : i.checkValidity() && i.value.trim(); i.setAttribute('aria-invalid', ok ? 'false' : 'true'); if (!ok && !bad) bad = i; });
-    if (bad) { msg.className = 'formmsg is-err'; msg.textContent = 'Bitte füllen Sie die markierten Felder aus.'; bad.focus(); return; }
+    if (bad) { if (form.schritte) form.schritte.go(form.schritte.stepOf(bad), false); msg.className = 'formmsg is-err'; msg.textContent = 'Bitte füllen Sie die markierten Felder aus.'; bad.focus(); return; }
     const data = Object.fromEntries(new FormData(form));
     const body = new URLSearchParams();
     Object.entries(FIELDS).forEach(([k, id]) => { if (data[k]) body.append(id, String(data[k]).slice(0, 2000)); });

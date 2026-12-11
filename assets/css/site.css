@@ -491,3 +491,27 @@ details p { padding: 0 40px 24px 0; color: var(--muted); max-width: 62ch; }
 .launcher__tip { display: none; min-height: 40px; padding: 0 16px; border: 1px solid var(--line-2); border-radius: var(--r-pill); background: var(--surface); color: var(--ink); font: 500 14px var(--font); white-space: nowrap; cursor: pointer; box-shadow: 0 12px 30px -14px var(--c13); }
 .launcher.is-tip .launcher__tip { display: inline-flex; align-items: center; animation: greetIn .5s var(--ease) both; }
 @media (max-width: 420px) { .nav .btn { padding: 0 14px; } .wordmark { gap: 8px; } }
+
+/* Formular Frage für Frage (assets/js/schritte.js). Ohne JavaScript bleibt das Formular normal. */
+.fstep { display: contents; }
+.demoform.is-steps { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+.is-steps .fstep[hidden] { display: none; }
+.is-steps .fstep.is-cur { display: grid; gap: 14px; animation: fstepIn .32s var(--ease) both; }
+.is-steps .fstep .field, .is-steps .fstep .seg { grid-column: auto; }
+.is-steps .seg { grid-template-columns: minmax(0, 1fr); }
+.is-steps .seg legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.fsteps__head { display: grid; gap: 8px; }
+.fsteps__dots { display: flex; gap: 6px; }
+.fsteps__dots i { flex: 1; height: 4px; border-radius: 2px; background: var(--line-2); transition: background-color .3s var(--ease); }
+.fsteps__dots i.is-done { background: var(--brass); }
+.fsteps__dots i.is-cur { background: var(--brass-2); }
+.fsteps__n { margin: 6px 0 0; font-size: 14px; color: var(--muted); }
+.fsteps__q { margin: 0; font-size: clamp(22px, 2.2vw, 28px); font-weight: 600; letter-spacing: -0.02em; line-height: 1.15; color: var(--ink); outline: none; }
+.fsteps__nav { display: flex; gap: 10px; align-items: center; }
+.fsteps__nav [hidden], .is-steps > [type="submit"][hidden], .is-steps > .fsteps__back[hidden] { display: none !important; }
+.fsteps__nav[hidden] { display: none; }
+.fsteps__back--under { justify-self: start; }
+.fsteps__nav .fsteps__next, .fsteps__nav [type="submit"] { margin-left: auto; width: auto; min-width: 160px; }
+@keyframes fstepIn { from { opacity: 0; transform: translateY(8px); } }
+@media (prefers-reduced-motion: reduce) { .is-steps .fstep.is-cur { animation: none; } .fsteps__dots i { transition: none; } }
+@media (max-width: 520px) { .fsteps__nav .fsteps__next, .fsteps__nav [type="submit"] { flex: 1; min-width: 0; } }

@@ -237,7 +237,7 @@
     const msg = $('.formmsg', form);
     let bad = null;
     $$('input[required]', form).forEach((i) => { const ok = i.type === 'checkbox' ? i.checked : i.checkValidity() && i.value.trim(); i.setAttribute('aria-invalid', ok ? 'false' : 'true'); if (!ok && !bad) bad = i; });
-    if (bad) { msg.className = 'formmsg is-err'; msg.textContent = 'Bitte füllen Sie die markierten Felder aus.'; bad.focus(); form.dispatchEvent(new CustomEvent('formresult', { detail: 'err' })); return; }
+    if (bad) { if (form.schritte) form.schritte.go(form.schritte.stepOf(bad), false); msg.className = 'formmsg is-err'; msg.textContent = 'Bitte füllen Sie die markierten Felder aus.'; bad.focus(); form.dispatchEvent(new CustomEvent('formresult', { detail: 'err' })); return; }
     const data = Object.fromEntries(new FormData(form));
     data.art = art;
     if (extra) data.ergebnis = extra();

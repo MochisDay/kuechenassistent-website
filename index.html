@@ -11,7 +11,7 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/tokens.css?v=29">
-<link rel="stylesheet" href="assets/css/site.css?v=29">
+<link rel="stylesheet" href="assets/css/site.css?v=31">
 </head>
 <body>
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -357,19 +357,27 @@
       <h2 id="demo-h">Sehen Sie es auf Ihrer eigenen Website.</h2>
       <p>Wir bauen Ihnen eine kostenlose Demo mit Ihrer Website und Ihrem Assistenten. Unverbindlich, meist noch am selben Tag.</p>
     </div>
-    <form class="demoform" id="demo-form" novalidate>
-      <label class="field"><span>Ihr Name</span><input name="name" autocomplete="name" required></label>
-      <label class="field"><span>Studio</span><input name="studio" autocomplete="organization" required></label>
-      <label class="field"><span>Website</span><input name="website" type="text" inputmode="url" placeholder="www.ihr-studio.de" required></label>
-      <fieldset class="seg">
-        <legend>Was interessiert Sie?</legend>
-        <label><input type="radio" name="interesse" value="Assistent für meine Website" checked><span>Assistent für meine Website</span></label>
-        <label><input type="radio" name="interesse" value="Neue Website mit Assistent"><span>Neue Website mit Assistent</span></label>
-        <label><input type="radio" name="interesse" value="Nur neue Website"><span>Nur neue Website</span></label>
-      </fieldset>
-      <label class="field"><span>E-Mail</span><input name="email" type="email" autocomplete="email" required></label>
-      <label class="field"><span>Telefon <small>(optional)</small></span><input name="telefon" type="tel" autocomplete="tel"></label>
-      <label class="check check--consent"><input type="checkbox" name="consent" required><span>Ich bin einverstanden, dass meine Angaben zur Bearbeitung der Anfrage verwendet werden. Mehr in der <a href="datenschutz.html">Datenschutzerklärung</a>.</span></label>
+    <form class="demoform" id="demo-form" novalidate data-steps>
+      <div class="fstep" data-q="Was interessiert Sie?">
+        <fieldset class="seg">
+          <legend>Was interessiert Sie?</legend>
+          <label><input type="radio" name="interesse" value="Assistent für meine Website" checked><span>Assistent für meine Website</span></label>
+          <label><input type="radio" name="interesse" value="Neue Website mit Assistent"><span>Neue Website mit Assistent</span></label>
+          <label><input type="radio" name="interesse" value="Nur neue Website"><span>Nur neue Website</span></label>
+        </fieldset>
+      </div>
+      <div class="fstep" data-q="Wie heißt Ihr Küchenstudio?">
+        <label class="field"><span>Studio</span><input name="studio" autocomplete="organization" required></label>
+        <label class="field"><span>Website</span><input name="website" type="text" inputmode="url" placeholder="www.ihr-studio.de" required></label>
+      </div>
+      <div class="fstep" data-q="Und wie heißen Sie?">
+        <label class="field"><span>Ihr Name</span><input name="name" autocomplete="name" required></label>
+      </div>
+      <div class="fstep" data-q="Wohin dürfen wir die Demo schicken?">
+        <label class="field"><span>E-Mail</span><input name="email" type="email" autocomplete="email" required></label>
+        <label class="field"><span>Telefon <small>(optional)</small></span><input name="telefon" type="tel" autocomplete="tel"></label>
+        <label class="check check--consent"><input type="checkbox" name="consent" required><span>Ich bin einverstanden, dass meine Angaben zur Bearbeitung der Anfrage verwendet werden. Mehr in der <a href="datenschutz.html">Datenschutzerklärung</a>.</span></label>
+      </div>
       <button class="slide" type="submit" aria-label="Kostenlose Demo anfragen">
         <span class="slide__fill" aria-hidden="true"></span>
         <span class="slide__label" aria-hidden="true">Zum Anfragen schieben</span>
@@ -407,6 +415,7 @@
   <div class="launcher__row"><button class="launcher__tip" type="button" data-chat tabindex="-1" aria-hidden="true">Fragen? Schreiben Sie uns</button>
   <button class="launcher__btn" type="button" data-chat aria-label="Chat mit dem KI-Assistenten öffnen. Dabei wird der Chat-Dienst Tidio geladen." title="Chat öffnen (lädt Tidio)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4 3.5V16A2 2 0 0 1 4 14V5.5A2.5 2.5 0 0 1 6.5 3z"/></svg></button></div>
 </div>
-<script src="assets/js/site.js?v=30" defer></script>
+<script src="assets/js/schritte.js?v=3" defer></script>
+<script src="assets/js/site.js?v=31" defer></script>
 </body>
 </html>
