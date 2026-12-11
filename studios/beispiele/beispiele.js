@@ -31,7 +31,11 @@
     else apply(b.dataset.f);
   }));
 
-  apply('alle');
+  // Filter aus dem Link übernehmen, z. B. beispiele/?stil=animiert
+  const wunsch = new URLSearchParams(location.search).get('stil');
+  const start = btns.find((b) => b.dataset.f === wunsch) ? wunsch : 'alle';
+  btns.forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.f === start)));
+  apply(start);
   // „Ansehen“-Kreis folgt der Maus
   document.querySelectorAll('.bsp__pic').forEach((p) => p.addEventListener('pointermove', (e) => {
     const r = p.getBoundingClientRect();
