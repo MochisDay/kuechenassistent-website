@@ -452,3 +452,8 @@
 @media (max-width: 760px) { .more { grid-template-columns: minmax(0, 1fr); } .more__fan { order: -1; height: 190px; } }
 @media (prefers-reduced-motion: reduce) { .more__fan img { transition: none; } }
 @media (prefers-reduced-motion: reduce) { .h3d { transition: none; } .x3d__hint { display: none; } }
+
+/* Knopf „Alle Beispiele ansehen“ unter Meine Arbeiten */
+.sec__all { margin-top: 20px; gap: 10px; }
+.sec__all svg { transition: transform .3s var(--ease); }
+.sec__all:hover svg { transform: translateX(4px); }
